@@ -1,10 +1,13 @@
 /* Steam redesign UI toolkit: one source for the dashboard and the toolkit page.
    Tokens first, then components. Every size sits on a 4/8 px grid. */
 @property --ga{syntax:'<angle>';initial-value:0deg;inherits:false}
+@property --v{syntax:'<percentage>';initial-value:0%;inherits:false}
 :root{
   /* colour */
   --bg:#07090C; --glass:rgba(16,21,28,.52); --glass-line:rgba(255,255,255,.09); --fill:rgba(255,255,255,.08); --fill-2:rgba(255,255,255,.14); --well:rgba(7,9,12,.5);
   --text:#F2F5F7; --text-2:#DCE3E9; --text-3:#A3AFBA;
+  /* data: one hue, five steps of Steam blue. Charts use only these; green and orange only mark up and down. */
+  --d0:#1B2A38; --d1:#23455E; --d2:#2E6A93; --d3:#4A9BD0; --d4:#66C0F4; --d-track:rgba(255,255,255,.07);
   --blue:#66C0F4; --blue-deep:#2E5A78; --green:#59BF40; --green-light:#D8FFC8; --gold:#FFC82C; --orange:#E35E1C; --grey:#4A5563;
   /* type */
   --font:Figtree,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
@@ -127,6 +130,26 @@
 [data-tip]{cursor:default}[data-tip]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .hl{transition:opacity var(--t-med) var(--ease-soft),filter var(--t-med)}
 .hlg:hover .hl:not(:hover),.hlg:focus-within .hl:not(:focus){opacity:.35}
+
+/* tile header: label left, small actions or readout right, thin line below. Same height with or without a button. */
+.th{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;min-height:var(--h-sm);padding-bottom:var(--s3);border-bottom:1px solid var(--glass-line)}
+
+/* segmented meter: thin pills lit up to the value. Set --v (0-100%). Stacked meters set their own background. */
+.meter{--v:0%;display:block;height:28px;background:linear-gradient(90deg,var(--d2),var(--d4)) 0 0/var(--v) 100% no-repeat,var(--d-track);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 28' preserveAspectRatio='none'%3E%3Crect width='4' height='28' rx='2'/%3E%3C/svg%3E") 0 0/7px 100% repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 28' preserveAspectRatio='none'%3E%3Crect width='4' height='28' rx='2'/%3E%3C/svg%3E") 0 0/7px 100% repeat-x;
+  transition:--v 1.2s var(--ease-out)}
+.meter.sm{height:16px}.meter.lg{height:36px}
+.pre .meter{--v:0%!important}
+.pre .meter.stack{clip-path:inset(0 100% 0 0)}.meter.stack{clip-path:inset(0 0 0 0);transition:clip-path 1.2s var(--ease-out)}
+
+/* heatmap legend and footer stats */
+.legend{display:flex;align-items:center;gap:4px;font:400 var(--fs-label) var(--mono);color:var(--text-3)}
+.legend i{width:10px;height:10px;border-radius:3px}
+.foot{display:flex;align-items:flex-end;gap:var(--s6);padding-top:var(--s4);border-top:1px solid var(--glass-line)}
+.foot .fv{display:flex;flex-direction:column;gap:2px}
+.foot .fv b{font-size:20px;font-weight:400;color:var(--text);font-variant-numeric:tabular-nums}
+.foot .fv span{font:400 var(--fs-label) var(--mono);color:var(--text-3);text-transform:uppercase;letter-spacing:.04em}
 
 /* ---------- stats ---------- */
 .bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.07)}.bar>span{display:block;height:100%;border-radius:inherit}
