@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 .pop li{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#F2F5F7}
 .pop .bar{height:3px;border-radius:2px;background:#1F2630}.pop .bar span{display:block;height:3px;border-radius:2px;background:#66C0F4}
 #app.live *{transition:none!important}
-html.is-shot{scrollbar-width:none}html.is-shot::-webkit-scrollbar{display:none}
+html.is-shot *,html.is-shot *::before,html.is-shot *::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}html.is-shot{scrollbar-width:none}html.is-shot::-webkit-scrollbar{display:none}
 ::view-transition-group(gcover){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
 section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0 0 0 2px rgba(102,192,244,.9),0 0 32px rgba(102,192,244,.35)}}
 .only .top,.only #amb{display:none}html.only,.only body{background:transparent}.only #app>div{padding:0!important}.only #app>div>div{padding:0!important}
@@ -788,7 +788,7 @@ S.library = class extends DCLogic {
       g('Space Marine 2', '32c5e599e7a69a2b14b1d15f26131431', 'install', 18, 60, [20, 45], 75, ['back'], 'Campaign operation 2 of 6.', 30, 'Campaign', '—')
     ] };
   }
-  componentDidMount() { this.timer = setInterval(() => this.tick(), 400); }
+  componentDidMount() { if (document.documentElement.classList.contains('is-shot')) return; this.timer = setInterval(() => this.tick(), 400); }
   tick() {
     let ch = false;
     const games = this.state.games.map(x => {

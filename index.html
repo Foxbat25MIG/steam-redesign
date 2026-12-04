@@ -52,6 +52,37 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
 .sc .cap b{color:#9FD6F8;font-weight:500}
 .shots{padding:clamp(80px,10vw,140px) var(--pad) 0;display:grid;gap:var(--pad)}
 .shots h2{font-weight:400;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em}
+
+/* ---------- toolkit and study: cards, and a side window that slides in from the right ---------- */
+.docs{padding:clamp(80px,10vw,140px) var(--pad) 0;display:grid;gap:var(--pad)}
+.docs h2{font-weight:400;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em}
+.docs .row{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad)}
+.doc{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:4px;background:#0d1117;color:#F2F5F7;text-align:left;overflow:hidden;min-height:280px;transition:transform .25s cubic-bezier(.2,.9,.25,1),box-shadow .25s}
+.doc:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 1px rgba(102,192,244,.4)}
+.doc small{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9FD6F8;text-transform:uppercase}
+.doc h3{margin:0;font-weight:400;font-size:28px;letter-spacing:-.01em}
+.doc p{margin:0;font-size:13px;line-height:1.5;color:#A3AFBA;max-width:34em}
+.doc .nums{display:flex;gap:28px;margin-top:auto}
+.doc .nums b{display:block;font-weight:300;font-size:30px;color:#F2F5F7}
+.doc .nums span{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#7E8B97;text-transform:uppercase}
+.doc .go{position:absolute;right:24px;top:24px;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9FD6F8}
+@media (max-width:800px){.docs .row{grid-template-columns:1fr}}
+.drawer{position:fixed;inset:0;z-index:100}
+.drawer[hidden]{display:none}
+.dr-scrim{position:absolute;inset:0;background:rgba(5,7,10,.55);opacity:0;transition:opacity .4s ease}
+.dr-panel{position:absolute;top:0;right:0;bottom:0;width:min(1180px,94vw);display:flex;flex-direction:column;background:#07090C;box-shadow:-30px 0 80px rgba(0,0,0,.45);transform:translateX(102%);transition:transform .6s cubic-bezier(.2,.9,.25,1)}
+.drawer.on .dr-scrim{opacity:1}.drawer.on .dr-panel{transform:none}
+.dr-head{display:flex;align-items:center;gap:16px;padding:14px 18px 14px 24px;border-bottom:1px solid rgba(255,255,255,.08);color:#F2F5F7}
+.dr-head small{font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9FD6F8;text-transform:uppercase}
+.dr-head h2{margin:0;font-weight:400;font-size:18px}
+.dr-head .sp{flex:1}
+.dr-head a,.dr-head button{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:8px;background:rgba(255,255,255,.07);color:#DCE3E9;font-size:12px}
+.dr-head a:hover,.dr-head button:hover{background:rgba(255,255,255,.14);color:#fff}
+.dr-body{position:relative;flex:1}
+.dr-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#07090C}
+.dr-load{position:absolute;inset:0;display:grid;place-items:center;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#7E8B97}
+html.dr-lock,html.dr-lock body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.dr-panel,.dr-scrim{transition:none}}
 /* the live dashboard, in the place of the three videos */
 .demo{padding:0 var(--pad);display:grid;justify-items:center;gap:16px}
 .demo-bar{width:min(100%,1120px);display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:16px;flex-wrap:wrap}
@@ -145,18 +176,26 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
 
   <section class="demo" id="demo">
     <div class="demo-bar"><span class="hint">Live prototype · click a game for its page, press Play, switch tabs.</span>
-      <div class="pills"><button class="pill on" data-screen="library">Library</button><button class="pill" data-screen="store">Store</button><button class="pill" data-screen="community">Community</button><a class="pill" href="prototype.html?v=3775bfdc" target="_blank" rel="noopener">Open full screen ↗</a><a class="pill" href="toolkit.html" target="_blank" rel="noopener">UI toolkit ↗</a><a class="pill" href="study.html" target="_blank" rel="noopener">UI study ↗</a></div></div>
+      <div class="pills"><button class="pill on" data-screen="library">Library</button><button class="pill" data-screen="store">Store</button><button class="pill" data-screen="community">Community</button><a class="pill" href="prototype.html?v=3775bfdc" target="_blank" rel="noopener">Open full screen ↗</a><a class="pill" href="toolkit.html" data-drawer="toolkit">UI toolkit</a><a class="pill" href="study.html" data-drawer="study">UI study</a></div></div>
     <div class="frame steam" id="hmiFrame"><div class="load">Loading Steam…</div><iframe id="hmi" title="Steam dashboard prototype" src="prototype.html#library" loading="eager"></iframe></div>
   </section>
 
 
   <section class="shots" id="shots">
     <h2>Screens</h2>
-<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=9434e33c&amp;shot=1&amp;go=library#library" data-cw="1400" data-ch="640" data-x="20" data-y="50" data-vw="1440" data-vh="1200" data-fill=".86" style="left:4%;top:7%;width:74%;transform:rotateX(8deg) rotateY(16deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=9434e33c&amp;shot=1&amp;go=library&amp;only=mp&amp;w=470#library" data-cw="470" data-ch="0" data-x="0" data-y="0" data-vw="470" data-vh="600" data-auto style="right:4%;bottom:8%;width:28%;transform:rotateX(6deg) rotateY(-14deg) rotateZ(1.5deg) translateZ(60px)"><div class="stage" style="width:470px;height:600px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>01</b>Library · ready to play</figcaption></figure>
-<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=9434e33c&amp;shot=1&amp;go=library&amp;detail=The%20Witcher%203#library" data-cw="1440" data-ch="640" data-x="0" data-y="70" data-vw="1440" data-vh="1200" data-fill=".86" style="left:4%;top:6%;width:66%;transform:rotateX(8deg) rotateY(18deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=9434e33c&amp;shot=1&amp;go=library&amp;detail=The%20Witcher%203&amp;only=gst&amp;w=860#library" data-cw="860" data-ch="0" data-x="0" data-y="0" data-vw="860" data-vh="600" data-auto style="right:4%;bottom:7%;width:50%;transform:rotateX(6deg) rotateY(-14deg) rotateZ(1deg) translateZ(60px)"><div class="stage" style="width:860px;height:600px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>02</b>Game page · every day you played</figcaption></figure>
-<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=9434e33c&amp;shot=1&amp;go=store&amp;view=game&amp;game=Elden%20Ring#store" data-cw="1440" data-ch="660" data-x="0" data-y="60" data-vw="1440" data-vh="1200" data-fill=".86" style="left:4%;top:7%;width:68%;transform:rotateX(8deg) rotateY(18deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=9434e33c&amp;shot=1&amp;go=store&amp;view=game&amp;game=Elden%20Ring&amp;only=sbuy&amp;w=440#store" data-cw="440" data-ch="0" data-x="0" data-y="0" data-vw="440" data-vh="700" data-auto style="right:5%;top:20%;width:27%;transform:rotateX(5deg) rotateY(-16deg) rotateZ(1.5deg) translateZ(60px)"><div class="stage" style="width:440px;height:700px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>03</b>Store · a page for every game</figcaption></figure>
-<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_hero.jpg)"></div><div class="win float" data-src="prototype.html?v=9434e33c&amp;shot=1&amp;go=community&amp;mi=3&amp;only=mk&amp;w=1300#community" data-cw="1300" data-ch="0" data-x="0" data-y="0" data-vw="1300" data-vh="900" data-auto style="left:5%;top:9%;width:90%;transform:rotateX(14deg) rotateY(-8deg) rotateZ(1deg)"><div class="stage" style="width:1300px;height:900px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>04</b>Community Market</figcaption></figure>
-<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=9434e33c&amp;shot=1&amp;go=library&amp;panel=friends#library" data-cw="700" data-ch="620" data-x="740" data-y="0" data-vw="1440" data-vh="1200" data-fill=".86" style="left:6%;top:7%;width:52%;transform:rotateX(8deg) rotateY(18deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=9434e33c&amp;shot=1&amp;go=community&amp;only=on&amp;w=760#community" data-cw="760" data-ch="0" data-x="0" data-y="0" data-vw="760" data-vh="600" data-auto style="right:5%;bottom:8%;width:38%;transform:rotateX(6deg) rotateY(-14deg) rotateZ(1deg) translateZ(60px)"><div class="stage" style="width:760px;height:600px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>05</b>Friends · a menu on every player card</figcaption></figure>
+<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=4324d8cd&amp;shot=1&amp;go=library#library" data-cw="1400" data-ch="640" data-x="20" data-y="50" data-vw="1440" data-vh="1200" data-fill=".86" style="left:4%;top:7%;width:74%;transform:rotateX(8deg) rotateY(16deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=4324d8cd&amp;shot=1&amp;go=library&amp;only=mp&amp;w=470#library" data-cw="470" data-ch="0" data-x="0" data-y="0" data-vw="470" data-vh="600" data-auto style="right:4%;bottom:8%;width:28%;transform:rotateX(6deg) rotateY(-14deg) rotateZ(1.5deg) translateZ(60px)"><div class="stage" style="width:470px;height:600px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>01</b>Library · ready to play</figcaption></figure>
+<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=4324d8cd&amp;shot=1&amp;go=library&amp;detail=The%20Witcher%203#library" data-cw="1440" data-ch="640" data-x="0" data-y="70" data-vw="1440" data-vh="1200" data-fill=".86" style="left:4%;top:6%;width:66%;transform:rotateX(8deg) rotateY(18deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=4324d8cd&amp;shot=1&amp;go=library&amp;detail=The%20Witcher%203&amp;only=gst&amp;w=860#library" data-cw="860" data-ch="0" data-x="0" data-y="0" data-vw="860" data-vh="600" data-auto style="right:4%;bottom:7%;width:50%;transform:rotateX(6deg) rotateY(-14deg) rotateZ(1deg) translateZ(60px)"><div class="stage" style="width:860px;height:600px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>02</b>Game page · every day you played</figcaption></figure>
+<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=4324d8cd&amp;shot=1&amp;go=store&amp;view=game&amp;game=Elden%20Ring#store" data-cw="1440" data-ch="660" data-x="0" data-y="60" data-vw="1440" data-vh="1200" data-fill=".86" style="left:4%;top:7%;width:68%;transform:rotateX(8deg) rotateY(18deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=4324d8cd&amp;shot=1&amp;go=store&amp;view=game&amp;game=Elden%20Ring&amp;only=sbuy&amp;w=440#store" data-cw="440" data-ch="0" data-x="0" data-y="0" data-vw="440" data-vh="700" data-auto style="right:5%;top:20%;width:27%;transform:rotateX(5deg) rotateY(-16deg) rotateZ(1.5deg) translateZ(60px)"><div class="stage" style="width:440px;height:700px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>03</b>Store · a page for every game</figcaption></figure>
+<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_hero.jpg)"></div><div class="win float" data-src="prototype.html?v=4324d8cd&amp;shot=1&amp;go=community&amp;mi=3&amp;only=mk&amp;w=1300#community" data-cw="1300" data-ch="0" data-x="0" data-y="0" data-vw="1300" data-vh="900" data-auto style="left:5%;top:9%;width:90%;transform:rotateX(14deg) rotateY(-8deg) rotateZ(1deg)"><div class="stage" style="width:1300px;height:900px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>04</b>Community Market</figcaption></figure>
+<figure class="sc" style="margin:0"><div class="bg" style="background-image:url(https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/library_hero.jpg)"></div><div class="win" data-src="prototype.html?v=4324d8cd&amp;shot=1&amp;go=library&amp;panel=friends#library" data-cw="700" data-ch="620" data-x="740" data-y="0" data-vw="1440" data-vh="1200" data-fill=".86" style="left:6%;top:7%;width:52%;transform:rotateX(8deg) rotateY(18deg) rotateZ(-1.5deg)"><div class="stage" style="width:1440px;height:1200px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><div class="win float" data-src="prototype.html?v=4324d8cd&amp;shot=1&amp;go=community&amp;only=on&amp;w=760#community" data-cw="760" data-ch="0" data-x="0" data-y="0" data-vw="760" data-vh="600" data-auto style="right:5%;bottom:8%;width:38%;transform:rotateX(6deg) rotateY(-14deg) rotateZ(1deg) translateZ(60px)"><div class="stage" style="width:760px;height:600px"><iframe title="" tabindex="-1" loading="lazy"></iframe></div></div><figcaption class="cap"><b>05</b>Friends · a menu on every player card</figcaption></figure>
+  </section>
+
+  <section class="docs" id="docs">
+    <h2>Behind the design</h2>
+    <div class="row">
+      <a class="doc" href="toolkit.html" data-drawer="toolkit"><span class="go">OPEN</span><small>UI toolkit</small><h3>Every token and component</h3><p>Colour, one-hue data ramp, type, spacing, concentric corners, the three button heights, menus, dialogs, meters, bitmap heatmaps and motion. The prototype is built from nothing else.</p><span class="nums"><span><b>5</b>Data steps</span><span><b>3</b>Button heights</span><span><b>40+</b>Pixel icons</span></span></a>
+      <a class="doc" href="study.html" data-drawer="study"><span class="go">OPEN</span><small>UI study</small><h3>Measured, then fixed</h3><p>Every screen measured at 1440 × 900: button heights, empty space, image resolution, corners, colours and dead buttons. Each problem became a rule in the toolkit.</p><span class="nums"><span><b>9</b>Rules</span><span><b>23 → 0</b>Low-res images</span><span><b>6 → 0</b>Dead buttons</span></span></a>
+    </div>
   </section>
   <section class="sec">
     <h2>Design approach</h2>
@@ -182,7 +221,7 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
   </div>
   <section class="sec">
     <h2>Design system</h2>
-    <div class="body"><p>One set of tokens runs the whole prototype: Steam navy as the ground, glass tiles, blue for information, green only for Play and buying. Figtree for reading, JetBrains Mono for labels, a 4 and 8 px spacing scale, three button heights with one height per row, concentric corners, one blue for all data and three motion curves. <a href="toolkit.html" target="_blank" rel="noopener">See every token and component in the UI toolkit ↗</a></p><p>After the first build I measured every screen instead of judging by eye: button heights in each row, empty space in tiles, image resolution and corners. Nine rules came out of it. <a href="study.html" target="_blank" rel="noopener">Read the UI study ↗</a></p></div>
+    <div class="body"><p>One set of tokens runs the whole prototype: Steam navy as the ground, glass tiles, blue for information, green only for Play and buying. Figtree for reading, JetBrains Mono for labels, a 4 and 8 px spacing scale, three button heights with one height per row, concentric corners, one blue for all data and three motion curves. <a href="toolkit.html" data-drawer="toolkit">See every token and component in the UI toolkit</a></p><p>After the first build I measured every screen instead of judging by eye: button heights in each row, empty space in tiles, image resolution and corners. Nine rules came out of it. <a href="study.html" data-drawer="study">Read the UI study</a></p></div>
   </section>
   <div class="sw">
     <div style="background:#07090C;box-shadow:inset 0 0 0 1px #2a2a2a">Ground<br>#07090C</div>
@@ -243,6 +282,24 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target);
     e.target.querySelectorAll('.win').forEach(w => { const f = w.querySelector('iframe'); f.addEventListener('load', () => { if (w.hasAttribute('data-auto')) measure(w); else setTimeout(() => w.classList.add('ready'), 900); }); f.src = w.dataset.src; }); }), { rootMargin: '500px' });
   document.querySelectorAll('.sc').forEach(s => io.observe(s));
+})();
+</script>
+
+<div class="drawer" id="drawer" hidden><div class="dr-scrim" data-close></div>
+<aside class="dr-panel" role="dialog" aria-modal="true" aria-labelledby="drTitle"><header class="dr-head"><small id="drKind">UI toolkit</small><h2 id="drTitle">Every token and component</h2><span class="sp"></span><a id="drOpen" href="toolkit.html" target="_blank" rel="noopener">Open in new tab ↗</a><button type="button" data-close aria-label="Close">Close ✕</button></header>
+<div class="dr-body"><div class="dr-load">LOADING…</div><iframe id="drFrame" title="UI toolkit"></iframe></div></aside></div>
+<script>
+// toolkit and study open in a side window, like scrolling a PDF inside the page
+(() => {
+  const d = document.getElementById('drawer'), f = document.getElementById('drFrame'), T = { toolkit: ['UI toolkit', 'Every token and component', 'toolkit.html'], study: ['UI study', 'Measured, then fixed', 'study.html'] };
+  let back = null, cur = '';
+  const open = (k) => { const t = T[k]; back = document.activeElement; document.getElementById('drKind').textContent = t[0]; document.getElementById('drTitle').textContent = t[1]; document.getElementById('drOpen').href = t[2]; f.title = t[0];
+    if (cur !== k) { f.src = t[2]; cur = k; }
+    d.hidden = false; document.documentElement.classList.add('dr-lock'); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('on'))); setTimeout(() => d.querySelector('[data-close]:not(.dr-scrim)').focus(), 300); };
+  const close = () => { d.classList.remove('on'); document.documentElement.classList.remove('dr-lock'); setTimeout(() => { d.hidden = true; }, 600); if (back) back.focus({ preventScroll: true }); };
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-drawer]'); if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); open(a.dataset.drawer); } if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !d.hidden) close(); });
+  f.addEventListener('load', () => { d.querySelector('.dr-load').style.display = 'none'; });
 })();
 </script>
 </body>
