@@ -839,7 +839,7 @@ S.library = class extends DCLogic {
       case 'paused': return { cls: 'pb-prog', label: 'Paused', sub: pct + '%', aria: 'Resume download of ' + x.name, go: go({ st: 'downloading' }), bg: fill('#3A4654', 'rgba(26,38,51,.8)') };
       case 'update': return { cls: 'pb-blue', label: 'Update', sub: x.upd || '', aria: 'Update ' + x.name + ' before playing', go: go({ st: 'updating', pct: 0 }), bg: '' };
       case 'updating': return { cls: 'pb-prog', label: 'Updating', sub: pct + '%', aria: 'Updating ' + x.name, go: (e) => { if (e && e.stopPropagation) e.stopPropagation(); }, bg: fill('#2E5A78', 'rgba(26,38,51,.8)') };
-      case 'launching': return { cls: 'pb-green pb-wait', label: 'Launching', sub: '', aria: x.name + ' is launching', go: (e) => { if (e && e.stopPropagation) e.stopPropagation(); }, bg: '' };
+      case 'launching': return { cls: 'pb-green pb-wait', label: 'Launching', sub: '', aria: x.name + ' is launching', go: (e) => { if (e && e.stopPropagation) e.stopPropagation(); UI.toast(x.name + ' is starting, one moment'); }, bg: '' };
       case 'running': return { cls: 'pb-run', label: 'Running', sub: 'Stop', aria: 'Stop ' + x.name, go: go({ st: 'play' }), bg: '' };
       default: return { cls: 'pb-green', label: 'Play', sub: '', aria: 'Play ' + x.name, go: go({ st: 'launching' }, () => this.set(x.name, { st: 'running' })), bg: '' };
     }
@@ -865,7 +865,7 @@ S.library = class extends DCLogic {
     UI.toast(name + ' is ready to play');
   }
   top() { try { if (window.frameElement) window.frameElement.scrollIntoView({ block: 'start', behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
-  swap(name) { this.setState({ resume: name }); const t = document.getElementById('cont'); if (t) t.closest('section').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  swap(name) { const same = this.state.resume === name; this.setState({ resume: name }); const t = document.getElementById('cont'); if (t) { const s = t.closest('section'); s.scrollIntoView({ block: 'center', behavior: 'smooth' }); s.classList.remove('flash'); void s.offsetWidth; s.classList.add('flash'); } if (same) UI.toast(name + ' is already in Ready to play'); }
   renderVals() {
     const S = this.state, G = S.games, by = (n) => G.find(x => x.name === n);
     window.SH = window.SH || {};
@@ -936,7 +936,7 @@ S.library = class extends DCLogic {
       donut,
       heat: this.heat.map(h => Object.assign({}, h, { o: h.i > 361 ? '0' : h.i <= 361 - hn ? '.4' : '1' })), heatAxis: this.heatAxis, heatFoot: this.heatFoot, cmpBg,
       heatSpan: ({ week: 'THIS WEEK HIGHLIGHTED', month: 'LAST 30 DAYS HIGHLIGHTED', year: 'DEC 2025 – DEC 2026', all: 'DEC 2025 – DEC 2026' })[S.range],
-      exportCsv: () => { const csv = 'date,hours\n' + this.heat.filter(h => h.i <= 361).map(h => h.dt.toISOString().slice(0, 10) + ',' + h.h).join('\n'); const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv); a.download = 'steam-play-time.csv'; a.click(); },
+      exportCsv: () => { const csv = 'date,hours\n' + this.heat.filter(h => h.i <= 361).map(h => h.dt.toISOString().slice(0, 10) + ',' + h.h).join('\n'); const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv); a.download = 'steam-play-time.csv'; a.click(); UI.toast('Saved steam-play-time.csv to your downloads'); },
     };
   }
 }
@@ -996,7 +996,7 @@ S.store = class extends DCLogic {
     const x = S.view === 'game' && G[S.game] ? G[S.game] : null;
     if (x) window.SH.amb = bw(x.id).replace('/_blobw/', '/_blob/');
     const buyGo = (e) => {
-      if (e && e.stopPropagation) e.stopPropagation(); if (!n || S.buying) return;
+      if (e && e.stopPropagation) e.stopPropagation(); if (!n) { UI.toast('Your cart is empty. Add a game first'); return; } if (S.buying) return;
       this.setState({ buying: true });
       setTimeout(() => { const names = S.cart.slice(); this.setState({ buying: false, owned: S.owned.concat(names), cart: [], wished: S.wished.filter(w => !names.includes(w)), done: names }); UI.toast('Purchase complete'); }, 1500);
     };
@@ -1162,6 +1162,7 @@ window.updHdr = () => {
 // library sets the download list; seed it so the indicator shows on every screen
 window.SH = { dl: [{ name: 'Call of Duty: AW', pct: 62, st: 'downloading' }], want: {} };
 window.redraw = () => draw(false);
+document.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', (e) => { if (a.dataset.tab !== keyOf()) return; e.preventDefault(); NAV.go(a.dataset.tab, a.dataset.tab === 'library' ? { detail: null } : a.dataset.tab === 'store' ? { view: 'home', game: null } : {}); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
 window.setView = (v) => { document.documentElement.classList.toggle('casual', v === 'everyone'); try { localStorage.setItem('view', v); } catch (e) {} document.querySelectorAll('#viewSeg button').forEach(x => x.setAttribute('aria-checked', String(x.dataset.v === v))); if (window.UI && UI.toast) UI.toast(v === 'everyone' ? 'Everyone view: only what you need right now' : 'Heavy gamer view: everything, stats and tools included'); };
 window.NAV = { go: (k, set) => { SH.want[k] = Object.assign(SH.want[k] || {}, set); if (keyOf() === k) { draw(false); window.scrollTo({ top: 0, behavior: 'smooth' }); } else location.hash = k; } };
 const CAT = {"library": [{"n": "The Witcher 3", "id": "6c4694250d9d3dd7b31edea7e4cab36f", "sub": "112 h \u00b7 ready to play"}, {"n": "Counter-Strike 2", "id": "6118efe777ec394f5a539e2a9b5a391c", "sub": "310 h \u00b7 update needed"}, {"n": "Baldur's Gate 3", "id": "6c65697aa16ffadb18ce84863ad82f69", "sub": "64 h \u00b7 ready to play"}, {"n": "Dota 2", "id": "d131c340cd8d0e4a0d6df5bb380163dc", "sub": "880 h \u00b7 ready to play"}, {"n": "Black Myth: Wukong", "id": "e2d69246947402bfefed0fafc2acb79b", "sub": "22 h \u00b7 ready to play"}, {"n": "Marvel Rivals", "id": "04526882d7c7e3079f776efc3d299450", "sub": "41 h \u00b7 ready to play"}, {"n": "Kingdom Come II", "id": "ffe68c3909ab0fd22cafe1b2040d2e19", "sub": "31 h \u00b7 ready to play"}, {"n": "F1 24", "id": "c46593b12a5dc73667e83396998dede9", "sub": "12 h \u00b7 ready to play"}, {"n": "Call of Duty: AW", "id": "029a8f1db3d8f554a77522519962ff7d", "sub": "9 h \u00b7 downloading"}, {"n": "Red Dead Redemption 2", "id": "56a07b1bd0a0af49da4c2c1a15e8df1e", "sub": "4 h \u00b7 not installed"}, {"n": "Space Marine 2", "id": "32c5e599e7a69a2b14b1d15f26131431", "sub": "18 h \u00b7 not installed"}], "store": [{"n": "Blood and Wine", "id": "6c4694250d9d3dd7b31edea7e4cab36f", "price": "$9.99 \u00b7 \u221250%"}, {"n": "Clair Obscur: Expedition 33", "id": "2255ebf08e6a3676b4be5aa9d195ce8e", "price": "$49.99"}, {"n": "Killing Floor 3", "id": "e56248cce128b4319fe33a29c58dd038", "price": "$39.99 \u00b7 \u221220%"}, {"n": "PUBG: Battlegrounds", "id": "1e697ce34fed97aedc6bc6e684345e2e", "price": "Free to play"}, {"n": "The Sims 4", "id": "93a23ecb88f321fc2bea5346703ce974", "price": "Free to play"}, {"n": "Space Marine 2: Season Pass", "id": "32c5e599e7a69a2b14b1d15f26131431", "price": "$20.99 \u00b7 \u221230%"}, {"n": "F1 24 Champions Edition", "id": "c46593b12a5dc73667e83396998dede9", "price": "$12.99 \u00b7 \u221235%"}]};
@@ -1252,7 +1253,7 @@ try { if (localStorage.getItem('view') === 'everyone') { document.documentElemen
       `<div class="mlbl">In game · ${inGame.length}</div>` + inGame.map(card).join('') +
       `<div class="mlbl">Online · ${on.length}</div>` + on.map(card).join('') +
       `<button type="button" class="mi" id="offT" data-mi aria-expanded="${showOffline}"><span class="mlbl" style="padding:0">Offline · ${OFFLINE.length}</span><span class="k">${showOffline ? 'Hide' : 'Show'}</span></button>` +
-      (showOffline ? OFFLINE.map((n) => `<div class="fr off"><span class="sav" style="width:36px;height:36px"></span><span style="flex:1;color:var(--text-3)">${n}</span></div>`).join('') : '') +
+      (showOffline ? OFFLINE.map((n) => `<div class="fr off" data-f="${n}" style="cursor:pointer"><span class="sav" style="width:36px;height:36px"></span><span style="flex:1;color:var(--text-3)">${n}</span></div>`).join('') : '') +
       `<div style="display:flex;gap:var(--s2);padding:var(--s2) var(--s1) var(--s1)"><button type="button" class="ghost md" style="flex:1;justify-content:center" data-toast="Add a friend by name, friend code or invite link">Add a friend</button><button type="button" class="ghost md" style="flex:1;justify-content:center;gap:6px" onclick="openDiscord()">${PX('discord',16)}${SHs.discord ? 'Discord on' : 'Discord'}</button></div>`;
     if (hl) { const el = fPop.querySelector(`[data-f="${hl}"]`); if (el) { el.classList.add('hl-on'); setTimeout(() => el.classList.remove('hl-on'), 1600); } }
   };
@@ -1276,6 +1277,8 @@ try { if (localStorage.getItem('view') === 'everyone') { document.documentElemen
   fPop.addEventListener('click', (e) => {
     if (e.target.closest('#offT')) { showOffline = !showOffline; drawFriends(); return; }
     if (e.target.closest('#meSt')) { statusMenu(e.target.closest('#meSt')); return; }
+    const off = e.target.closest('.fr.off');
+    if (off) { const n = off.dataset.f; UI.menu(off, [{ head: `<span style="display:flex;flex-direction:column;line-height:1.3"><span style="color:var(--text);font-weight:600">${esc(n)}</span><span style="font-size:12px;color:var(--text-3)">Offline · last online 2 days ago</span></span>` }, { label: 'Send message', icon: 'message', act: () => UI.toast(n + ' gets your message when they come online') }, { label: 'View profile', icon: 'user', act: () => UI.toast('Opens ' + n + '’s profile') }, { sep: true }, { label: 'Remove friend', warn: true, act: () => UI.toast('Removing friends is off in this prototype') }], 'right'); return; }
     const r = e.target.closest('.fr:not(.off)'); if (!r) return;
     const f = FRIENDS.find((x) => x.n === r.dataset.f); friendMenu(r.querySelector('.fmenu'), f);
   });
