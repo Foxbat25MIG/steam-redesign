@@ -1003,7 +1003,8 @@ S.library = class extends DCLogic {
       ranges: [['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['all', 'All time']].map(([k, label]) => ({ label, on: k === S.range, pick: () => this.setState({ range: k }) })),
       back: () => { this.setState({ detail: null }); this.top(); },
       d: D ? (() => {
-        const fr = { "Baldur's Gate 3": [{ n: 'Leopard_2A7', s: 'Playing now · co-op lobby, 1 slot open', act: 'Join' }], 'Counter-Strike 2': [{ n: 'Dust2_Rush', s: 'In a Premier match', act: 'Spectate' }], 'Dota 2': [{ n: 'Typhoon_SSN', s: 'In queue', act: 'Invite' }], 'Red Dead Redemption 2': [{ n: 'Leopard_2A7', s: 'Finished it last month', act: 'Message' }] }[D.name] || [];
+        const live = { "Baldur's Gate 3": { s: 'Playing now · co-op lobby, 1 slot open', act: 'Join' }, 'Counter-Strike 2': { s: 'In a Premier match', act: 'Spectate' }, 'Dota 2': { s: 'In queue', act: 'Invite' } }[D.name] || {};
+        const fr = this.gstats(D).cmp.filter(c => c.who === 'Friend').map((c, k) => ({ n: c.n, s: k === 0 && live.s ? live.s : c.v + ' played · offline', act: k === 0 && live.act ? live.act : 'Message' }));
         const act = [];
         if (D.st === 'update') act.push({ when: 'TODAY', title: 'Update ready · ' + D.upd, text: 'Install it now so it does not hold you up when you press Play.' });
         if (D.st === 'downloading' || D.st === 'paused') act.push({ when: 'NOW', title: 'Downloading · ' + Math.round(D.pct) + '%', text: 'You can keep browsing; Play appears when it is done.' });
