@@ -131,6 +131,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <template id="t-library"><div style="position: relative; color: #C9D3DB; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 4px 20px 28px; box-sizing: border-box">
 <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px">
 
+<sc-if value="{{ isHome }}">
 <div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 20px 0 0">
 <span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #66C0F4">01</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Ready to play</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">Pick up where you left off. Every button shows if the game is ready.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR EVERYONE</span></div>
 
@@ -141,7 +142,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <p class="hero-title" style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 300; color: #F2F5F7">{{ hero.name }}</p>
 <p style="margin: 0; color: #DCE3E9; max-width: 460px">{{ hero.where }}</p>
 <div style="max-width: 380px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB"><span>{{ hero.plab }}</span><span>{{ hero.prog }}</span></div><span style="display: block; height: 4px; border-radius: 2px; background: rgba(242,245,247,.16)"><span class="hero-bar" style="display: block; height: 4px; border-radius: 2px; background: #66C0F4; width: {{ hero.prog }}"></span></span></div>
-<div style="margin-top: auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><span class="pw {{ hero.glowCls }}"><span class="glow" aria-hidden="true"></span><button type="button" class="pb pb-xl {{ hero.b.cls }}" onClick="{{ hero.b.go }}" aria-label="{{ hero.b.aria }}" style="{{ hero.b.bg }}"><span class="pb-l">{{ hero.b.label }}</span><span class="pb-s">{{ hero.b.sub }}</span></button></span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB">{{ hero.note }}</span></div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><span class="pw {{ hero.glowCls }}"><span class="glow" aria-hidden="true"></span><button type="button" class="pb pb-xl {{ hero.b.cls }}" onClick="{{ hero.b.go }}" aria-label="{{ hero.b.aria }}" style="{{ hero.b.bg }}"><span class="pb-l">{{ hero.b.label }}</span><span class="pb-s">{{ hero.b.sub }}</span></button></span><button type="button" class="ghost" onClick="{{ hero.open }}">Game details</button><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB">{{ hero.note }}</span></div>
 </div>
 </section>
 
@@ -196,14 +197,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <sc-if value="{{ isGrid }}">
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px">
 <sc-for list="{{ games }}" as="g">
-<article class="card" tabindex="0" aria-label="{{ g.name }}, {{ g.state }}">
+<article class="card" tabindex="0" role="button" aria-label="Open {{ g.name }}, {{ g.state }}" onClick="{{ g.open }}" onKeydown="{{ g.key }}">
 <img src="{{ g.img }}" alt="" class="card-img"><span class="dot" style="background: {{ g.dot }}"></span>
 <div class="card-name">{{ g.name }}</div>
 <div class="card-more">
 <div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB"><span>{{ g.hours }}</span><span>{{ g.last }}</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px; color: #C9D3DB"><span>Achievements</span><span>{{ g.ach }}</span></div><span style="display: block; height: 3px; border-radius: 2px; background: #2A3440"><span style="display: block; height: 3px; border-radius: 2px; background: #66C0F4; width: {{ g.achw }}"></span></span></div>
 <button type="button" class="pb pb-sm pb-wide {{ g.b.cls }}" onClick="{{ g.b.go }}" aria-label="{{ g.b.aria }}" style="{{ g.b.bg }}"><span class="pb-l">{{ g.b.label }}</span><span class="pb-s">{{ g.b.sub }}</span></button>
-<div style="display: flex; gap: 6px"><button type="button" class="ico" aria-label="{{ g.favLabel }}" aria-pressed="{{ g.fav }}" onClick="{{ g.toggleFav }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{ g.favFill }}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg></button><button type="button" class="ico" aria-label="Show {{ g.name }} in Resume" onClick="{{ g.swap }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button><button type="button" class="ico" aria-label="Properties for {{ g.name }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></button></div>
+<span style="font-size: 12px; color: #A3AFBA; text-align: center">Click the card for details</span>
 </div>
 </article>
 </sc-for>
@@ -212,7 +212,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <sc-if value="{{ isList }}">
 <div style="overflow-x: auto"><div role="table" aria-label="Your games" style="min-width: 760px; font-size: 14px">
 <div role="row" class="lrow" style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span role="columnheader">NAME</span><span role="columnheader">PLAY TIME</span><span role="columnheader">LAST PLAYED</span><span role="columnheader">ACHIEVEMENTS</span><span role="columnheader">SIZE</span><span role="columnheader" style="text-align: right">STATUS</span></div>
-<sc-for list="{{ games }}" as="g"><div role="row" class="lrow trow"><span role="cell" style="display: flex; align-items: center; gap: 12px; color: #F2F5F7"><img src="{{ g.img }}" alt="" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover">{{ g.name }}</span><span role="cell">{{ g.hours }}</span><span role="cell">{{ g.last }}</span><span role="cell">{{ g.ach }}</span><span role="cell">{{ g.size }}</span><span role="cell" style="text-align: right"><button type="button" class="pb pb-sm {{ g.b.cls }}" onClick="{{ g.b.go }}" aria-label="{{ g.b.aria }}" style="{{ g.b.bg }}"><span class="pb-l">{{ g.b.label }}</span><span class="pb-s">{{ g.b.sub }}</span></button></span></div></sc-for>
+<sc-for list="{{ games }}" as="g"><div role="row" class="lrow trow" style="cursor: pointer" onClick="{{ g.open }}"><span role="cell" style="display: flex; align-items: center; gap: 12px; color: #F2F5F7"><img src="{{ g.img }}" alt="" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover">{{ g.name }}</span><span role="cell">{{ g.hours }}</span><span role="cell">{{ g.last }}</span><span role="cell">{{ g.ach }}</span><span role="cell">{{ g.size }}</span><span role="cell" style="text-align: right"><button type="button" class="pb pb-sm {{ g.b.cls }}" onClick="{{ g.b.go }}" aria-label="{{ g.b.aria }}" style="{{ g.b.bg }}"><span class="pb-l">{{ g.b.label }}</span><span class="pb-s">{{ g.b.sub }}</span></button></span></div></sc-for>
 </div></div>
 </sc-if>
 </section>
@@ -283,6 +283,73 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 </section>
 </div>
 
+</sc-if>
+<sc-if value="{{ isDetail }}">
+<div style="grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding-top: 16px">
+<button type="button" class="ghost" onClick="{{ back }}" aria-label="Back to Library"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align: -2px; margin-right: 4px"><path d="m15 18-6-6 6-6"></path></svg>Library</button>
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">LIBRARY / {{ d.upper }}</span>
+</div>
+
+<section aria-labelledby="dt" style="grid-column: 1 / -1; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0; flex-direction: row; gap: 32px; padding: 28px; align-items: stretch">
+<img src="{{ d.img }}" alt="{{ d.name }} cover" class="hero-cover" style="width: 240px; height: 320px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h1 id="dt" style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 300; color: #F2F5F7">{{ d.name }}</h1>
+<p style="margin: 0; color: #DCE3E9; max-width: 560px">{{ d.where }}</p>
+<div style="max-width: 420px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB"><span>{{ d.plab }}</span><span>{{ d.prog }}</span></div><span style="display: block; height: 4px; border-radius: 2px; background: rgba(242,245,247,.16)"><span style="display: block; height: 4px; border-radius: 2px; background: #66C0F4; width: {{ d.prog }}"></span></span></div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding: 16px 18px; border-radius: 16px; background: rgba(7,9,12,.35)">
+<span class="pw {{ d.glowCls }}"><span class="glow" aria-hidden="true"></span><button type="button" class="pb pb-xl {{ d.b.cls }}" onClick="{{ d.b.go }}" aria-label="{{ d.b.aria }}" style="{{ d.b.bg }}"><span class="pb-l">{{ d.b.label }}</span><span class="pb-s">{{ d.b.sub }}</span></button></span>
+<dl style="margin: 0; display: flex; gap: 28px; flex-wrap: wrap">
+<div><dt style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">LAST PLAYED</dt><dd style="margin: 2px 0 0; color: #F2F5F7">{{ d.last }}</dd></div>
+<div><dt style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">PLAY TIME</dt><dd style="margin: 2px 0 0; color: #F2F5F7">{{ d.hours }} hours</dd></div>
+<div style="min-width: 150px"><dt style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">ACHIEVEMENTS</dt><dd style="margin: 2px 0 0; color: #F2F5F7; display: flex; align-items: center; gap: 8px">{{ d.ach }}<span style="flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.12)"><span style="display: block; height: 3px; border-radius: 2px; background: #66C0F4; width: {{ d.achw }}"></span></span></dd></div>
+<div><dt style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">SIZE</dt><dd style="margin: 2px 0 0; color: #F2F5F7">{{ d.size }}</dd></div>
+</dl>
+<div style="margin-left: auto; display: flex; gap: 6px">
+<button type="button" class="ico" style="width: 40px; height: 40px; flex: none" aria-label="{{ d.favLabel }}" aria-pressed="{{ d.fav }}" onClick="{{ d.toggleFav }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="{{ d.favFill }}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg></button>
+<button type="button" class="ico" style="width: 40px; height: 40px; flex: none" aria-label="Properties for {{ d.name }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+<nav aria-label="Game sections" style="grid-column: 1 / -1" class="seg">
+<sc-for list="{{ dtabs }}" as="t"><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
+</nav>
+
+<sc-if value="{{ dOverview }}">
+<div style="grid-column: span 8; display: flex; flex-direction: column; gap: 14px">
+<section aria-labelledby="dact" style="background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<h2 id="dact" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Activity</h2>
+<sc-for list="{{ d.activity }}" as="a">
+<article style="display: flex; gap: 16px; align-items: flex-start; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.07)">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; width: 84px; flex: none; padding-top: 2px">{{ a.when }}</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #F2F5F7">{{ a.title }}</span><span style="font-size: 13px; color: #A3AFBA">{{ a.text }}</span></div>
+</article>
+</sc-for>
+</section>
+</div>
+<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 14px">
+<section aria-labelledby="dfr" style="background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<h2 id="dfr" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Friends who play</h2>
+<sc-if value="{{ d.hasFriends }}"><sc-for list="{{ d.friends }}" as="f"><div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 9px; background: #2A475E; box-shadow: inset 0 0 0 2px #59BF40; flex: none"></span><div style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><span style="color: #F2F5F7">{{ f.n }}</span><span style="font-size: 13px; color: #A3AFBA">{{ f.s }}</span></div><button type="button" class="ghost">{{ f.act }}</button></div></sc-for></sc-if>
+<sc-if value="{{ d.noFriends }}"><p style="margin: 0; font-size: 14px; color: #A3AFBA">None of your friends play this yet.</p><button type="button" class="ghost" style="align-self: flex-start">Invite a friend</button></sc-if>
+</section>
+<section aria-labelledby="dach" style="background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<h2 id="dach" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Achievements</h2>
+<p style="margin: 0; color: #F2F5F7">{{ d.achText }}</p>
+<span style="display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.08)"><span style="display: block; height: 6px; border-radius: 3px; background: #FFC82C; width: {{ d.achw }}"></span></span>
+<p style="margin: 0; font-size: 13px; color: #A3AFBA">{{ d.achNext }}</p>
+</section>
+</div>
+</sc-if>
+<sc-if value="{{ dOther }}">
+<section style="grid-column: 1 / -1; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0; align-items: flex-start">
+<h2 style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">{{ dTabName }}</h2>
+<p style="margin: 0; color: #DCE3E9">{{ dTabText }}</p>
+<button type="button" class="ghost" onClick="{{ toOverview }}">Back to Overview</button>
+</section>
+</sc-if>
+</sc-if>
 </div>
 </div></template>
 <template id="t-store"><div style="min-height: 1200px; background: #07090C; color: #C9D3DB; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 4px 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
@@ -476,7 +543,7 @@ S.library = class extends DCLogic {
     super(p);
     const b = (id) => 'art/' + id + '.jpg';
     const g = (name, id, st, hours, last, ach, size, tags, where, prog, plab, sess, extra) => Object.assign({ name, img: b(id), st, pct: 0, hours, last, ach, size, tags, fav: tags.includes('fav'), where, prog, plab, sess }, extra || {});
-    this.state = { resume: 'The Witcher 3', tab: 0, sort: 0, view: 'grid', pick: 0, phase: 'pre', games: [
+    this.state = { detail: null, dtab: 0, resume: 'The Witcher 3', tab: 0, sort: 0, view: 'grid', pick: 0, phase: 'pre', games: [
       g('The Witcher 3', '6c4694250d9d3dd7b31edea7e4cab36f', 'play', 112, 1, [41, 78], 50, ['inst', 'fav'], 'You stopped in Novigrad, on the quest “A Matter of Life and Death”.', 62, 'Main story', '2H 14M'),
       g('Counter-Strike 2', '6118efe777ec394f5a539e2a9b5a391c', 'update', 310, 2, [96, 167], 33, ['inst', 'fav'], 'Premier rating 14,210. You won your last match 13–9 on Ancient.', 40, 'Season progress', '48M', { upd: '1.2 GB' }),
       g("Baldur's Gate 3", '6c65697aa16ffadb18ce84863ad82f69', 'play', 64, 3, [31, 54], 122, ['inst', 'fav'], 'Act 2, Moonrise Towers. Your party: Shadowheart, Karlach and Gale.', 57, 'Main story', '3H 02M'),
@@ -516,7 +583,7 @@ S.library = class extends DCLogic {
   }
   set(name, patch) { this.setState({ games: this.state.games.map(x => x.name === name ? Object.assign({}, x, patch) : x) }); }
   btn(x) {
-    const go = (patch, after) => () => { this.set(x.name, patch); if (after) setTimeout(after, 1600); };
+    const go = (patch, after) => (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.set(x.name, patch); if (after) setTimeout(after, 1600); };
     const pct = Math.round(x.pct);
     const fill = (c1, c2) => 'background: linear-gradient(90deg, ' + c1 + ' ' + pct + '%, ' + c2 + ' ' + pct + '%)';
     switch (x.st) {
@@ -524,18 +591,20 @@ S.library = class extends DCLogic {
       case 'downloading': return { cls: 'pb-prog', label: 'Downloading', sub: pct + '%', aria: 'Pause download of ' + x.name, go: go({ st: 'paused' }), bg: fill('#2E5A78', 'rgba(26,38,51,.8)') };
       case 'paused': return { cls: 'pb-prog', label: 'Paused', sub: pct + '%', aria: 'Resume download of ' + x.name, go: go({ st: 'downloading' }), bg: fill('#3A4654', 'rgba(26,38,51,.8)') };
       case 'update': return { cls: 'pb-blue', label: 'Update', sub: x.upd || '', aria: 'Update ' + x.name + ' before playing', go: go({ st: 'updating', pct: 0 }), bg: '' };
-      case 'updating': return { cls: 'pb-prog', label: 'Updating', sub: pct + '%', aria: 'Updating ' + x.name, go: () => {}, bg: fill('#2E5A78', 'rgba(26,38,51,.8)') };
-      case 'launching': return { cls: 'pb-green pb-wait', label: 'Launching', sub: '', aria: x.name + ' is launching', go: () => {}, bg: '' };
+      case 'updating': return { cls: 'pb-prog', label: 'Updating', sub: pct + '%', aria: 'Updating ' + x.name, go: (e) => { if (e && e.stopPropagation) e.stopPropagation(); }, bg: fill('#2E5A78', 'rgba(26,38,51,.8)') };
+      case 'launching': return { cls: 'pb-green pb-wait', label: 'Launching', sub: '', aria: x.name + ' is launching', go: (e) => { if (e && e.stopPropagation) e.stopPropagation(); }, bg: '' };
       case 'running': return { cls: 'pb-run', label: 'Running', sub: 'Stop', aria: 'Stop ' + x.name, go: go({ st: 'play' }), bg: '' };
       default: return { cls: 'pb-green', label: 'Play', sub: '', aria: 'Play ' + x.name, go: go({ st: 'launching' }, () => this.set(x.name, { st: 'running' })), bg: '' };
     }
   }
+  open(name) { this.setState({ detail: name, dtab: 0 }); this.top(); }
+  top() { try { if (window.frameElement) window.frameElement.scrollIntoView({ block: 'start', behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
   swap(name) { this.setState({ resume: name }); const t = document.getElementById('cont'); if (t) t.closest('section').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   renderVals() {
     const S = this.state, G = S.games, by = (n) => G.find(x => x.name === n);
     window.SH = window.SH || {};
     window.SH.dl = G.filter(x => ['downloading', 'updating', 'paused'].includes(x.st)).map(x => ({ name: x.name, pct: Math.round(x.pct), st: x.st }));
-    const R = by(S.resume); window.SH.amb = R.img;
+    const R = by(S.resume); const D = S.detail ? by(S.detail) : null; window.SH.amb = (D || R).img;
     const ago = (d) => d <= 1 ? 'Yesterday' : d < 7 ? d + ' days ago' : d < 14 ? 'Last week' : d < 45 ? Math.round(d / 7) + ' weeks ago' : d < 400 ? Math.round(d / 30) + ' months ago' : 'In 2023';
     const dot = (x) => ({ play: '#59BF40', running: '#59BF40', launching: '#59BF40', update: '#66C0F4', updating: '#66C0F4', downloading: '#66C0F4', paused: '#8B98A5', install: '#4A5563' })[x.st];
     const state = (x) => ({ play: 'ready to play', running: 'running', launching: 'launching', update: 'update needed', updating: 'updating', downloading: 'downloading', paused: 'download paused', install: 'not installed' })[x.st];
@@ -551,7 +620,29 @@ S.library = class extends DCLogic {
     let acc = 0; const donut = donutRaw.map(([n, v, c]) => { const p = v / 146 * 100, o = { n, v, c, dash: (p - 1.2).toFixed(2) + ' 100', off: (-acc).toFixed(2) }; acc += p; return o; });
     return {
       phase: S.phase,
-      hero: { glowCls: ['play', 'running', 'launching'].includes(R.st) ? 'g1' : 'off', name: R.name, img: R.img, where: R.where, prog: R.prog + '%', plab: R.plab.toUpperCase(), b: this.btn(R), note: R.st === 'running' ? 'IN GAME NOW' : 'CLOUD SAVE SYNCED · LAST SESSION ' + R.sess },
+      back: () => { this.setState({ detail: null }); this.top(); },
+      d: D ? (() => {
+        const fr = { "Baldur's Gate 3": [{ n: 'mira.k', s: 'Playing now · co-op lobby, 1 slot open', act: 'Join' }], 'Counter-Strike 2': [{ n: 'theo_r', s: 'In a Premier match', act: 'Spectate' }], 'Dota 2': [{ n: 'jun', s: 'In queue', act: 'Invite' }], 'Red Dead Redemption 2': [{ n: 'mira.k', s: 'Finished it last month', act: 'Message' }] }[D.name] || [];
+        const act = [];
+        if (D.st === 'update') act.push({ when: 'TODAY', title: 'Update ready · ' + D.upd, text: 'Install it now so it does not hold you up when you press Play.' });
+        if (D.st === 'downloading' || D.st === 'paused') act.push({ when: 'NOW', title: 'Downloading · ' + Math.round(D.pct) + '%', text: 'You can keep browsing; Play appears when it is done.' });
+        if (D.sess !== '—') act.push({ when: ago(D.last).toUpperCase(), title: 'You played for ' + D.sess.toLowerCase().replace('h ', ' h ').replace('m', ' min'), text: D.where });
+        fr.forEach(f => act.push({ when: 'THIS WEEK', title: f.n + ' · ' + f.s.toLowerCase(), text: 'Friends who play show up here.' }));
+        act.push({ when: 'NOV 20', title: 'Patch notes', text: 'Stability fixes and performance improvements.' });
+        return { name: D.name, upper: D.name.toUpperCase(), img: D.img, where: D.where, prog: D.prog + '%', plab: D.plab.toUpperCase(), b: this.btn(D), glowCls: ['play', 'running', 'launching'].includes(D.st) ? 'g1' : 'off',
+          last: ago(D.last), hours: D.hours, size: D.size + ' GB', ach: D.ach[1] ? D.ach[0] + ' / ' + D.ach[1] : 'None', achw: D.ach[1] ? Math.round(D.ach[0] / D.ach[1] * 100) + '%' : '0%',
+          achText: D.ach[1] ? 'You have unlocked ' + D.ach[0] + ' of ' + D.ach[1] + ' (' + Math.round(D.ach[0] / D.ach[1] * 100) + '%)' : 'This game has no Steam achievements.',
+          achNext: D.ach[1] ? (D.ach[1] - D.ach[0]) + ' left to 100%' : '',
+          fav: D.fav, favFill: D.fav ? 'currentColor' : 'none', favLabel: D.fav ? 'Remove from favorites' : 'Add to favorites', toggleFav: () => this.set(D.name, { fav: !D.fav }),
+          friends: fr, hasFriends: fr.length > 0, noFriends: fr.length === 0, activity: act };
+      })() : {},
+      dtabs: ['Overview', 'Store page', 'DLC', 'Community hub', 'Discussions', 'Guides', 'Support'].map((label, i) => ({ label, on: i === S.dtab, pick: () => this.setState({ dtab: i }) })),
+      dOverview: S.dtab === 0, dOther: S.dtab !== 0,
+      dTabName: ['Overview', 'Store page', 'DLC', 'Community hub', 'Discussions', 'Guides', 'Support'][S.dtab],
+      dTabText: D ? ['', 'The store page for ' + D.name + ': price, reviews, system requirements.', 'Expansions and add-ons you own or can buy for ' + D.name + '.', 'Screenshots, artwork, videos and workshop items from players.', 'Forum threads about ' + D.name + ', newest first.', 'Player-written guides, sorted by rating.', 'Help with refunds, crashes and account issues for ' + D.name + '.'][S.dtab] : '',
+      toOverview: () => this.setState({ dtab: 0 }),
+      isHome: !D, isDetail: !!D,
+      hero: { open: () => this.open(R.name), glowCls: ['play', 'running', 'launching'].includes(R.st) ? 'g1' : 'off', name: R.name, img: R.img, where: R.where, prog: R.prog + '%', plab: R.plab.toUpperCase(), b: this.btn(R), note: R.st === 'running' ? 'IN GAME NOW' : 'CLOUD SAVE SYNCED · LAST SESSION ' + R.sess },
       quick: recent.map(x => ({ name: x.name, img: x.img, meta: x.st === 'update' ? 'Update needed before you play' : x.st === 'downloading' ? 'Downloading, ' + Math.round(x.pct) + '%' : ago(x.last) + ' · ' + x.hours + ' h', b: this.btn(x), swap: () => this.swap(x.name) })),
       pick: { name: pk.name, img: pk.img, why, b: this.btn(pk), skip: () => this.setState({ pick: S.pick + 1 }) },
       friends: [
@@ -563,7 +654,7 @@ S.library = class extends DCLogic {
       sorts: sortDefs.map(([label], i) => ({ label, on: i === S.sort, pick: () => this.setState({ sort: i }) })),
       isGrid: S.view === 'grid', isList: S.view === 'list',
       setGrid: () => this.setState({ view: 'grid' }), setList: () => this.setState({ view: 'list' }),
-      games: list.map(x => ({ name: x.name, img: x.img, dot: dot(x), state: state(x), hours: x.hours + ' H', last: ago(x.last).toUpperCase(), ach: x.ach[1] ? x.ach[0] + ' / ' + x.ach[1] : 'None', achw: x.ach[1] ? Math.round(x.ach[0] / x.ach[1] * 100) + '%' : '0%', size: x.size + ' GB', b: this.btn(x), fav: x.fav, favFill: x.fav ? 'currentColor' : 'none', favLabel: x.fav ? 'Remove ' + x.name + ' from favorites' : 'Add ' + x.name + ' to favorites', toggleFav: () => this.set(x.name, { fav: !x.fav }), swap: () => this.swap(x.name) })),
+      games: list.map(x => ({ name: x.name, img: x.img, dot: dot(x), state: state(x), hours: x.hours + ' H', last: ago(x.last).toUpperCase(), ach: x.ach[1] ? x.ach[0] + ' / ' + x.ach[1] : 'None', achw: x.ach[1] ? Math.round(x.ach[0] / x.ach[1] * 100) + '%' : '0%', size: x.size + ' GB', b: this.btn(x), fav: x.fav, favFill: x.fav ? 'currentColor' : 'none', favLabel: x.fav ? 'Remove ' + x.name + ' from favorites' : 'Add ' + x.name + ' to favorites', toggleFav: () => this.set(x.name, { fav: !x.fav }), swap: () => this.swap(x.name), open: () => this.open(x.name), key: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.open(x.name); } } })),
       years: years.map((h, i) => ({ h: Math.round(h / 290 * 86) + 'px', c: i === 10 ? '#66C0F4' : 'rgba(102,192,244,.35)', d: (i * 60) + 'ms' })),
       genres: [['Role-playing', 721, 33, '#66C0F4'], ['Shooter', 459, 21, '#E35E1C'], ['Strategy', 328, 15, '#FFC82C'], ['Simulation', 284, 13, '#59BF40'], ['Other', 392, 18, '#8B98A5']].map(([n, h, p, c], i) => ({ n, h, p: p + '%', c, w: Math.round(p / 33 * 100) + '%', d: (i * 90) + 'ms' })),
       donut,
