@@ -208,9 +208,9 @@
 /* bitmap heatmap pixels flicker on, then today blinks like a cursor */
 .bm-in{animation:bmIn .5s steps(1) both}
 @keyframes bmIn{0%{opacity:0}30%{opacity:1}45%{opacity:.25}60%,100%{opacity:1}}
-.bm-today rect:not([fill=transparent]){animation:bmBlink 1.6s steps(1) infinite}
+.bm-today rect:not(.bm-bg){animation:bmBlink 1.6s steps(1) infinite}
 @keyframes bmBlink{0%,60%{opacity:1}61%,100%{opacity:.35}}
-[data-bmap] g:hover rect[fill=transparent]{fill:rgba(255,255,255,.14)}
+[data-bmap] g:hover .bm-bg{fill:rgba(255,255,255,.16)}
 @media (prefers-reduced-motion: reduce){.bm-in,.bm-today rect{animation:none!important}}
 
 /* ---------- stats ---------- */

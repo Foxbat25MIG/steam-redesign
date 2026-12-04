@@ -23,17 +23,22 @@
     var lv = el.getAttribute('data-bmap'), n = lv.length, weeks = Math.ceil(n / 7), st = el.getAttribute('data-start').split('-'), d0 = new Date(+st[0], +st[1] - 1, +st[2]);
     var per = el.getAttribute('data-hrs') ? el.getAttribute('data-hrs').split(',') : null, hrs = (el.getAttribute('data-hours') || '0,0.8,1.6,2.6,4').split(',').map(Number), hl = +el.getAttribute('data-hl') || n, today = el.hasAttribute('data-today') ? +el.getAttribute('data-today') : n - 1;
     var key = el.getAttribute('data-key') || '', anim = !seen[key] && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); seen[key] = 1;
-    var P = 1.25, C = 3 * P + .75, W = weeks * C, H = 7 * C, s = '';
+    // lay the grid out on whole screen pixels so every pixel and gap is the same size
+    var avail = Math.max(120, el.clientWidth || el.getBoundingClientRect().width), gap = weeks > 40 ? 3 : 4;
+    var cell = Math.floor((avail + gap) / weeks) - gap, pad = cell >= 20 ? 3 : 2, sg = cell >= 20 ? 2 : 1, sub = Math.max(2, Math.floor((cell - pad * 2 - sg * 2) / 3));
+    cell = pad * 2 + sub * 3 + sg * 2; var C = cell + gap, W = weeks * C - gap, H = 7 * C - gap, rr = Math.max(1, Math.round(sub * .3)), s = '';
     for (var i = 0; i < n; i++) {
       var L = +lv[i], w = Math.floor(i / 7), dd = i % 7, x = w * C, y = dd * C, dt = new Date(d0.getTime() + i * 864e5);
       if (i > today) continue;
       var dim = i <= today - hl, tip = '*' + DN[dd] + ', ' + dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '*|' + (L ? (per ? per[i] : hrs[L]) + ' h played' : 'Not played');
-      s += '<g data-tip="' + tip + '"' + (dim ? ' opacity=".35"' : '') + (i === today ? ' class="bm-today"' : '') + '><rect x="' + x + '" y="' + y + '" width="' + (3 * P - .25) + '" height="' + (3 * P - .25) + '" fill="transparent"/>';
-      for (var k2 = 0; k2 < 9; k2++) { var px = ORDER.indexOf(k2) < LIT[L], cx = x + (k2 % 3) * P, cy = y + Math.floor(k2 / 3) * P;
-        s += '<rect x="' + cx + '" y="' + cy + '" width="1" height="1" rx=".18" fill="' + (px ? COL[L] : '#1B2A38') + '"' + (px && anim ? ' class="bm-in" style="animation-delay:' + (w * 22 + ORDER.indexOf(k2) * 45) + 'ms"' : '') + '/>'; }
+      s += '<g data-tip="' + tip + '"' + (dim ? ' opacity=".38"' : '') + (i === today ? ' class="bm-today"' : '') + '><rect class="bm-bg" x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" rx="' + (rr + 1) + '" fill="' + (L ? 'rgba(102,192,244,.07)' : 'rgba(255,255,255,.035)') + '"/>';
+      for (var k2 = 0; k2 < 9; k2++) { var on = ORDER.indexOf(k2) < LIT[L], cx = x + pad + (k2 % 3) * (sub + sg), cy = y + pad + Math.floor(k2 / 3) * (sub + sg);
+        if (!on && !L) continue;
+        s += '<rect x="' + cx + '" y="' + cy + '" width="' + sub + '" height="' + sub + '" rx="' + rr + '" fill="' + (on ? COL[L] : 'rgba(102,192,244,.12)') + '"' + (on && anim ? ' class="bm-in" style="animation-delay:' + (w * 22 + ORDER.indexOf(k2) * 45) + 'ms"' : '') + '/>'; }
       s += '</g>';
     }
-    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block" shape-rendering="crispEdges" aria-hidden="true">' + s + '</svg>';
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" style="display:block" aria-hidden="true">' + s + '</svg>';
+    if (!el._ro && window.ResizeObserver) { var lw = avail; el._ro = new ResizeObserver(function () { var nw = el.clientWidth; if (Math.abs(nw - lw) > 8) { lw = nw; el._done = false; seen[key] = 1; bmap(el); } }); el._ro.observe(el); }
   };
   window.BMAP = bmap;
   var go = function () { fill(document); new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.matches('i[data-i]')) { if (n.parentNode) one(n); } else if (n.querySelector('i[data-i],[data-bmap]') || n.matches('[data-bmap]')) fill(n); }); }); }).observe(document.documentElement, { childList: true, subtree: true }); };
