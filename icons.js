@@ -5,6 +5,15 @@
   var one = function (el) { el.outerHTML = PX(el.getAttribute('data-i'), +el.getAttribute('data-s') || 18); };
   var fill = function (root) { [].forEach.call(root.querySelectorAll('i[data-i]'), one); };
   window.PXfill = fill;
+  // pixel avatars: a mirrored 5x5 pattern and a colour from the name, so every player looks different but fits the set
+  var HUES = [[102,192,244],[120,200,170],[150,140,240],[240,180,90],[110,200,110],[230,120,140],[90,170,220]], cache = {};
+  window.AVA = function (name) {
+    if (cache[name]) return cache[name];
+    var h = 2166136261; for (var i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    var c = HUES[h % HUES.length], fg = 'rgb(' + c.join(',') + ')', bg = 'rgb(' + c.map(function (v) { return Math.round(v * .18 + 14); }).join(',') + ')', r = '';
+    for (var y = 0; y < 5; y++) for (var x = 0; x < 3; x++) { if ((h >>> ((y * 3 + x) % 31)) & 1) { r += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="1" height="1"/>'; if (x < 2) r += '<rect x="' + (5 - x) + '" y="' + (y + 1) + '" width="1" height="1"/>'; } }
+    return (cache[name] = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect width="7" height="7" fill="' + bg + '"/><g fill="' + fg + '">' + r + '</g></svg>'));
+  };
   var go = function () { fill(document); new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType !== 1) return; if (n.matches('i[data-i]')) { if (n.parentNode) one(n); } else if (n.querySelector('i[data-i]')) fill(n); }); }); }).observe(document.documentElement, { childList: true, subtree: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

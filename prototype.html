@@ -7,7 +7,7 @@
 <title>Steam Dashboard Redesign</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ui.css?v=eeb1bf94">
+<link rel="stylesheet" href="ui.css?v=3e0fd0ac">
 <style>
 body{margin:0;background:#07090C;color:#C9D3DB;font-family:Figtree,system-ui,sans-serif;position:relative;overflow-x:hidden}
 #amb{position:absolute;left:0;right:0;top:0;height:1500px;z-index:0;pointer-events:none;overflow:hidden}
@@ -50,7 +50,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 .fr:hover{background:var(--fill)}.fr.hl-on{background:rgba(102,192,244,.18)}.fr.off{cursor:default;opacity:.6}.fr.off:hover{background:none}
 .fav{position:relative;flex:none;display:flex}.fav::after{content:'';position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:5px;background:var(--sc);box-shadow:0 0 0 2px #12161C}
 .fr .fmenu{opacity:0;transition:opacity .2s}.fr:hover .fmenu,.fr .fmenu:focus-visible,.fr .fmenu[aria-expanded=true]{opacity:1}
-.av{background:linear-gradient(135deg,#3A6E91,#1B2A38)!important}
+.av{background:var(--me) center/cover!important;image-rendering:pixelated}.pxa{image-rendering:pixelated}
 .pop-h{margin:0 0 8px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#8B98A5}
 .pop ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .pop li{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#F2F5F7}
@@ -82,7 +82,6 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 <span class="logo"><svg role="img" aria-label="Steam" width="24" height="24" viewBox="0 0 24 24" fill="#F2F5F7"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"></path></svg></span>
 <nav aria-label="Main" class="tabs"><a href="#store" data-tab="store">Store</a><a href="#library" data-tab="library">Library</a><a href="#community" data-tab="community">Community</a></nav>
 <div class="search" id="qWrap"><i data-i="search" data-s="16"></i><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search games, friends, store" autocomplete="off" role="combobox" aria-controls="qPop" aria-expanded="false"><kbd id="qKey" aria-hidden="true"><span>Ctrl</span><span>K</span></kbd></div>
-<div class="seg vseg" id="viewSeg" role="radiogroup" aria-label="View for"><button type="button" role="radio" data-v="everyone" aria-checked="false" onclick="setView('everyone')" data-tip="*Everyone*|Only what you need right now"><i data-i="users" data-s="14"></i>Everyone</button><button type="button" role="radio" data-v="heavy" aria-checked="true" onclick="setView('heavy')" data-tip="*Heavy gamer*|Everything, with stats and tools"><i data-i="gamepad" data-s="14"></i>Heavy gamer</button></div>
 <div class="right">
 <div class="dlwrap"><button class="hb" type="button" id="dlBtn" hidden aria-haspopup="true" aria-expanded="false"><i data-i="download" data-s="18"></i><span id="dlTxt"></span><span class="dlbar" id="dlRing"></span></button>
 <div class="panel" id="dlPop" hidden><p class="pop-h">Downloads</p><ul id="dlList"></ul></div></div>
@@ -100,8 +99,8 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4)">
 
 <sc-if value="{{ isHome }}">
-<div class="band" data-who="everyone" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">01</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Ready to play</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">Pick up where you left off. Every button shows if the game is ready.</p><span style="margin-left: auto; display: flex; align-items: center; gap: var(--s2)"><span class="who" tabindex="0" data-tip="*For everyone*|The few things you need right now|_Always shown_"><i data-i="users" data-s="14"></i>For everyone</span></span></div>
+<div class="band" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">01</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Ready to play</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">Pick up where you left off. Every button shows if the game is ready.</p></div>
 
 <section aria-labelledby="cont" style="grid-column: span 8; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; flex-direction: row; gap: var(--s6)">
 <img src="{{ hero.img }}" alt="{{ hero.name }} cover" class="hero-cover" data-vt="{{ hero.name }}">
@@ -128,8 +127,8 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 </sc-for>
 </section>
 
-<div class="band" data-who="everyone" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">02</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Up next</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">When you are not sure what to play.</p><span style="margin-left: auto; display: flex; align-items: center; gap: var(--s2)"><span class="who" tabindex="0" data-tip="*For everyone*|The few things you need right now|_Always shown_"><i data-i="users" data-s="14"></i>For everyone</span></span></div>
+<div class="band" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">02</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Up next</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">When you are not sure what to play.</p></div>
 
 <section aria-labelledby="bk" style="grid-column: span 6; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; flex-direction: row; align-items: center; gap: var(--s5)">
 <img src="{{ pick.img }}" alt="{{ pick.name }} cover" class="cover" style="width: 148px; height: 222px">
@@ -153,8 +152,8 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 </sc-for>
 </section>
 
-<div class="band" data-who="heavy" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">03</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Your library</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">Sort, filter and manage every game you own.</p><span style="margin-left: auto; display: flex; align-items: center; gap: var(--s2)"><span class="who heavy" tabindex="0" data-tip="*For the heavy gamer*|Depth: stats, management, communities|_Collapsed in the Everyone view_"><i data-i="gamepad" data-s="14"></i>For the heavy gamer</span><button type="button" class="ghost md band-more" onclick="setView('heavy')">Show</button></span></div>
+<div class="band" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">03</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Your library</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">Sort, filter and manage every game you own.</p></div>
 
 <section aria-labelledby="lib" style="grid-column: 1 / -1; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
@@ -186,8 +185,8 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 </sc-if>
 </section>
 
-<div class="band" data-who="heavy" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">04</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Your stats</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">How, what and when you play. Point at anything for details.</p><span style="margin-left: auto; display: flex; align-items: center; gap: var(--s2)"><span class="who heavy" tabindex="0" data-tip="*For the heavy gamer*|Depth: stats, management, communities|_Collapsed in the Everyone view_"><i data-i="gamepad" data-s="14"></i>For the heavy gamer</span><button type="button" class="ghost md band-more" onclick="setView('heavy')">Show</button></span></div>
+<div class="band" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">04</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Your stats</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">How, what and when you play. Point at anything for details.</p></div>
 
 <div style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap">
 <div role="tablist" aria-label="Time range" class="seg"><sc-for list="{{ ranges }}" as="r"><button type="button" role="tab" aria-selected="{{ r.on }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div>
@@ -209,9 +208,9 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 
 <section aria-labelledby="when" style="grid-column: span 8; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
 <div class="th"><h2 id="when" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">When you played</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">PEAK {{ st.peak }}</span></div>
-<div class="hlg" role="img" aria-label="{{ st.chartAria }}" style="position: relative; flex: 1; min-height: 168px; display: grid; grid-template-columns: repeat({{ st.n }}, minmax(0, 1fr)); gap: {{ st.gap }}; align-items: end">
+<div class="hlg" role="img" aria-label="{{ st.chartAria }}" style="position: relative; height: 168px; margin-top: auto; display: grid; grid-template-columns: repeat({{ st.n }}, minmax(0, 1fr)); grid-template-rows: 168px; gap: {{ st.gap }}; --bw: {{ st.bw }}">
 <span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: {{ st.avgY }}; border-top: 1px dashed rgba(255,255,255,.22); pointer-events: none"><span style="position: absolute; right: 0; bottom: 4px; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--text-3)">AVG {{ st.avg }} H</span></span>
-<sc-for list="{{ st.bars }}" as="x"><span class="gr hl" tabindex="0" data-m="{{ x.k }}" data-tip="{{ x.tip }}" style="display: block; height: {{ x.h }}; min-height: 3px; border-radius: 4px 4px 2px 2px; background: {{ x.c }}; --d: {{ x.d }}"></span></sc-for>
+<sc-for list="{{ st.bars }}" as="x"><span class="blk hl" tabindex="0" data-m="{{ x.k }}" data-tip="{{ x.tip }}" style="--bv: {{ x.h }}; --bc: {{ x.c }}; --d: {{ x.d }}"></span></sc-for>
 </div>
 <div aria-hidden="true" style="display: grid; grid-template-columns: repeat({{ st.n }}, minmax(0, 1fr)); gap: {{ st.gap }}; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; white-space: nowrap"><sc-for list="{{ st.axis }}" as="t"><span style="text-align: center">{{ t }}</span></sc-for></div>
 </section>
@@ -241,6 +240,24 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 <div class="foot" style="margin-top: auto"><div class="fv"><b>+<span data-count="{{ st.xp }}" data-ck="xp">{{ st.xpTxt }}</span></b><span>XP {{ st.xpWhen }}</span></div><div class="fv"><b>260</b><span>XP to level 43</span></div><div class="fv"><b>Top 9%</b><span>Of players</span></div></div>
 </section>
 
+<section aria-labelledby="rar" style="grid-column: span 6; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div class="th"><h2 id="rar" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Achievements by rarity</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">612 EARNED · ALL TIME</span></div>
+<span class="meter stack" role="img" aria-label="612 achievements: 9 ultra rare, 38 very rare, 96 rare, 469 common" style="background: linear-gradient(90deg, var(--d4) 0 1.5%, var(--d3) 1.5% 7.7%, var(--d2) 7.7% 23.4%, var(--d1) 23.4% 100%)"></span>
+<div class="hlg" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3)">
+<sc-for list="{{ rar.tiers }}" as="t"><div class="mini hl" tabindex="0" data-tip="{{ t.tip }}" style="gap: 2px; padding: var(--s3)"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{ t.c }}"></span><span class="mini-l">{{ t.n }}</span></span><span style="font-size: 22px; font-weight: 300; color: var(--text); font-variant-numeric: tabular-nums">{{ t.v }}</span><span style="font-size: 12px; color: var(--text-3)">{{ t.r }}</span></div></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--s2)"><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">RAREST YOU HAVE</span>
+<sc-for list="{{ rar.top }}" as="a"><button type="button" class="row tap" onClick="{{ a.open }}" style="display: flex; align-items: center; gap: var(--s3); padding: var(--s2)"><img src="{{ a.img }}" alt="" class="thumb" style="width: 36px; height: 36px"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="color: var(--text)">{{ a.n }}</span><span style="font-size: 13px; color: var(--text-3)">{{ a.g }}</span></span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--text-2)">{{ a.p }}</span></button></sc-for>
+</div>
+</section>
+<section aria-labelledby="chal" style="grid-column: span 6; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div class="th"><h2 id="chal" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Weekly challenges</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">RESETS IN 3 DAYS</span></div>
+<sc-for list="{{ chal.list }}" as="c"><div style="display: flex; align-items: center; gap: var(--s4); padding: var(--s2) 0">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; gap: var(--s3)"><span style="color: var(--text)">{{ c.t }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--text-2)">{{ c.v }}</span></span><span class="meter sm" style="--v: {{ c.pc }}"></span></span>
+<button type="button" class="{{ c.cls }}" onClick="{{ c.go }}" aria-label="{{ c.aria }}">{{ c.label }}</button>
+</div></sc-for>
+<div class="foot" style="margin-top: auto"><div class="fv"><b>{{ chal.done }}</b><span>Done this week</span></div><div class="fv"><b>{{ chal.xp }}</b><span>XP earned</span></div><div class="fv"><b>6 weeks</b><span>Challenge streak</span></div></div>
+</section>
 <section aria-labelledby="cmp" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
 <div class="th"><h2 id="cmp" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Completion</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">WHOLE LIBRARY</span></div>
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3)"><p style="margin: 0; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; font-size: 56px"><span data-count="146">146</span><span style="font-size: 18px; color: var(--text-3)"> games</span></p><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--text-2)">62% STARTED</span></div>
@@ -306,17 +323,30 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 
 <sc-if value="{{ dOverview }}">
 <section aria-labelledby="gst" style="grid-column: span 8; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
-<div class="th"><h2 id="gst" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Your stats in {{ d.name }}</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">PEAK {{ gs.peak }}</span></div>
-<div class="hlg" role="img" aria-label="{{ gs.aria }}" style="position: relative; height: 150px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: var(--s2); align-items: end">
-<sc-for list="{{ gs.bars }}" as="x"><span class="gr hl" tabindex="0" data-tip="{{ x.tip }}" style="display: block; height: {{ x.h }}; min-height: 3px; border-radius: 4px 4px 2px 2px; background: {{ x.c }}"></span></sc-for>
+<div class="th"><h2 id="gst" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Your play time in {{ d.name }}, 2026</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">PEAK {{ gs.peak }}</span></div>
+<div class="hlg" role="img" aria-label="{{ gs.aria }}" style="position: relative; height: 144px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 144px; gap: var(--s2); --bw: 40px">
+<sc-for list="{{ gs.bars }}" as="x"><span class="blk hl" tabindex="0" data-tip="{{ x.tip }}" style="--bv: {{ x.h }}; --bc: {{ x.c }}"></span></sc-for>
+<sc-if value="{{ gs.isQuiet }}"><p style="position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; color: var(--text-2); text-align: center">{{ gs.quiet }}</p></sc-if>
 </div>
 <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s2); font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; text-align: center"><sc-for list="{{ gs.axis }}" as="t"><span>{{ t }}</span></sc-for></div>
-<div class="foot"><div class="fv"><b>{{ gs.total }}</b><span>Total</span></div><div class="fv"><b>{{ gs.year }}</b><span>Last 12 months</span></div><div class="fv"><b>{{ gs.sessions }}</b><span>Sessions</span></div><div class="fv"><b>{{ gs.best }}</b><span>Longest session</span></div><div class="fv"><b>{{ gs.first }}</b><span>First played</span></div></div>
+<div class="foot"><div class="fv"><b>{{ gs.total }}</b><span>Total</span></div><div class="fv"><b>{{ gs.year }}</b><span>In 2026</span></div><div class="fv"><b>{{ gs.sessions }}</b><span>Sessions</span></div><div class="fv"><b>{{ gs.best }}</b><span>Longest session</span></div><div class="fv"><b>{{ gs.first }}</b><span>First played</span></div></div>
+</section>
+<section aria-labelledby="gprog" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div class="th"><h2 id="gprog" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">{{ gs.progLabel }}</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ d.ach }} ACHIEVEMENTS</span></div>
+<div class="hlg" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4)">
+<sc-for list="{{ gs.rows }}" as="r"><div class="hl" tabindex="0" data-tip="{{ r.tip }}" style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; gap: var(--s3); font-size: 14px"><span style="color: var(--text)">{{ r.l }}</span><span style="color: var(--text-3); text-align: right">{{ r.v }}</span></div><span class="meter sm" style="--v: {{ r.pc }}"></span></div></sc-for>
+</div>
+</section>
+<section aria-labelledby="gcard" style="grid-column: span 8; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div class="th"><h2 id="gcard" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Jump into</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">PICK UP RIGHT WHERE IT MATTERS</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3)">
+<sc-for list="{{ gs.cards }}" as="c"><button type="button" class="mini tap acard" onClick="{{ c.go }}" style="gap: var(--s2); padding: var(--s4); border-radius: var(--r-lg)"><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">{{ c.k }}</span><span style="color: var(--text); font-size: 15px; line-height: 1.3; min-height: 40px">{{ c.t }}</span><span class="meter sm" style="--v: {{ c.pc }}; height: 12px"></span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ c.e }}</span></button></sc-for>
+</div>
 </section>
 <section aria-labelledby="gcmp" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
-<div class="th"><h2 id="gcmp" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">You and others</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">HOURS</span></div>
-<div class="hlg" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s3)">
-<sc-for list="{{ gs.cmp }}" as="c"><div class="hl" tabindex="0" data-tip="{{ c.tip }}" style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: var(--text)">{{ c.n }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--text-2)">{{ c.v }}</span></div><span class="bar"><span style="display: block; height: 100%; border-radius: inherit; background: {{ c.c }}; width: {{ c.w }}"></span></span></div></sc-for>
+<div class="th"><h2 id="gcmp" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Hours played, you and others</h2></div>
+<div class="hlg" style="flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: var(--s3)">
+<sc-for list="{{ gs.cmp }}" as="c"><div class="hl" tabindex="0" data-tip="{{ c.tip }}" style="display: flex; align-items: center; gap: var(--s3)"><img src="{{ c.ava }}" alt="" class="thumb pxa" style="width: 36px; height: 36px"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; gap: var(--s2); font-size: 14px"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><span style="color: var(--text)">{{ c.n }}</span> <span style="color: var(--text-3)">· {{ c.who }}</span></span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--text-2)">{{ c.v }}</span></span><span class="bar"><span style="display: block; height: 100%; border-radius: inherit; background: {{ c.c }}; width: {{ c.w }}"></span></span></span></div></sc-for>
 </div>
 <p style="margin: 0; font-size: 13px; color: var(--text-3)">{{ gs.note }}</p>
 </section>
@@ -334,7 +364,7 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 <div style="grid-column: span 4; display: flex; flex-direction: column; gap: var(--s4)">
 <section aria-labelledby="dfr" style="background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
 <div class="th"><h2 id="dfr" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Friends who play</h2></div>
-<sc-if value="{{ d.hasFriends }}"><sc-for list="{{ d.friends }}" as="f"><div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 9px; background: #2A475E; box-shadow: inset 0 0 0 2px #59BF40; flex: none"></span><div style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><span style="color: #F2F5F7">{{ f.n }}</span><span style="font-size: 13px; color: #A3AFBA">{{ f.s }}</span></div><button type="button" class="ghost md fixw" onClick="{{ f.go }}">{{ f.act }}</button></div></sc-for></sc-if>
+<sc-if value="{{ d.hasFriends }}"><sc-for list="{{ d.friends }}" as="f"><div style="display: flex; align-items: center; gap: 12px"><img src="{{ f.ava }}" alt="" class="thumb" style="width: 36px; height: 36px; image-rendering: pixelated"><div style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><span style="color: #F2F5F7">{{ f.n }}</span><span style="font-size: 13px; color: #A3AFBA">{{ f.s }}</span></div><button type="button" class="ghost md fixw" onClick="{{ f.go }}">{{ f.act }}</button></div></sc-for></sc-if>
 <sc-if value="{{ d.noFriends }}"><p style="margin: 0; font-size: 14px; color: #A3AFBA">None of your friends play this yet.</p><button type="button" class="ghost md" style="align-self: flex-start" onClick="{{ d.invite }}">Invite a friend</button></sc-if>
 </section>
 <section aria-labelledby="dach" style="background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
@@ -413,8 +443,8 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 <template id="t-store"><div style="position: relative; color: #C9D3DB; font-family: var(--font); font-size: var(--fs-body); line-height: 1.45; padding: var(--s1) var(--s5) var(--s6); box-sizing: border-box">
 <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4)">
 <sc-if value="{{ isHome }}">
-<div class="band" data-who="everyone" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">01</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">For you</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Deals on games you already care about.</p><span style="margin-left: auto; display: flex; align-items: center; gap: var(--s2)"><span class="who" tabindex="0" data-tip="*For everyone*|The few things you need right now|_Always shown_"><i data-i="users" data-s="14"></i>For everyone</span></span></div>
+<div class="band" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">01</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">For you</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Deals on games you already care about.</p></div>
 
 <section aria-labelledby="ft" style="grid-column: span 8; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; position: relative; overflow: hidden; justify-content: center">
 <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_hero.jpg" alt="" aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; width: 72%; height: 100%; object-fit: cover; object-position: 70% 30%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%)">
@@ -440,8 +470,8 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: var(--s3); border-top: 1px solid var(--glass-line)"><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Cart: {{ cart }} · Wallet $12.40</span><button type="button" class="ghost" onClick="{{ toCart }}">View cart</button></div>
 </section>
 
-<div class="band" data-who="everyone" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">02</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Picked for you</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Every pick says why. You decide what shows.</p><span style="margin-left: auto; display: flex; align-items: center; gap: var(--s2)"><span class="who" tabindex="0" data-tip="*For everyone*|The few things you need right now|_Always shown_"><i data-i="users" data-s="14"></i>For everyone</span></span></div>
+<div class="band" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">02</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Picked for you</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Every pick says why. You decide what shows.</p></div>
 
 <section aria-labelledby="rec" style="grid-column: span 8; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
 <div class="th"><h2 id="rec" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Because you play RPGs and shooters</h2>
@@ -467,8 +497,14 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 <div class="act" style="margin-top: auto"><button type="button" class="ghost md" onClick="{{ dq.wish }}" aria-pressed="{{ dq.wished }}">{{ dq.wishLabel }}</button><button type="button" class="ghost md" onClick="{{ dq.next }}">Next in queue</button></div>
 </section>
 
-<div class="band" data-who="heavy" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">03</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Browse</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">For when you want to dig.</p><span style="margin-left: auto; display: flex; align-items: center; gap: var(--s2)"><span class="who heavy" tabindex="0" data-tip="*For the heavy gamer*|Depth: stats, management, communities|_Collapsed in the Everyone view_"><i data-i="gamepad" data-s="14"></i>For the heavy gamer</span><button type="button" class="ghost md band-more" onclick="setView('heavy')">Show</button></span></div>
+<section aria-labelledby="trend" style="grid-column: 1 / -1; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div class="th"><h2 id="trend" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Popular right now</h2><button type="button" class="ghost" onClick="{{ allGames }}">Browse all games</button></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s4)">
+<sc-for list="{{ trend }}" as="r"><article class="scard"><button type="button" class="tap" onClick="{{ r.open }}" aria-label="Open {{ r.name }}" style="display: flex; flex-direction: column; gap: var(--s2)"><img src="{{ r.img }}" alt="{{ r.name }} cover"><span style="color: var(--text); line-height: 1.25">{{ r.name }}</span><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">{{ r.meta }}</span></button><span style="display: flex; align-items: center; gap: var(--s2); min-height: 22px; margin-top: auto"><sc-if value="{{ r.sale }}"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: 5px; background: #2F4A1A; color: #BEEE11; font: 500 12px var(--mono)">{{ r.off }}</span></sc-if><span style="font: 400 13px var(--mono); color: var(--text)">{{ r.price }}</span></span><button type="button" class="pb pb-sm {{ r.b.cls }}" data-k="{{ r.b.k }}" data-st="{{ r.b.st }}" onClick="{{ r.b.go }}" aria-label="{{ r.b.aria }}" style="{{ r.b.bg }}"><span class="pb-l">{{ r.b.label }}</span><span class="pb-s">{{ r.b.sub }}</span></button></article></sc-for>
+</div>
+</section>
+<div class="band" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">03</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Browse</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">For when you want to dig.</p></div>
 
 <section aria-labelledby="top" style="grid-column: span 5; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
 <div class="th"><h2 id="top" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Top sellers this week</h2><button type="button" class="ghost" onClick="{{ topAll }}">{{ topLabel }}</button></div>
@@ -485,11 +521,9 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 </ol>
 </section>
 
-<section aria-labelledby="cat" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
-<div class="th"><h2 id="cat" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Categories, by how much you play them</h2></div>
-<div class="hlg" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s3)">
-<sc-for list="{{ cats }}" as="k"><a href="#" class="hl" data-tip="{{ k.tip }}" data-toast="{{ k.toast }}" style="display: flex; flex-direction: column; gap: var(--s1); text-decoration: none"><span style="display: flex; justify-content: space-between"><span style="color: var(--text)">{{ k.n }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ k.v }}</span></span><span class="bar" style="height: 4px"><span style="background: {{ k.c }}; width: {{ k.w }}"></span></span></a></sc-for>
-</div>
+<section aria-labelledby="cat" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: var(--s1)">
+<div class="th" style="margin-bottom: 12px"><h2 id="cat" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Browse by category</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">YOUR SHARE</span></div>
+<sc-for list="{{ cats }}" as="k"><button type="button" class="row tap hl" onClick="{{ k.open }}" data-tip="{{ k.tip }}" style="display: flex; flex-direction: column; gap: 6px; padding: var(--s2)"><span style="display: flex; justify-content: space-between; gap: var(--s3)"><span style="color: var(--text)">{{ k.n }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ k.cnt }} GAMES · {{ k.v }}</span></span><span class="bar" style="height: 4px"><span style="display: block; height: 100%; border-radius: inherit; background: {{ k.c }}; width: {{ k.w }}"></span></span></button></sc-for>
 </section>
 
 <section aria-labelledby="pts" style="grid-column: span 3; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
@@ -540,7 +574,7 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 
 <section aria-labelledby="sfr" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
 <div class="th"><h2 id="sfr" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Friends</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ g.frN }}</span></div>
-<sc-if value="{{ g.hasFr }}"><sc-for list="{{ g.fr }}" as="f"><div style="display: flex; align-items: center; gap: var(--s3)"><span class="av" aria-hidden="true" style="width: 36px; height: 36px; border-radius: var(--r-thumb); flex: none"></span><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><span style="color: var(--text)">{{ f.n }}</span><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">{{ f.s }}</span></span></div></sc-for></sc-if>
+<sc-if value="{{ g.hasFr }}"><sc-for list="{{ g.fr }}" as="f"><div style="display: flex; align-items: center; gap: var(--s3)"><img src="{{ f.ava }}" alt="" class="thumb" style="width: 36px; height: 36px; image-rendering: pixelated"><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><span style="color: var(--text)">{{ f.n }}</span><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">{{ f.s }}</span></span></div></sc-for></sc-if>
 <sc-if value="{{ g.noFr }}"><p style="margin: 0; color: var(--text-3)">None of your friends own this yet. Be the first and invite them.</p></sc-if>
 </section>
 
@@ -589,13 +623,30 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 <div class="act" style="margin-top: auto; gap: var(--s3)"><span class="pw {{ buyGlow }}"><span class="glow" aria-hidden="true"></span><button type="button" class="pb pb-lg {{ buy.cls }}" data-k="{{ buy.k }}" data-st="{{ buy.st }}" onClick="{{ buy.go }}" aria-label="{{ buy.aria }}" style="{{ buy.bg }}"><span class="pb-l">{{ buy.label }}</span><span class="pb-s">{{ buy.sub }}</span></button></span><button type="button" class="ghost lg" onClick="{{ gift }}">Gift</button></div>
 </section>
 </sc-if>
+<sc-if value="{{ isCat }}">
+<div style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding-top: var(--s4)">
+<button type="button" class="ghost" onClick="{{ home }}" aria-label="Back to the store"><i data-i="arrow-left" data-s="14"></i>Store</button>
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">STORE / {{ cv.upper }}</span>
+<button type="button" class="ghost" style="margin-left: auto" onClick="{{ toCart }}">Cart · {{ cartN }}</button>
+</div>
+<section aria-labelledby="cvh" style="grid-column: 1 / -1; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div class="th"><h1 id="cvh" style="margin: 0; font-size: 32px; font-weight: 300; color: var(--text)">{{ cv.title }}</h1><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ cv.count }}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--s4); flex-wrap: wrap">
+<div class="chips" role="group" aria-label="Category"><sc-for list="{{ cv.chips }}" as="c"><button type="button" class="chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+<div role="tablist" aria-label="Sort" class="seg"><sc-for list="{{ cv.sorts }}" as="t"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s5) var(--s4)">
+<sc-for list="{{ cv.list }}" as="r"><article class="scard"><button type="button" class="tap" onClick="{{ r.open }}" aria-label="Open {{ r.name }}" style="display: flex; flex-direction: column; gap: var(--s2)"><img src="{{ r.img }}" alt="{{ r.name }} cover"><span style="color: var(--text); line-height: 1.25">{{ r.name }}</span><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">{{ r.meta }}</span></button><span style="display: flex; align-items: center; gap: var(--s2); min-height: 22px; margin-top: auto"><sc-if value="{{ r.sale }}"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: 5px; background: #2F4A1A; color: #BEEE11; font: 500 12px var(--mono)">{{ r.off }}</span></sc-if><span style="font: 400 13px var(--mono); color: var(--text)">{{ r.price }}</span></span><button type="button" class="pb pb-sm {{ r.b.cls }}" data-k="{{ r.b.k }}" data-st="{{ r.b.st }}" onClick="{{ r.b.go }}" aria-label="{{ r.b.aria }}" style="{{ r.b.bg }}"><span class="pb-l">{{ r.b.label }}</span><span class="pb-s">{{ r.b.sub }}</span></button></article></sc-for>
+</div>
+</section>
+</sc-if>
 </div>
 </div></template>
 <template id="t-community"><div style="position: relative; color: #C9D3DB; font-family: var(--font); font-size: var(--fs-body); line-height: 1.45; padding: var(--s1) var(--s5) var(--s6); box-sizing: border-box">
 <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4)">
 
-<div class="band" data-who="everyone" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">01</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Friends now</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Who is online and what you can join.</p><span style="margin-left: auto; display: flex; align-items: center; gap: var(--s2)"><span class="who" tabindex="0" data-tip="*For everyone*|The few things you need right now|_Always shown_"><i data-i="users" data-s="14"></i>For everyone</span></span></div>
+<div class="band" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">01</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Friends now</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Who is online and what you can join.</p></div>
 
 <section aria-labelledby="on" style="grid-column: span 7; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: var(--s2)">
 <div class="th" style="margin-bottom: 8px"><h2 id="on" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Online</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--green)">3 OF 24 FRIENDS</span></div>
@@ -621,8 +672,8 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 </div>
 </section>
 
-<div class="band" data-who="everyone" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">02</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Activity</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">What your friends did lately.</p><span style="margin-left: auto; display: flex; align-items: center; gap: var(--s2)"><span class="who" tabindex="0" data-tip="*For everyone*|The few things you need right now|_Always shown_"><i data-i="users" data-s="14"></i>For everyone</span></span></div>
+<div class="band" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">02</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Activity</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">What your friends did lately.</p></div>
 
 <section aria-labelledby="feed" style="grid-column: span 8; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: 0">
 <h2 id="feed" class="sr">Friend activity</h2>
@@ -645,15 +696,40 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 </sc-if>
 <sc-if value="{{ dc.on }}">
 <p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">SQUAD HQ · GENERAL VOICE</p>
-<sc-for list="{{ dc.voice }}" as="v"><div style="display: flex; align-items: center; gap: var(--s3)"><span class="av" style="width: 32px; height: 32px; border-radius: var(--r-thumb); flex: none; box-shadow: {{ v.ring }}"></span><span style="flex: 1; color: var(--text)">{{ v.n }}</span><span style="color: {{ v.mc }}" data-tip="{{ v.tip }}"><i data-i="{{ v.icon }}" data-s="16"></i></span></div></sc-for>
+<sc-for list="{{ dc.voice }}" as="v"><div style="display: flex; align-items: center; gap: var(--s3)"><img src="{{ v.ava }}" alt="" class="thumb" style="width: 32px; height: 32px; image-rendering: pixelated; box-shadow: {{ v.ring }}"><span style="flex: 1; color: var(--text)">{{ v.n }}</span><span style="color: {{ v.mc }}" data-tip="{{ v.tip }}"><i data-i="{{ v.icon }}" data-s="16"></i></span></div></sc-for>
 <div class="act" style="margin-top: auto"><button type="button" class="pb {{ dc.joinCls }}" data-k="voice" data-st="{{ dc.joinSt }}" onClick="{{ dc.join }}"><span class="pb-l">{{ dc.joinLabel }}</span></button><button type="button" class="ghost md" onClick="{{ dc.manage }}">Manage</button></div>
 </sc-if>
 </section>
 
-<div class="band" data-who="heavy" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">03</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Your communities</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Mods, threads and the market for your games.</p><span style="margin-left: auto; display: flex; align-items: center; gap: var(--s2)"><span class="who heavy" tabindex="0" data-tip="*For the heavy gamer*|Depth: stats, management, communities|_Collapsed in the Everyone view_"><i data-i="gamepad" data-s="14"></i>For the heavy gamer</span><button type="button" class="ghost md band-more" onclick="setView('heavy')">Show</button></span></div>
+<div class="band" style="grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">03</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Your communities</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Mods, threads and the market for your games.</p></div>
 
-<section aria-labelledby="wk" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: var(--s2)">
+<section aria-labelledby="mk" style="grid-column: 1 / -1; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div class="th"><h2 id="mk" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Community Market</h2><div style="display: flex; align-items: center; gap: var(--s3)"><div role="tablist" aria-label="Price range" class="seg"><sc-for list="{{ mk.ranges }}" as="r"><button type="button" role="tab" aria-selected="{{ r.on }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div><button type="button" class="ghost" data-toast="Opens the full Community Market">View market</button></div></div>
+<div style="display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s5)">
+<div style="display: flex; flex-direction: column; gap: var(--s1)"><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; padding: 0 var(--s2) var(--s2)">YOUR WATCHLIST</span>
+<sc-for list="{{ mk.items }}" as="i"><button type="button" class="row tap" aria-pressed="{{ i.on }}" onClick="{{ i.pick }}" style="display: grid; grid-template-columns: 36px minmax(0, 1fr) 64px; align-items: center; gap: var(--s3); padding: var(--s2); background: {{ i.bg }}">
+<img src="{{ i.img }}" alt="" class="thumb" style="width: 36px; height: 36px">
+<span style="min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ i.n }}</span><span style="display: flex; gap: var(--s2); font: 400 12px var(--mono)"><span style="color: var(--text-2)">{{ i.price }}</span><span style="color: {{ i.cc }}">{{ i.chg }}</span></span></span>
+<svg viewBox="0 0 64 24" width="64" height="24" aria-hidden="true"><polyline points="{{ i.spark }}" fill="none" stroke="{{ i.sc }}" stroke-width="1.5"></polyline></svg>
+</button></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: var(--s3); min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s4); flex-wrap: wrap"><div><p style="margin: 0; color: var(--text); font-size: 17px">{{ mk.sel.n }}</p><p style="margin: 4px 0 0; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ mk.sel.sub }}</p></div><div style="display: flex; align-items: baseline; gap: var(--s3)"><span style="font-size: 40px; line-height: 1; font-weight: 300; color: var(--text); font-variant-numeric: tabular-nums">{{ mk.sel.price }}</span><span style="font: 400 13px var(--mono); color: {{ mk.sel.cc }}">{{ mk.sel.chg }}</span></div></div>
+<div class="hlg" role="img" aria-label="{{ mk.sel.aria }}" style="position: relative; height: 150px">
+<svg viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><defs><linearGradient id="mkfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#66C0F4" stop-opacity=".28"></stop><stop offset="1" stop-color="#66C0F4" stop-opacity="0"></stop></linearGradient></defs><line x1="0" y1="{{ mk.sel.avgY }}" x2="600" y2="{{ mk.sel.avgY }}" stroke="rgba(255,255,255,.2)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></line><path d="{{ mk.sel.area }}" fill="url(#mkfill)"></path><polyline points="{{ mk.sel.line }}" fill="none" stroke="#66C0F4" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg>
+<sc-for list="{{ mk.sel.pts }}" as="p"><span class="hl" tabindex="0" data-tip="{{ p.tip }}" style="position: absolute; left: {{ p.x }}; top: {{ p.y }}; width: 18px; height: 18px; margin: -9px 0 0 -9px; display: flex; align-items: center; justify-content: center"><span style="width: {{ p.s }}; height: {{ p.s }}; border-radius: 4px; background: {{ p.c }}; box-shadow: 0 0 0 2px #10151C"></span></span></sc-for>
+<span style="position: absolute; right: 0; top: calc({{ mk.sel.avgPct }} - 18px); font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">MEDIAN {{ mk.sel.med }}</span>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat({{ mk.sel.n2 }}, minmax(0, 1fr)); grid-template-rows: 48px; gap: 2px; --bw: 100%"><sc-for list="{{ mk.sel.vol }}" as="v"><span class="blk" style="--bv: {{ v }}; --bc: var(--d2)"></span></sc-for></div>
+<div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span>{{ mk.sel.from }}</span><span>SALES VOLUME</span><span>{{ mk.sel.to }}</span></div>
+<div class="foot" style="align-items: center"><div class="fv"><b>{{ mk.sel.low }}</b><span>Lowest listing</span></div><div class="fv"><b>{{ mk.sel.med }}</b><span>Median sale</span></div><div class="fv"><b>{{ mk.sel.sold }}</b><span>Sold in 24 h</span></div><div class="fv"><b>{{ mk.sel.own }}</b><span>You own</span></div>
+<div class="act" style="margin-left: auto"><button type="button" class="pb pb-green" onClick="{{ mk.buy }}"><span class="pb-l">Buy</span><span class="pb-s">{{ mk.sel.low }}</span></button><button type="button" class="ghost md" onClick="{{ mk.sell }}">Sell</button><button type="button" class="ghost md" aria-pressed="{{ mk.sel.alert }}" onClick="{{ mk.alert }}">{{ mk.sel.alertLabel }}</button></div></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="wk" style="grid-column: span 6; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: var(--s2)">
 <div class="th" style="margin-bottom: 8px"><h2 id="wk" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Workshop</h2><button type="button" class="ghost" data-toast="Opens the Workshop for your games">Browse</button></div>
 <sc-for list="{{ mods }}" as="m">
 <div class="row" style="display: flex; align-items: center; gap: var(--s3); padding: var(--s2)">
@@ -664,23 +740,13 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 </sc-for>
 </section>
 
-<section aria-labelledby="ds" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: var(--s2)">
+<section aria-labelledby="ds" style="grid-column: span 6; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: var(--s2)">
 <div class="th" style="margin-bottom: 8px"><h2 id="ds" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Discussions you follow</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">5 NEW REPLIES</span></div>
 <sc-for list="{{ threads }}" as="d">
 <a href="#" class="row" data-toast="Opens the thread: {{ d.t }}" style="display: flex; flex-direction: column; gap: var(--s1); padding: var(--s2); text-decoration: none"><span style="color: var(--text)">{{ d.t }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ d.g }} · {{ d.r }} REPLIES · <span style="color: {{ d.nc }}">{{ d.n }}</span></span></a>
 </sc-for>
 </section>
 
-<section aria-labelledby="mk" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
-<div class="th"><h2 id="mk" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Market watch</h2><button type="button" class="ghost" data-toast="Opens the Community Market listing">View listing</button></div>
-<div><p style="margin: 0; color: var(--text)">AK-47 | Redline</p><p style="margin: var(--s1) 0 0; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FIELD-TESTED · COUNTER-STRIKE 2</p></div>
-<div style="display: flex; align-items: baseline; gap: var(--s3)"><span style="font-size: 44px; line-height: 1; font-weight: 300; color: var(--text); font-variant-numeric: tabular-nums">$38.12</span><span style="font: 400 13px var(--mono); color: var(--green)">▲ 6.4%</span></div>
-<div class="hlg" role="img" aria-label="Price over 7 days, rising from $35.80 to $38.12" style="position: relative; flex: 1; min-height: 72px">
-<svg viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><polyline points="4,48 42,44 80,50 118,38 156,40 194,26 236,14" fill="none" stroke="#66C0F4" stroke-width="2" vector-effect="non-scaling-stroke"></polyline><line x1="0" y1="63" x2="240" y2="63" stroke="rgba(255,255,255,.12)" vector-effect="non-scaling-stroke"></line></svg>
-<sc-for list="{{ mkt }}" as="p"><span class="hl" tabindex="0" data-tip="{{ p.tip }}" style="position: absolute; left: {{ p.x }}; top: {{ p.y }}; width: 24px; height: 24px; margin: -12px 0 0 -12px; display: flex; align-items: center; justify-content: center"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{ p.c }}; box-shadow: 0 0 0 2px #10151C"></span></span></sc-for>
-</div>
-<div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span>LOW $35.80</span><span>2 IN YOUR INVENTORY</span></div>
-</section>
 
 <section aria-labelledby="sh" style="grid-column: 1 / -1; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
 <div class="th"><h2 id="sh" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Screenshots</h2>
@@ -692,12 +758,12 @@ section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0
 
 </div>
 </div></template>
-<script src="icons.js?v=eeb1bf94"></script>
-<script src="ui.js?v=eeb1bf94"></script>
+<script src="icons.js?v=3e0fd0ac"></script>
+<script src="ui.js?v=3e0fd0ac"></script>
 <script>
 {
 const S = {};
-const ART = {"6c4694250d9d3dd7b31edea7e4cab36f": 292030, "029a8f1db3d8f554a77522519962ff7d": 209650, "2255ebf08e6a3676b4be5aa9d195ce8e": 1903340, "6c65697aa16ffadb18ce84863ad82f69": 1086940, "e2d69246947402bfefed0fafc2acb79b": 2358720, "6118efe777ec394f5a539e2a9b5a391c": 730, "d131c340cd8d0e4a0d6df5bb380163dc": 570, "c46593b12a5dc73667e83396998dede9": 2488620, "e56248cce128b4319fe33a29c58dd038": 1430190, "ffe68c3909ab0fd22cafe1b2040d2e19": 1771300, "04526882d7c7e3079f776efc3d299450": 2767030, "1e697ce34fed97aedc6bc6e684345e2e": 578080, "56a07b1bd0a0af49da4c2c1a15e8df1e": 1174180, "93a23ecb88f321fc2bea5346703ce974": 1222670, "32c5e599e7a69a2b14b1d15f26131431": 2183900}, art = (id, k) => 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/' + ART[id] + (k === 'w' ? '/library_hero.jpg' : '/library_600x900_2x.jpg');
+const ART = {"6c4694250d9d3dd7b31edea7e4cab36f": 292030, "029a8f1db3d8f554a77522519962ff7d": 209650, "2255ebf08e6a3676b4be5aa9d195ce8e": 1903340, "6c65697aa16ffadb18ce84863ad82f69": 1086940, "e2d69246947402bfefed0fafc2acb79b": 2358720, "6118efe777ec394f5a539e2a9b5a391c": 730, "d131c340cd8d0e4a0d6df5bb380163dc": 570, "c46593b12a5dc73667e83396998dede9": 2488620, "e56248cce128b4319fe33a29c58dd038": 1430190, "ffe68c3909ab0fd22cafe1b2040d2e19": 1771300, "04526882d7c7e3079f776efc3d299450": 2767030, "1e697ce34fed97aedc6bc6e684345e2e": 578080, "56a07b1bd0a0af49da4c2c1a15e8df1e": 1174180, "93a23ecb88f321fc2bea5346703ce974": 1222670, "32c5e599e7a69a2b14b1d15f26131431": 2183900}, art = (id, k) => 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/' + (ART[id] || id) + (k === 'w' ? '/library_hero.jpg' : '/library_600x900_2x.jpg');
 class DCLogic {
   constructor(props) { this.props = props || {}; this.state = {}; }
   setState(p) { Object.assign(this.state, p); draw(false); }
@@ -717,7 +783,7 @@ S.library = class extends DCLogic {
       g('Kingdom Come II', 'ffe68c3909ab0fd22cafe1b2040d2e19', 'play', 31, 14, [22, 60], 100, ['inst', 'back'], 'Kuttenberg, main quest “The Hunt”.', 38, 'Main story', '2H 05M'),
       g('F1 24', 'c46593b12a5dc73667e83396998dede9', 'play', 12, 33, [9, 49], 80, ['inst'], 'Career mode, season 2, round 7 of 24.', 29, 'Season', '35M'),
       g('Marvel Rivals', '04526882d7c7e3079f776efc3d299450', 'play', 41, 9, [27, 40], 70, ['inst', 'fav'], 'Competitive, Gold I. Two wins to promotion.', 80, 'To Platinum', '1H 22M'),
-      g('Red Dead Redemption 2', '56a07b1bd0a0af49da4c2c1a15e8df1e', 'install', 4, 700, [6, 52], 119, ['back'], 'Chapter 1, Colter. You played 4 hours in 2023.', 6, 'Main story', '—'),
+      g('Red Dead Redemption 2', '56a07b1bd0a0af49da4c2c1a15e8df1e', 'install', 4, 1100, [6, 52], 119, ['back'], 'Chapter 1, Colter. You played 4 hours in 2023.', 6, 'Main story', '—'),
       g('Space Marine 2', '32c5e599e7a69a2b14b1d15f26131431', 'install', 18, 60, [20, 45], 75, ['back'], 'Campaign operation 2 of 6.', 30, 'Campaign', '—')
     ] };
   }
@@ -785,7 +851,7 @@ S.library = class extends DCLogic {
         { l: 'Top game', v: X.top[0][0], tip: '*' + X.top[0][0] + '*|' + fmt(X.top[0][1]) + ' h · ' + Math.round(X.top[0][1] / total * 100) + '% of your time' }],
       peak: (pk[1] + ' · ' + fmt(pk[2]) + ' H').toUpperCase(), avg: avg >= 10 ? Math.round(avg) : avg.toFixed(1), avgY: (avg / max * 100).toFixed(1) + '%',
       n: hs.length, gap: hs.length > 20 ? '3px' : 'var(--s2)', chartAria: 'Hours played per ' + unit + ', peak ' + pk[1] + ' with ' + pk[2] + ' hours',
-      bars: X.b.map((x, i) => ({ k: 'b' + i, h: Math.max(2, x[2] / max * 100).toFixed(1) + '%', c: x === pk ? 'var(--d4)' : 'var(--d2)', d: (i * (hs.length > 20 ? 18 : 50)) + 'ms', tip: '*' + x[1] + '*|' + fmt(x[2]) + ' h · mostly ' + x[3] })),
+      bw: hs.length > 20 ? '100%' : '40px', bars: X.b.map((x, i) => ({ k: 'b' + i, h: (Math.max(1, Math.round(x[2] / max * 14)) / 14 * 100).toFixed(2) + '%', c: x === pk ? 'var(--d4)' : 'var(--d3)', d: (i * (hs.length > 20 ? 18 : 50)) + 'ms', tip: '*' + x[1] + '*|' + fmt(x[2]) + ' h · mostly ' + x[3] })),
       axis: X.b.map(x => range === 'month' ? x[0] : x[0].toUpperCase()),
       top: X.top.map(([n, h], i) => ({ k: 't' + i, name: n, h: fmt(h), img: img(n), w: Math.round(h / X.top[0][1] * 100) + '%', d: (i * 90) + 'ms', tip: '*' + n + '*|' + fmt(h) + ' h · ' + Math.round(h / total * 100) + '% of your time|_Click to open the game_', open: () => this.open(n) })),
       genres: GN.map(([n], i) => ({ k: 'g' + i, n, c: X.gen[i] === gmax ? 'var(--d4)' : 'var(--d3)', p: gsum ? Math.round(X.gen[i] / gsum * 100) + '%' : '0%', w: gmax ? (X.gen[i] / gmax * 100).toFixed(1) + '%' : '0%', d: (i * 90) + 'ms', tip: '*' + n + '*|' + fmt(X.gen[i]) + ' h · ' + (gsum ? Math.round(X.gen[i] / gsum * 100) : 0) + '% of your time' })) };
@@ -846,18 +912,53 @@ S.library = class extends DCLogic {
   }
   open(name) { this.setState({ detail: name, dtab: 0 }); this.top(); }
   gstats(D) {
-    const seed = [...D.name].reduce((a, c) => a + c.charCodeAt(0), 0); let s = seed; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-    const year = Math.max(2, Math.min(D.hours, Math.round(D.hours * .3) + 6)), M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const w = M.map((_, i) => (r() < .3 ? .05 : .4 + r()) * (i > 8 ? 1.6 : 1)), sw = w.reduce((a, x) => a + x, 0), hs = w.map(x => Math.round(x / sw * year * 10) / 10), max = Math.max(...hs), pk = hs.indexOf(max);
-    const fr = { "Baldur's Gate 3": [['Leopard_2A7', 180]], 'Counter-Strike 2': [['Dust2_Rush', 1240]], 'Dota 2': [['Typhoon_SSN', 2900]], 'The Witcher 3': [['Leopard_2A7', 41]] }[D.name] || [];
-    const avg = Math.max(8, Math.round(D.hours * (.5 + r() * .6)));
-    const rows = [['You', D.hours, 'var(--d4)']].concat(fr.map(([n, h]) => [n, h, 'var(--d3)'])).concat([['Average player', avg, 'var(--d2)']]), top = Math.max(...rows.map(x => x[1]));
-    const sess = Math.max(1, Math.round(D.hours / 1.6));
-    return { peak: (M[pk] + ' · ' + max + ' H').toUpperCase(), aria: 'Hours per month in ' + D.name + ' over the last 12 months',
-      bars: hs.map((h, i) => ({ h: Math.max(2, h / max * 100).toFixed(1) + '%', c: i === pk ? 'var(--d4)' : 'var(--d2)', tip: '*' + M[i] + (i === 11 ? ' (so far)' : '') + '*|' + h + ' h in ' + D.name })), axis: M.map(x => x.toUpperCase()),
-      total: D.hours.toLocaleString('en-US') + ' h', year: Math.round(year) + ' h', sessions: sess.toLocaleString('en-US'), best: (2 + Math.round(r() * 5)) + ' h ' + String(Math.round(r() * 59)).padStart(2, '0') + ' m', first: String(2016 + (seed % 9)),
-      cmp: rows.map(([n, h, c]) => ({ n, v: h.toLocaleString('en-US'), c, w: (h / top * 100).toFixed(1) + '%', tip: '*' + n + '*|' + h.toLocaleString('en-US') + ' h in ' + D.name })),
-      note: D.hours >= avg ? 'You have played more than the average player.' : 'You have played less than the average player so far.' };
+    // every number here follows the game's own progress, hours and last-played date
+    const P = {
+      'The Witcher 3': { first: 2019, m: [0, 0, 0, 0, 0, 0, 0, 6, 18, 24, 30, 9], best: '4 h 40 m', kind: 'story', avg: 61, fr: [['Leopard_2A7', 41]],
+        rows: [['Main story', 'Act 2 · Novigrad', 62], ['Side quests', '48 of 120', 40], ['Witcher contracts', '14 of 31', 45], ['Gwent cards', '92 of 200', 46]],
+        cards: [['Main quest', 'A Matter of Life and Death', 'About 25 min', 70], ['Contract', 'The Merry Widow of Novigrad', 'About 30 min', 0], ['Gwent', 'Beat the Novigrad innkeeper', 'About 10 min', 0]] },
+      "Baldur's Gate 3": { first: 2025, m: [0, 0, 0, 0, 0, 0, 0, 0, 12, 18, 26, 8], best: '5 h 10 m', kind: 'story', avg: 85, fr: [['Leopard_2A7', 180]],
+        rows: [['Main story', 'Act 2 · Moonrise Towers', 57], ['Companions recruited', '7 of 10', 70], ['Side quests', '31 of 92', 34], ['Party level', 'Level 7 of 12', 58]],
+        cards: [['Main quest', 'Rescue the Grand Duke', 'About 40 min', 35], ['Companion', 'Karlach: the Hellfire engine', 'About 20 min', 0], ['Co-op', 'Leopard_2A7 has a slot open', 'Join now', 0]] },
+      'Counter-Strike 2': { first: 2023, m: [24, 22, 26, 20, 18, 25, 27, 23, 21, 26, 28, 6], best: '6 h 05 m', kind: 'competitive', avg: 380, fr: [['Dust2_Rush', 1240], ['Abrams_M1', 520]],
+        rows: [['Premier rating', '14,210 · next tier at 15,000', 71], ['Win rate', '54% of 412 matches', 54], ['Headshot rate', '46%', 46], ['Season pass', 'Level 12 of 30', 40]],
+        cards: [['Premier', 'Two wins to 15,000 rating', 'About 80 min', 60], ['Season pass', '3 missions left this week', 'About 45 min', 40], ['Training', 'Aim Botz: 100 kills', 'About 10 min', 20]] },
+      'Dota 2': { first: 2016, m: [12, 15, 10, 9, 14, 18, 20, 16, 12, 19, 22, 5], best: '9 h 20 m', kind: 'competitive', avg: 1200, fr: [['Typhoon_SSN', 2900]],
+        rows: [['Rank', 'Ancient II · 70% to Ancient III', 70], ['Win rate', '51% of 1,630 matches', 51], ['Most played hero', 'Pudge · 214 matches', 13], ['Behaviour score', '10,000 of 12,000', 83]],
+        cards: [['Ranked', 'Keep the three-win streak', 'About 45 min', 75], ['Event', 'Crownfall act 4 quests', 'About 30 min', 50], ['Hero', '5 wins with Pudge this week', 'About 3 h', 40]] },
+      'Call of Duty: AW': { first: 2026, m: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0], best: '3 h 15 m', kind: 'story', avg: 11, fr: [],
+        rows: [['Campaign', 'Mission 9 of 15 · Bio Lab', 60], ['Intel collected', '21 of 45', 47], ['Difficulty', 'Hardened', 75], ['Achievements', '12 of 50', 24]],
+        cards: [['Mission', 'Bio Lab', 'About 35 min', 10], ['Intel', '3 pieces left in Bio Lab', 'About 10 min', 0], ['After download', 'Ready when the download ends', '38% left', 62]] },
+      'Black Myth: Wukong': { first: 2026, m: [0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 8, 4], best: '3 h 30 m', kind: 'story', avg: 38, fr: [],
+        rows: [['Main story', 'Chapter 3 of 6', 45], ['Bosses defeated', '34 of 81', 42], ['Spells unlocked', '6 of 12', 50], ['Achievements', '18 of 81', 22]],
+        cards: [['Main quest', 'Reach the New West', 'About 50 min', 60], ['Boss', 'Kang-Jin Loong', 'About 20 min', 0], ['Spell', 'Find the Ring of Fire', 'About 15 min', 0]] },
+      'Kingdom Come II': { first: 2026, m: [0, 8, 6, 0, 0, 0, 0, 0, 0, 5, 12, 0], best: '4 h 05 m', kind: 'story', avg: 70, fr: [['Akula_Class', 55]],
+        rows: [['Main story', 'Kuttenberg · The Hunt', 38], ['Side quests', '22 of 70', 31], ['Warfare skill', 'Level 14 of 30', 47], ['Achievements', '22 of 60', 37]],
+        cards: [['Main quest', 'The Hunt', 'About 40 min', 25], ['Side quest', 'The Fifth Commandment', 'About 25 min', 0], ['Skill', '2 levels to the Warfare perk', 'About 30 min', 60]] },
+      'F1 24': { first: 2026, m: [0, 0, 0, 0, 0, 7, 0, 0, 0, 5, 0, 0], best: '2 h 10 m', kind: 'competitive', avg: 30, fr: [],
+        rows: [['Career', 'Season 2 · round 7 of 24', 29], ['Wins', '3 of 30 races', 10], ['Podiums', '9 of 30 races', 30], ['Achievements', '9 of 49', 18]],
+        cards: [['Career', 'Round 7: Monaco', 'About 35 min', 0], ['Upgrade', 'Floor upgrade: 2 races to build', 'About 70 min', 50], ['Time trial', 'Beat your Monza lap', 'About 10 min', 0]] },
+      'Marvel Rivals': { first: 2025, m: [0, 0, 10, 9, 0, 0, 0, 0, 0, 8, 14, 0], best: '3 h 20 m', kind: 'competitive', avg: 55, fr: [['Abrams_M1', 63]],
+        rows: [['Rank', 'Gold I · 2 wins to Platinum', 80], ['Win rate', '52% of 96 matches', 52], ['Main hero', 'Magik · 31 matches', 32], ['Achievements', '27 of 40', 68]],
+        cards: [['Competitive', 'Two wins to Platinum', 'About 40 min', 80], ['Event', 'Winter Celebration missions', 'About 30 min', 30], ['Hero', 'Magik mastery level 4', 'About 1 h', 55]] },
+      'Red Dead Redemption 2': { first: 2023, m: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], best: '2 h 30 m', kind: 'story', avg: 48, fr: [['Leopard_2A7', 62]], quiet: 'Not played in the last 12 months. Your 4 hours were in 2023.',
+        rows: [['Main story', 'Chapter 1 of 6 · Colter', 6], ['Story missions', '4 of 104', 4], ['Achievements', '6 of 52', 12], ['Compendium', '2% complete', 2]],
+        cards: [['Install', 'Download 119 GB to continue', 'About 40 min', 0], ['Main quest', 'Old Friends', 'About 30 min', 0], ['Tip', 'Leopard_2A7 finished it last month', 'Ask for tips', 0]] },
+      'Space Marine 2': { first: 2026, m: [0, 0, 0, 0, 0, 0, 0, 0, 10, 8, 0, 0], best: '2 h 50 m', kind: 'story', avg: 22, fr: [['Typhoon_SSN', 30]],
+        rows: [['Campaign', 'Operation 2 of 6', 33], ['Co-op operations', '7 completed', 50], ['Sniper class', 'Level 12 of 25', 48], ['Achievements', '20 of 45', 44]],
+        cards: [['Install', 'Download 75 GB to continue', 'About 25 min', 0], ['Campaign', 'Operation 3: Voidsong', 'About 50 min', 0], ['Co-op', 'Typhoon_SSN plays on Fridays', 'Invite', 0]] }
+    };
+    const p = P[D.name] || { first: 2026, m: Array(12).fill(0), best: '—', kind: 'story', avg: 10, fr: [], rows: [], cards: [] };
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], max = Math.max(1, ...p.m), pk = p.m.indexOf(Math.max(...p.m)), year = p.m.reduce((a, x) => a + x, 0);
+    const rows = [['You', 'Foxbat25', D.hours]].concat(p.fr.map(([n, h]) => ['Friend', n, h])).concat([['Average player', 'All owners', p.avg]]), top = Math.max(...rows.map(x => x[2]));
+    const canPlay = D.st === 'play';
+    return { peak: year ? (M[pk] + ' · ' + p.m[pk] + ' H').toUpperCase() : 'NO PLAY THIS YEAR', aria: 'Hours per month in ' + D.name + ' in 2026', quiet: p.quiet || '', isQuiet: !!p.quiet,
+      bars: p.m.map((h, i) => ({ h: (h ? Math.max(1, Math.round(h / max * 12)) / 12 * 100 : 0).toFixed(2) + '%', c: i === pk && h ? 'var(--d4)' : 'var(--d3)', tip: '*' + M[i] + ' 2026' + (i === 11 ? ', so far' : '') + '*|' + (h ? h + ' h in ' + D.name : 'Not played') })), axis: M.map(x => x.toUpperCase()),
+      total: D.hours.toLocaleString('en-US') + ' h', year: year + ' h', sessions: Math.max(1, Math.round(D.hours / 1.6)).toLocaleString('en-US'), best: p.best, first: String(p.first),
+      progLabel: p.kind === 'competitive' ? 'Competitive' : 'Progress', rows: p.rows.map(([l, v, pc]) => ({ l, v, pc: pc + '%', tip: '*' + l + '*|' + v })),
+      cards: p.cards.map(([k, t, e, pc]) => ({ k: k.toUpperCase(), t, e, pc: pc + '%', go: () => { if (canPlay) { UI.toast('Launching ' + D.name + ': ' + t); this.set(D.name, { st: 'launching' }); setTimeout(() => this.set(D.name, { st: 'running' }), 1600); } else UI.toast(D.st === 'running' ? D.name + ' is already running' : 'Install or update ' + D.name + ' first'); } })),
+      cmp: rows.map(([who, n, h], i) => ({ who, n, ava: window.AVA(n === 'All owners' ? 'steam-average' : n), v: h.toLocaleString('en-US') + ' h', c: i === 0 ? 'var(--d4)' : 'var(--d2)', w: (h / top * 100).toFixed(1) + '%', tip: '*' + (who === 'Average player' ? 'Average player' : n) + '*|' + h.toLocaleString('en-US') + ' h in ' + D.name })),
+      note: D.hours >= p.avg ? 'You have played ' + D.name + ' for longer than most owners.' : 'Most owners have played ' + D.name + ' for longer than you so far.' };
   }
   pick(name) {
     this.swap(name); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -893,6 +994,11 @@ S.library = class extends DCLogic {
     const hn = ({ week: 7, month: 30, year: 364, all: 364 })[S.range];
     return {
       phase: S.phase, st,
+      rar: { tiers: [['Ultra rare', 9, 'under 5% of players', 'var(--d4)'], ['Very rare', 38, '5 to 15%', 'var(--d3)'], ['Rare', 96, '15 to 30%', 'var(--d2)'], ['Common', 469, 'over 30%', 'var(--d1)']].map(([n, v, r, c]) => ({ n, v, r, c, tip: '*' + v + ' ' + n.toLowerCase() + '*|Earned by ' + r + ' of players' })),
+        top: [["Foehammer", "Baldur's Gate 3", '4.1%'], ['Hardcore Hero', 'Kingdom Come II', '1.9%'], ['Death March!', 'The Witcher 3', '2.7%']].sort((a, b) => parseFloat(a[2]) - parseFloat(b[2])).map(([n, gname, pc]) => ({ n, g: gname + ' · earned by ' + pc + ' of players', p: pc, img: by(gname).img, open: () => this.open(gname) })) },
+      chal: (() => { const C = [['Play on 5 different days', 5, 5, 'days'], ['Earn 5 achievements', 4, 5, ''], ['Play 2 hours with friends', 1.5, 2, 'h'], ['Try a game from your backlog', 0, 1, '']]; const cl = S.claimed || {};
+        const list = C.map(([t, v, of, u], i) => { const done = v >= of, got = !!cl[i]; return { t, v: (u === 'h' ? v + ' / ' + of + ' h' : v + ' / ' + of), pc: Math.round(Math.min(1, v / of) * 100) + '%', label: got ? 'Claimed' : done ? 'Claim 150 XP' : '+150 XP', cls: got ? 'ghost md fixw-l fixw' : done ? 'pb pb-green fixw-l' : 'ghost md fixw-l fixw', aria: t + ': ' + (got ? 'reward claimed' : done ? 'claim 150 XP' : 'not done yet'), go: () => got ? UI.toast('Already claimed') : done ? (this.setState({ claimed: Object.assign({}, cl, { [i]: true }) }), UI.toast('+150 XP. ' + t + ' done')) : UI.toast(t + ': ' + (of - v) + (u === 'h' ? ' h' : '') + ' to go') }; });
+        return { list, done: C.filter(c => c[1] >= c[2]).length + ' of ' + C.length, xp: (Object.keys(cl).length * 150) + ' XP' }; })(),
       allByTime: () => { this.setState({ tab: 0, sort: 2, view: 'list' }); const t = document.getElementById('lib'); if (t) t.closest('section').scrollIntoView({ block: 'start', behavior: 'smooth' }); },
       ranges: [['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['all', 'All time']].map(([k, label]) => ({ label, on: k === S.range, pick: () => this.setState({ range: k }) })),
       back: () => { this.setState({ detail: null }); this.top(); },
@@ -909,7 +1015,7 @@ S.library = class extends DCLogic {
           achText: D.ach[1] ? 'You have unlocked ' + D.ach[0] + ' of ' + D.ach[1] + ' (' + Math.round(D.ach[0] / D.ach[1] * 100) + '%)' : 'This game has no Steam achievements.',
           achNext: D.ach[1] ? (D.ach[1] - D.ach[0]) + ' left to 100%' : '',
           fav: D.fav, favFill: D.fav ? 'currentColor' : 'none', favLabel: D.fav ? 'Remove from favorites' : 'Add to favorites', toggleFav: () => this.set(D.name, { fav: !D.fav }),
-          friends: fr.map(f => Object.assign({}, f, { go: () => UI.toast(f.act === 'Join' ? 'Joining ' + f.n + '…' : f.act === 'Spectate' ? 'Spectating ' + f.n : f.act === 'Invite' ? 'Invite sent to ' + f.n : 'Chat with ' + f.n + ' opens in its own window') })), hasFriends: fr.length > 0, noFriends: fr.length === 0, activity: act,
+          friends: fr.map(f => Object.assign({}, f, { ava: window.AVA(f.n), go: () => UI.toast(f.act === 'Join' ? 'Joining ' + f.n + '…' : f.act === 'Spectate' ? 'Spectating ' + f.n : f.act === 'Invite' ? 'Invite sent to ' + f.n : 'Chat with ' + f.n + ' opens in its own window') })), hasFriends: fr.length > 0, noFriends: fr.length === 0, activity: act,
           invite: () => window.openFriends && window.openFriends(),
           manage: (e) => UI.menu(e.currentTarget, [{ label: 'Manage', group: true }, { label: 'Browse local files', act: () => UI.toast('Opens the install folder for ' + D.name) }, { label: 'Verify game files', act: () => { this.setState({ dtab: 6 }); this.verify(D.name); } }, { label: 'Move install folder', act: () => UI.toast('Choose another drive or folder') }, { sep: true }, { label: 'Properties…', k: 'Launch options', act: () => UI.toast('General, updates, controller and launch options') }, { label: 'Uninstall', warn: true, act: () => UI.toast('Uninstalling is off in this prototype') }]) };
       })() : {},
@@ -924,9 +1030,9 @@ S.library = class extends DCLogic {
       quick: recent.map(x => ({ name: x.name, img: x.img, meta: x.st === 'update' ? 'Update needed before you play' : x.st === 'downloading' ? 'Downloading, ' + Math.round(x.pct) + '%' : ago(x.last) + ' · ' + x.hours + ' h', b: this.btn(x), swap: () => this.swap(x.name) })),
       pick: { name: pk.name, img: pk.img, why, meta, b: this.btn(pk), skip: () => this.setState({ pick: S.pick + 1 }) },
       friends: [
-        { n: 'Leopard_2A7', s: "Baldur's Gate 3 · co-op lobby, 1 slot open", act: 'Join', done: 'Joining', img: by("Baldur's Gate 3").img },
-        { n: 'Dust2_Rush', s: 'Counter-Strike 2 · Premier match', act: 'Spectate', done: 'Watching', img: by('Counter-Strike 2').img },
-        { n: 'Typhoon_SSN', s: 'Dota 2 · in queue', act: 'Invite', done: 'Invited', img: by('Dota 2').img }
+        { n: 'Leopard_2A7', s: "Baldur's Gate 3 · co-op lobby, 1 slot open", act: 'Join', done: 'Joining', img: window.AVA('Leopard_2A7') },
+        { n: 'Dust2_Rush', s: 'Counter-Strike 2 · Premier match', act: 'Spectate', done: 'Watching', img: window.AVA('Dust2_Rush') },
+        { n: 'Typhoon_SSN', s: 'Dota 2 · in queue', act: 'Invite', done: 'Invited', img: window.AVA('Typhoon_SSN') }
       ].map(f => { const on = !!(S.asked || {})[f.n]; return Object.assign(f, { on, label: on ? f.done : f.act, go: () => { this.setState({ asked: Object.assign({}, S.asked, { [f.n]: !on }) }); UI.toast(on ? 'Cancelled' : f.act === 'Join' ? 'Joining ' + f.n + ' in Baldur’s Gate 3' : f.act === 'Spectate' ? 'Spectating ' + f.n : 'Invite sent to ' + f.n); } }); }),
       tabs: tabDefs.map(([label], i) => ({ label: label + ' ' + G.filter(tabDefs[i][1]).length, on: i === S.tab, pick: () => this.setState({ tab: i }) })),
       sorts: sortDefs.map(([label], i) => ({ label, on: i === S.sort, pick: () => this.setState({ sort: i }) })),
@@ -943,7 +1049,7 @@ S.library = class extends DCLogic {
 S.store = class extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { view: 'home', game: null, on: { owned: true, sale: false, deck: false, free: false }, cart: [], wished: ['Clair Obscur: Expedition 33', 'Blood and Wine', 'Killing Floor 3', 'F1 24 Champions Edition'], dq: 0, allTop: false, buying: false, done: null, owned: [] };
+    this.state = { view: 'home', game: null, cat: 'All games', csort: 'top', on: { owned: true, sale: false, deck: false, free: false }, cart: [], wished: ['Clair Obscur: Expedition 33', 'Blood and Wine', 'Killing Floor 3', 'F1 24 Champions Edition'], dq: 0, allTop: false, buying: false, done: null, owned: [] };
     const W = '6c4694250d9d3dd7b31edea7e4cab36f', CO = '2255ebf08e6a3676b4be5aa9d195ce8e', BG = '6c65697aa16ffadb18ce84863ad82f69', WK = 'e2d69246947402bfefed0fafc2acb79b', CS = '6118efe777ec394f5a539e2a9b5a391c', DO = 'd131c340cd8d0e4a0d6df5bb380163dc', F1 = 'c46593b12a5dc73667e83396998dede9', KF = 'e56248cce128b4319fe33a29c58dd038', KC = 'ffe68c3909ab0fd22cafe1b2040d2e19', MR = '04526882d7c7e3079f776efc3d299450', PU = '1e697ce34fed97aedc6bc6e684345e2e', RD = '56a07b1bd0a0af49da4c2c1a15e8df1e', SI = '93a23ecb88f321fc2bea5346703ce974', SM = '32c5e599e7a69a2b14b1d15f26131431', COD = '029a8f1db3d8f554a77522519962ff7d';
     const g = (name, id, price, was, kind, dev, date, size, deck, tags, rev, desc, feats, why, fr, lib) => ({ name, id, price, was, kind, dev, date, size, deck, tags, rev, desc, feats, why, fr: fr || [], lib });
     this.G = {};
@@ -967,8 +1073,44 @@ S.store = class extends DCLogic {
       g('F1 24', F1, 29.99, null, 'Game', 'Codemasters', 'May 31, 2024', '80 GB', 'Unsupported', ['Racing', 'Sports', 'Simulation'], ['Mixed', 61, '18,000'], 'Drive the 2024 Formula 1 season with all ten teams and twenty-four tracks, in career mode or online.', [['Mode', 'Career and online'], ['Season', '2024'], ['Players', '1 to 22 online']], ['In your library: 12 hours'], [], 'F1 24'),
       g('Call of Duty: AW', COD, 39.99, null, 'Game', 'Sledgehammer Games', 'Nov 3, 2014', '55 GB', 'Unsupported', ['Shooter', 'Campaign', 'Sci-fi'], ['Mostly Positive', 75, '33,000'], 'A near-future shooter with exoskeletons, boost jumps and a campaign about a private military company.', [['Mode', 'Campaign and online'], ['Length', 'About 7 hours'], ['Players', 'Single player']], ['Downloading now'], [], 'Call of Duty: AW')
     ].forEach(x => { this.G[x.name] = x; });
+    // more of the Steam catalogue, with Steam's store categories. Prices and review shares are sample data.
+    const N = (name, id, price, was, dev, date, size, deck, cats, tags, rev, desc, len, players) => Object.assign(g(name, String(id), price, was, 'Game', dev, date, size, deck, tags, rev, desc,
+      [['Genre', cats[0]], ['Length', len], ['Players', players]],
+      [cats.includes('RPG') ? 'RPGs are a third of your play time' : cats.includes('Co-op') ? 'Co-op: Dust2_Rush and Typhoon_SSN play co-op games' : cats.includes('Strategy') ? 'Strategy is your third most played genre' : 'Popular with players who like your games', rev[1] >= 95 ? 'Rated ' + rev[0] + ' by ' + rev[2] + ' players' : 'Steam Deck ' + deck.toLowerCase()].concat(was ? [Math.round((1 - price / was) * 100) + '% off this week'] : []), [], null), { cats });
+    [
+      N('Elden Ring', 1245620, 59.99, null, 'FromSoftware', 'Feb 25, 2022', '60 GB', 'Verified', ['RPG', 'Action', 'Open World'], ['Souls-like', 'Open world', 'Dark fantasy'], ['Very Positive', 92, '780,000'], 'Explore the Lands Between, a vast open world full of hidden dungeons and enormous bosses, and become an Elden Lord.', 'About 60 hours', 'Single player, online co-op'),
+      N('Cyberpunk 2077', 1091500, 29.99, 59.99, 'CD PROJEKT RED', 'Dec 10, 2020', '70 GB', 'Verified', ['RPG', 'Action', 'Open World'], ['Open world', 'Sci-fi', 'Story rich'], ['Very Positive', 86, '720,000'], 'Become V, a mercenary in Night City, and chase an implant that holds the key to immortality.', 'About 25 hours', 'Single player'),
+      N('Hades II', 1145350, 29.99, null, 'Supergiant Games', 'Sep 25, 2025', '10 GB', 'Verified', ['Action', 'Indie', 'RPG'], ['Roguelike', 'Mythology', 'Fast combat'], ['Overwhelmingly Positive', 96, '95,000'], 'Battle beyond the Underworld as Melinoë, princess of the dead, using dark sorcery to take on the Titan of Time.', 'About 40 hours', 'Single player'),
+      N('Stardew Valley', 413150, 14.99, null, 'ConcernedApe', 'Feb 26, 2016', '1 GB', 'Verified', ['Simulation', 'Casual', 'Indie', 'Co-op'], ['Farming', 'Relaxing', 'Pixel art'], ['Overwhelmingly Positive', 98, '640,000'], 'Inherit your grandfather’s old farm, grow crops, raise animals and become part of a small town.', 'Endless', '1 to 8, online co-op'),
+      N('Hollow Knight: Silksong', 1030300, 19.99, null, 'Team Cherry', 'Sep 4, 2025', '8 GB', 'Verified', ['Action', 'Adventure', 'Indie'], ['Metroidvania', 'Hand-drawn', 'Hard'], ['Very Positive', 88, '160,000'], 'Play as Hornet, princess-protector of Hallownest, and climb a haunted kingdom of silk and song.', 'About 30 hours', 'Single player'),
+      N('Helldivers 2', 553850, 39.99, null, 'Arrowhead Game Studios', 'Feb 8, 2024', '100 GB', 'Playable', ['Action', 'Co-op'], ['Co-op shooter', 'Sci-fi', 'Friendly fire'], ['Mostly Positive', 78, '740,000'], 'Join the Helldivers and fight for freedom across a hostile galaxy in four-player co-op missions.', 'Endless', '1 to 4, online co-op'),
+      N('Monster Hunter Wilds', 2246340, 69.99, null, 'Capcom', 'Feb 28, 2025', '140 GB', 'Unsupported', ['Action', 'RPG', 'Co-op'], ['Hunting', 'Co-op', 'Open world'], ['Mixed', 60, '190,000'], 'Hunt huge monsters across living ecosystems, alone or with up to three hunters.', 'About 50 hours', '1 to 4, online co-op'),
+      N('Palworld', 1623730, 29.99, null, 'Pocketpair', 'Jan 19, 2024', '40 GB', 'Playable', ['Survival', 'Co-op', 'Adventure', 'Indie'], ['Creature collector', 'Crafting', 'Open world'], ['Very Positive', 93, '420,000'], 'Catch mysterious creatures called Pals, then build, farm and fight with them in an open world.', 'Endless', '1 to 32, online co-op'),
+      N('Lethal Company', 1966720, 9.99, null, 'Zeekerss', 'Oct 23, 2023', '1 GB', 'Playable', ['Co-op', 'Indie', 'Survival'], ['Horror', 'Co-op', 'Funny'], ['Overwhelmingly Positive', 96, '420,000'], 'Collect scrap from abandoned moons with your crew to meet the Company’s quota, and try not to get eaten.', 'Endless', '1 to 4, online co-op'),
+      N('Apex Legends', 1172470, 0, null, 'Respawn', 'Nov 4, 2020', '75 GB', 'Unsupported', ['Free to Play', 'Action'], ['Battle royale', 'Hero shooter', 'Squads'], ['Mixed', 62, '880,000'], 'Pick a legend and fight with your squad of three to be the last team standing.', 'About 20 minutes a match', 'Squads of 3'),
+      N('Terraria', 105600, 9.99, null, 'Re-Logic', 'May 16, 2011', '1 GB', 'Verified', ['Adventure', 'Indie', 'Survival', 'Co-op'], ['Sandbox', 'Crafting', 'Pixel art'], ['Overwhelmingly Positive', 97, '1,100,000'], 'Dig, fight, explore and build in a 2D world where nothing is impossible.', 'Endless', '1 to 8, online co-op'),
+      N('Sid Meier’s Civilization VII', 1295660, 69.99, null, 'Firaxis Games', 'Feb 11, 2025', '25 GB', 'Verified', ['Strategy'], ['Turn-based', '4X', 'History'], ['Mixed', 52, '95,000'], 'Build an empire that stands the test of time, across three ages of history.', 'About 10 hours a game', '1 to 8 players'),
+      N('Cities: Skylines II', 949230, 49.99, null, 'Colossal Order', 'Oct 24, 2023', '60 GB', 'Unsupported', ['Simulation', 'Strategy'], ['City builder', 'Management', 'Sandbox'], ['Mixed', 52, '90,000'], 'Raise a city from the first road to a living metropolis, with traffic, trade and seasons.', 'Endless', 'Single player'),
+      N('Forza Horizon 5', 1551360, 29.99, 59.99, 'Playground Games', 'Nov 9, 2021', '110 GB', 'Verified', ['Sports & Racing', 'Open World'], ['Racing', 'Open world', 'Driving'], ['Very Positive', 87, '180,000'], 'Race hundreds of cars across the vibrant landscapes of Mexico, solo or with friends.', 'Endless', '1 to 12 online'),
+      N('Balatro', 2379780, 14.99, null, 'LocalThunk', 'Feb 20, 2024', '1 GB', 'Verified', ['Casual', 'Strategy', 'Indie'], ['Card game', 'Roguelike', 'Deckbuilder'], ['Overwhelmingly Positive', 97, '120,000'], 'A poker-inspired roguelike: build wild hands with jokers and bonuses to beat the blinds.', 'Endless', 'Single player'),
+      N('Sekiro: Shadows Die Twice', 814380, 23.99, 59.99, 'FromSoftware', 'Mar 22, 2019', '25 GB', 'Verified', ['Action', 'Adventure'], ['Souls-like', 'Ninja', 'Hard'], ['Overwhelmingly Positive', 95, '280,000'], 'Carve your own path to vengeance as a one-armed shinobi in late 1500s Sengoku Japan.', 'About 30 hours', 'Single player'),
+      N('Hogwarts Legacy', 990080, 11.99, 59.99, 'Avalanche Software', 'Feb 10, 2023', '85 GB', 'Verified', ['RPG', 'Adventure', 'Open World'], ['Magic', 'Open world', 'Story rich'], ['Very Positive', 91, '320,000'], 'Live the life of a student at Hogwarts in the 1800s and uncover an ancient secret.', 'About 35 hours', 'Single player'),
+      N('Satisfactory', 526870, 39.99, null, 'Coffee Stain Studios', 'Sep 10, 2024', '20 GB', 'Playable', ['Simulation', 'Strategy', 'Co-op'], ['Factory building', 'Automation', 'Open world'], ['Overwhelmingly Positive', 97, '220,000'], 'Build huge factories on an alien planet, alone or with friends, and automate everything.', 'Endless', '1 to 4, online co-op'),
+      N('Factorio', 427520, 35.00, null, 'Wube Software', 'Aug 14, 2020', '4 GB', 'Verified', ['Strategy', 'Simulation', 'Indie'], ['Automation', 'Base building', 'Logistics'], ['Overwhelmingly Positive', 97, '200,000'], 'Mine resources, research technology and build ever more efficient factories to launch a rocket.', 'Endless', '1 or more, online co-op'),
+      N('Deep Rock Galactic', 548430, 9.89, 29.99, 'Ghost Ship Games', 'May 13, 2020', '4 GB', 'Verified', ['Action', 'Co-op'], ['Co-op shooter', 'Mining', 'Dwarves'], ['Overwhelmingly Positive', 97, '330,000'], 'Space dwarves dig, fight and mine their way through destructible caves full of alien bugs.', 'Endless', '1 to 4, online co-op'),
+      N('Valheim', 892970, 19.99, null, 'Iron Gate Studio', 'Feb 2, 2021', '1 GB', 'Verified', ['Survival', 'Co-op', 'Indie', 'Adventure'], ['Vikings', 'Crafting', 'Exploration'], ['Very Positive', 90, '440,000'], 'A brutal survival and exploration game for 1 to 10 players in a purgatory inspired by Viking culture.', 'Endless', '1 to 10, online co-op'),
+      N('Euro Truck Simulator 2', 227300, 4.99, 19.99, 'SCS Software', 'Oct 18, 2012', '10 GB', 'Verified', ['Simulation', 'Casual'], ['Driving', 'Relaxing', 'Europe'], ['Overwhelmingly Positive', 97, '580,000'], 'Drive across Europe as a truck driver, deliver cargo and build your own transport company.', 'Endless', 'Single player, online convoy'),
+      N('EA SPORTS FC 25', 2669320, 13.99, 69.99, 'EA Canada', 'Sep 27, 2024', '100 GB', 'Unsupported', ['Sports & Racing'], ['Football', 'Sports', 'Multiplayer'], ['Mixed', 46, '60,000'], 'Play the world’s game with over 19,000 players, 700 teams and 30 leagues.', 'Endless', '1 to 22 online'),
+      N('It Takes Two', 1426210, 15.99, 39.99, 'Hazelight Studios', 'Mar 26, 2021', '50 GB', 'Verified', ['Adventure', 'Co-op', 'Casual'], ['Co-op only', 'Platformer', 'Story rich'], ['Overwhelmingly Positive', 96, '230,000'], 'A co-op only adventure about a couple turned into dolls who must work together to get home.', 'About 12 hours', '2 players, co-op'),
+      N('Dead Cells', 588650, 24.99, null, 'Motion Twin', 'Aug 7, 2018', '1 GB', 'Verified', ['Action', 'Indie'], ['Roguelite', 'Metroidvania', 'Pixel art'], ['Overwhelmingly Positive', 96, '170,000'], 'A roguelite metroidvania: explore an ever-changing castle and fight your way out, again and again.', 'Endless', 'Single player')
+    ].forEach(x => { this.G[x.name] = x; });
+    const catOf = { 'Blood and Wine': ['RPG', 'Open World'], 'Clair Obscur: Expedition 33': ['RPG', 'Adventure'], 'Killing Floor 3': ['Action', 'Co-op'], 'PUBG: Battlegrounds': ['Free to Play', 'Action'], 'The Sims 4': ['Simulation', 'Casual', 'Free to Play'], 'Space Marine 2: Season Pass': ['Action', 'Co-op'], 'F1 24 Champions Edition': ['Sports & Racing'], 'The Witcher 3': ['RPG', 'Open World'], 'Counter-Strike 2': ['Action', 'Free to Play'], 'Marvel Rivals': ['Action', 'Free to Play'], 'Black Myth: Wukong': ['Action', 'RPG'], 'Dota 2': ['Strategy', 'Free to Play'], 'Kingdom Come: Deliverance II': ['RPG', 'Open World'], "Baldur's Gate 3": ['RPG', 'Strategy', 'Co-op'], 'Red Dead Redemption 2': ['Action', 'Adventure', 'Open World'], 'Space Marine 2': ['Action', 'Co-op'], 'F1 24': ['Sports & Racing'], 'Call of Duty: AW': ['Action'] };
+    Object.values(this.G).forEach(x => { x.cats = x.cats || catOf[x.name] || ['Action']; });
+    this.CATS = ['Action', 'Adventure', 'RPG', 'Strategy', 'Simulation', 'Sports & Racing', 'Casual', 'Free to Play', 'Co-op', 'Open World', 'Survival', 'Indie'];
     this.LIB = { 'Kingdom Come: Deliverance II': 'Kingdom Come II' };
   }
+  card(nm) { const y = this.G[nm], own = this.owned(nm); return { name: nm, img: art(y.id), meta: y.cats.slice(0, 2).join(' · ') + ' · ' + y.rev[1] + '%', sale: !own && !!y.was, off: y.was ? '−' + Math.round((1 - y.price / y.was) * 100) + '%' : '', price: own ? 'In library' : this.money(y.price), b: this.btn(nm), open: () => this.open(nm) }; }
+  cat(c) { this.setState({ view: 'cat', cat: c }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   money(v) { return v === 0 ? 'Free' : '$' + v.toFixed(2); }
   owned(n) { const x = this.G[n]; return !!(x && x.lib) || this.state.owned.includes(n); }
   open(n) { this.setState({ view: 'game', game: n }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -990,7 +1132,7 @@ S.store = class extends DCLogic {
     const queue = [['Clair Obscur: Expedition 33', 'Story-led RPG, rated Overwhelmingly Positive. Like The Witcher 3.'], ['The Sims 4', 'Free to play. Popular with players who like Stardew Valley.'], ['Killing Floor 3', 'Co-op horde shooter. 2 friends own it.']];
     const [qn, qwhy] = queue[S.dq % queue.length];
     const wishAll = ['Blood and Wine', 'Killing Floor 3', 'F1 24 Champions Edition', 'Clair Obscur: Expedition 33'].filter(n => wished(n));
-    const topAll = [['Counter-Strike 2', '—', 'var(--text-3)'], ['Marvel Rivals', '▲ 2', 'var(--green)'], ['Black Myth: Wukong', '▼ 1', 'var(--orange)'], ['Dota 2', '▼ 1', 'var(--orange)'], ['Kingdom Come: Deliverance II', '▲ 4', 'var(--green)'], ['Clair Obscur: Expedition 33', '▲ 1', 'var(--green)'], ['PUBG: Battlegrounds', '▼ 2', 'var(--orange)'], ["Baldur's Gate 3", '—', 'var(--text-3)'], ['Killing Floor 3', '▲ 6', 'var(--green)'], ['Red Dead Redemption 2', '▼ 3', 'var(--orange)']];
+    const topAll = [['Counter-Strike 2', '—', 'var(--text-3)'], ['Marvel Rivals', '▲ 2', 'var(--green)'], ['Black Myth: Wukong', '▼ 1', 'var(--orange)'], ['Dota 2', '▼ 1', 'var(--orange)'], ['Kingdom Come: Deliverance II', '▲ 4', 'var(--green)'], ['Clair Obscur: Expedition 33', '▲ 1', 'var(--green)'], ['PUBG: Battlegrounds', '▼ 2', 'var(--orange)'], ["Baldur's Gate 3", '—', 'var(--text-3)'], ['Killing Floor 3', '▲ 6', 'var(--green)'], ['Red Dead Redemption 2', '▼ 3', 'var(--orange)'], ['Helldivers 2', '▲ 3', 'var(--green)'], ['Elden Ring', '—', 'var(--text-3)'], ['Hollow Knight: Silksong', '▼ 2', 'var(--orange)'], ['Cyberpunk 2077', '▲ 5', 'var(--green)'], ['Stardew Valley', '—', 'var(--text-3)']];
     const cartItems = S.cart.map(n => G[n]).filter(Boolean), was = cartItems.reduce((a, x) => a + (x.was || x.price), 0), tot = cartItems.reduce((a, x) => a + x.price, 0), wallet = Math.min(12.4, tot), pay = tot - wallet;
     const n = cartItems.length;
     const x = S.view === 'game' && G[S.game] ? G[S.game] : null;
@@ -1001,7 +1143,13 @@ S.store = class extends DCLogic {
       setTimeout(() => { const names = S.cart.slice(); this.setState({ buying: false, owned: S.owned.concat(names), cart: [], wished: S.wished.filter(w => !names.includes(w)), done: names }); UI.toast('Purchase complete'); }, 1500);
     };
     return {
-      isHome: S.view === 'home', isGame: !!x, isCart: S.view === 'cart',
+      isHome: S.view === 'home', isGame: !!x, isCart: S.view === 'cart', isCat: S.view === 'cat',
+      allGames: () => this.cat('All games'),
+      trend: ['Hollow Knight: Silksong', 'Hades II', 'Helldivers 2', 'Balatro', 'Elden Ring', 'Cyberpunk 2077'].map(nm => this.card(nm)),
+      cv: (() => { const CATS = ['All games'].concat(this.CATS), list = Object.values(G).filter(y => S.cat === 'All games' || y.cats.includes(S.cat));
+        const sorted = list.slice().sort(S.csort === 'price' ? (a, c) => a.price - c.price : S.csort === 'sale' ? (a, c) => ((c.was ? 1 - c.price / c.was : 0) - (a.was ? 1 - a.price / a.was : 0)) : (a, c) => c.rev[1] - a.rev[1]);
+        return { title: S.cat, upper: S.cat.toUpperCase(), count: list.length + ' GAMES', chips: CATS.map(c => ({ label: c, on: c === S.cat, pick: () => this.setState({ cat: c }) })),
+          sorts: [['top', 'Top rated'], ['sale', 'Biggest discount'], ['price', 'Lowest price']].map(([k, label]) => ({ label, on: S.csort === k, pick: () => this.setState({ csort: k }) })), list: sorted.map(y => this.card(y.name)) }; })(),
       home: () => { this.setState({ view: 'home', done: null }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       toCart: () => { this.setState({ view: 'cart' }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
       toLibrary: () => window.NAV.go('library', { detail: null }),
@@ -1013,9 +1161,10 @@ S.store = class extends DCLogic {
       chips: [['owned', 'Hide owned'], ['sale', 'On sale'], ['deck', 'Deck verified'], ['free', 'Free']].map(([k, label]) => ({ label, on: !!on[k], flip: () => this.setState({ on: Object.assign({}, on, { [k]: !on[k] }) }) })),
       recs: recs.map(r => ({ name: r.name, img: b(r.id), why: r.why, sale: sale(r), off: off(r), price: this.owned(r.name) ? 'In library' : $(r.price), b: this.btn(r.name), open: () => this.open(r.name) })), noRecs: recs.length === 0,
       dq: { name: qn, img: bw(G[qn].id), why: qwhy, pos: (S.dq % queue.length + 1) + ' OF 12', next: () => this.setState({ dq: S.dq + 1 }), wish: toggleWish(qn), wished: wished(qn), wishLabel: wished(qn) ? 'On your wishlist' : 'Add to wishlist', open: () => this.open(qn) },
-      top: topAll.slice(0, S.allTop ? 10 : 5).map(([nm, move, mc], i) => ({ rank: String(i + 1).padStart(2, '0'), name: nm, move, mc, price: $(G[nm].price), img: b(G[nm].id), open: () => this.open(nm) })),
+      top: topAll.slice(0, S.allTop ? 15 : 5).map(([nm, move, mc], i) => ({ rank: String(i + 1).padStart(2, '0'), name: nm, move, mc, price: $(G[nm].price), img: b(G[nm].id), open: () => this.open(nm) })),
       topAll: () => this.setState({ allTop: !S.allTop }), topLabel: S.allTop ? 'Show less' : 'See all',
-      cats: [['Role-playing', 'var(--d4)', 33, 721, 1840], ['Shooter', 'var(--d3)', 21, 459, 2210], ['Strategy', 'var(--d3)', 15, 328, 1320], ['Simulation', 'var(--d3)', 13, 284, 1150], ['Action', 'var(--d3)', 8, 175, 3400], ['Sports', 'var(--d3)', 6, 131, 610], ['Racing', 'var(--d3)', 4, 87, 420]].map(([nm, c, p, h, gg]) => ({ n: nm, c, w: Math.round(p / 33 * 100) + '%', v: 'YOU ' + p + '%', tip: '*' + nm + '*|You: ' + h + ' h · ' + p + '% of your time|_' + gg.toLocaleString('en-US') + ' games on sale this week_', toast: 'Opens the ' + nm + ' hub: ' + gg.toLocaleString('en-US') + ' games on sale' })),
+      cats: [['RPG', 33], ['Action', 21], ['Strategy', 15], ['Simulation', 13], ['Sports & Racing', 4], ['Co-op', 9], ['Indie', 3], ['Free to Play', 2]].map(([nm, p], i) => { const cnt = Object.values(G).filter(y => y.cats.includes(nm)).length; return { n: nm, cnt, v: 'YOU ' + p + '%', c: i === 0 ? 'var(--d4)' : 'var(--d3)', w: Math.round(p / 33 * 100) + '%', tip: '*' + nm + '*|' + p + '% of your play time · ' + cnt + ' games here|_Click to browse_', open: () => this.cat(nm) }; }),
+      catsOld: [['Role-playing', 'var(--d4)', 33, 721, 1840], ['Shooter', 'var(--d3)', 21, 459, 2210], ['Strategy', 'var(--d3)', 15, 328, 1320], ['Simulation', 'var(--d3)', 13, 284, 1150], ['Action', 'var(--d3)', 8, 175, 3400], ['Sports', 'var(--d3)', 6, 131, 610], ['Racing', 'var(--d3)', 4, 87, 420]].map(([nm, c, p, h, gg]) => ({ n: nm, c, w: Math.round(p / 33 * 100) + '%', v: 'YOU ' + p + '%', tip: '*' + nm + '*|You: ' + h + ' h · ' + p + '% of your time|_' + gg.toLocaleString('en-US') + ' games on sale this week_', toast: 'Opens the ' + nm + ' hub: ' + gg.toLocaleString('en-US') + ' games on sale' })),
       // game page
       g: x ? (() => {
         const own = this.owned(x.name), more = Object.values(G).filter(y => y.name !== x.name && y.tags.some(t => x.tags.includes(t))).slice(0, 4);
@@ -1028,7 +1177,7 @@ S.store = class extends DCLogic {
           gift: () => UI.toast('Gifting lets you pick a friend and a delivery date'),
           buyNote: own ? 'Open it in your library to play, update or manage it.' : x.price === 0 ? 'Free to play. Optional purchases inside the game.' : 'You get ' + Math.round(x.price * 100).toLocaleString('en-US') + ' Steam Points with this purchase.',
           rev: x.rev[0], revPct: x.rev[1] + '%', revN: x.rev[2], revTip: '*' + x.rev[0] + '*|' + x.rev[1] + '% of ' + x.rev[2] + ' reviews are positive|_Sample data for this prototype_',
-          why: x.why, fr: x.fr, hasFr: x.fr.length > 0, noFr: x.fr.length === 0, frN: x.fr.length ? x.fr.length + ' OWN IT' : '',
+          why: x.why, fr: x.fr.map(f => Object.assign({ ava: window.AVA(f.n) }, f)), hasFr: x.fr.length > 0, noFr: x.fr.length === 0, frN: x.fr.length ? x.fr.length + ' OWN IT' : '',
           more: more.map(y => ({ name: y.name, img: b(y.id), sub: y.kind === 'Game' ? y.tags.slice(0, 2).join(' · ') : y.kind, price: this.owned(y.name) ? 'Owned' : $(y.price), open: () => this.open(y.name) })) };
       })() : {},
       // cart
@@ -1062,9 +1211,9 @@ S.community = class extends DCLogic {
     const t = S.tab;
     return {
       friends: [
-        { n: 'Leopard_2A7', s: "Baldur's Gate 3 · co-op lobby, 1 slot open", img: b('6c65697aa16ffadb18ce84863ad82f69'), b: fb('Leopard_2A7', 'Join', 'Joining') },
-        { n: 'Dust2_Rush', s: 'Counter-Strike 2 · Premier match, round 14', img: b('6118efe777ec394f5a539e2a9b5a391c'), b: fb('Dust2_Rush', 'Spectate', 'Watching') },
-        { n: 'Typhoon_SSN', s: 'Dota 2 · broadcasting a ranked match', img: b('d131c340cd8d0e4a0d6df5bb380163dc'), b: fb('Typhoon_SSN', 'Invite', 'Invited') }
+        { n: 'Leopard_2A7', s: "Baldur's Gate 3 · co-op lobby, 1 slot open", img: window.AVA('Leopard_2A7'), b: fb('Leopard_2A7', 'Join', 'Joining') },
+        { n: 'Dust2_Rush', s: 'Counter-Strike 2 · Premier match, round 14', img: window.AVA('Dust2_Rush'), b: fb('Dust2_Rush', 'Spectate', 'Watching') },
+        { n: 'Typhoon_SSN', s: 'Dota 2 · broadcasting a ranked match', img: window.AVA('Typhoon_SSN'), b: fb('Typhoon_SSN', 'Invite', 'Invited') }
       ],
       watch: { b: S.watching ? { k: 'watch', st: 'on', cls: 'pb-run', label: 'Watching', sub: 'Stop', aria: 'Stop watching', go: () => this.setState({ watching: false }), bg: '' } : { k: 'watch', st: 'off', cls: 'pb-blue', label: 'Watch', sub: '', aria: "Watch Typhoon_SSN's broadcast", go: () => this.setState({ watching: true }), bg: '' } },
       feed: [
@@ -1076,8 +1225,34 @@ S.community = class extends DCLogic {
       mods: [['Custom Hero Chaos', 'DOTA 2', '2.1M', 'd131c340cd8d0e4a0d6df5bb380163dc'], ['Party Limit Begone', "BALDUR'S GATE 3", '96K', '6c65697aa16ffadb18ce84863ad82f69'], ['Aim Botz Training', 'COUNTER-STRIKE 2', '1.2M', '6118efe777ec394f5a539e2a9b5a391c'], ['HD Texture Pack', 'THE WITCHER 3', '640K', '6c4694250d9d3dd7b31edea7e4cab36f']].map(([n, g, s, id]) => { const on = !!S.subs[n]; return { n, g, s, img: b(id), on, label: on ? 'Subscribed' : 'Subscribe', flip: () => this.setState({ subs: Object.assign({}, S.subs, { [n]: !on }) }) }; }),
       mkt: [[4, 48, 35.95, 'Sat, Nov 28'], [42, 44, 36.30, 'Sun, Nov 29'], [80, 50, 35.80, 'Mon, Nov 30'], [118, 38, 36.90, 'Tue, Dec 1'], [156, 40, 36.70, 'Wed, Dec 2'], [194, 26, 37.60, 'Thu, Dec 3'], [236, 14, 38.12, 'Today']].map(([x, y, v, d], i) => ({ x: (x / 240 * 100).toFixed(1) + '%', y: (y / 64 * 100).toFixed(1) + '%', c: i === 6 ? '#F2F5F7' : '#66C0F4', tip: '*' + d + '*|$' + v.toFixed(2) + (i ? ' · ' + (v >= [35.95, 36.30, 35.80, 36.90, 36.70, 37.60][i - 1] ? '▲' : '▼') + ' from the day before' : '') })),
       allFriends: () => window.openFriends && window.openFriends(),
+      mk: (() => {
+        const IT = [['AK-47 | Redline', 'Field-Tested · Classified rifle', 38.12, 2, 1840], ['AWP | Asiimov', 'Field-Tested · Covert sniper rifle', 112.40, 0, 960], ['Glove Case', 'Container', 4.85, 5, 21400], ['Desert Eagle | Blaze', 'Factory New · Restricted pistol', 512.00, 0, 41]];
+        const R = S.mr || '7d', sel = S.mi || 0, N = { '7d': 8, '30d': 30, '1y': 52 }[R];
+        const series = (base, k, n) => { let s = k * 97 + n; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; const out = [base]; for (let j = 1; j < n; j++) out.unshift(out[0] * (1 + (r() - .52) * (n > 30 ? .06 : .035))); return out.map(v => Math.round(v * 100) / 100); };
+        const fmt = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const items = IT.map(([n, sub, p, own, vol], k) => { const s = series(p, k, N), ch = (p / s[0] - 1) * 100, mn = Math.min(...s), mx = Math.max(...s); return { n, sub, p, own, vol, s, ch, mn, mx }; });
+        const X = items[sel], W = 600, H = 150, pad = 10, xs = (j) => (j / (N - 1)) * W, ys = (v) => pad + (1 - (v - X.mn) / Math.max(.01, X.mx - X.mn)) * (H - pad * 2);
+        const line = X.s.map((v, j) => xs(j).toFixed(1) + ',' + ys(v).toFixed(1)).join(' '), med = X.s.slice().sort((a, b) => a - b)[Math.floor(N / 2)];
+        const d0 = new Date(2026, 11, 4), lab = (j) => { const d = new Date(d0 - (N - 1 - j) * (R === '1y' ? 7 : 1) * 864e5); return d.toLocaleDateString('en-US', R === '1y' ? { month: 'short', year: 'numeric' } : { month: 'short', day: 'numeric' }); };
+        let sv = sel * 13 + N; const rv = () => (sv = (sv * 9301 + 49297) % 233280) / 233280;
+        const vols = X.s.map(() => .3 + rv() * .7);
+        return {
+          ranges: [['7d', '7D'], ['30d', '30D'], ['1y', '1Y']].map(([k, label]) => ({ label, on: R === k, pick: () => this.setState({ mr: k }) })),
+          items: items.map((it, k) => { const a = Math.min(...it.s), b2 = Math.max(...it.s); return { n: it.n, img: b('6118efe777ec394f5a539e2a9b5a391c'), price: fmt(it.p), chg: (it.ch >= 0 ? '▲ ' : '▼ ') + Math.abs(it.ch).toFixed(1) + '%', cc: it.ch >= 0 ? 'var(--green)' : 'var(--orange)', sc: it.ch >= 0 ? '#8FDB78' : '#F29A6E', on: k === sel, bg: k === sel ? 'var(--fill-2)' : '', spark: it.s.map((v, j) => (j / (N - 1) * 64).toFixed(1) + ',' + (2 + (1 - (v - a) / Math.max(.01, b2 - a)) * 20).toFixed(1)).join(' '), pick: () => this.setState({ mi: k }) }; }),
+          sel: { n: X.n, sub: X.sub.toUpperCase() + ' · COUNTER-STRIKE 2', price: fmt(X.p), chg: (X.ch >= 0 ? '▲ ' : '▼ ') + Math.abs(X.ch).toFixed(1) + '% · ' + { '7d': '7 DAYS', '30d': '30 DAYS', '1y': '1 YEAR' }[R], cc: X.ch >= 0 ? 'var(--green)' : 'var(--orange)',
+            aria: X.n + ' price over ' + { '7d': '7 days', '30d': '30 days', '1y': 'one year' }[R] + ', from ' + fmt(X.s[0]) + ' to ' + fmt(X.p),
+            line, area: 'M0,' + H + ' L' + line.split(' ').join(' L') + ' L' + W + ',' + H + ' Z', avgY: ys(med).toFixed(1), avgPct: (ys(med) / H * 100).toFixed(1) + '%', med: fmt(med),
+            pts: X.s.map((v, j) => ({ x: (xs(j) / W * 100).toFixed(2) + '%', y: (ys(v) / H * 100).toFixed(2) + '%', s: j === N - 1 ? '8px' : N > 30 ? '0px' : '6px', c: j === N - 1 ? '#F2F5F7' : '#66C0F4', tip: '*' + (j === N - 1 ? 'Today' : (R === '1y' ? 'Week of ' : '') + lab(j)) + '*|' + fmt(v) + ' · ' + Math.round(X.vol * vols[j] * (R === '1y' ? 7 : 1)).toLocaleString('en-US') + ' sold' })),
+            n2: N, vol: vols.map(v => (Math.max(1, Math.round(v * 4)) / 4 * 100) + '%'), from: lab(0).toUpperCase(), to: 'TODAY',
+            low: fmt(X.p * 0.985), sold: X.vol.toLocaleString('en-US'), own: X.own ? X.own + ' in inventory' : 'None', alert: !!(S.alerts || {})[sel], alertLabel: (S.alerts || {})[sel] ? 'Alert on' : 'Price alert' },
+          buy: () => UI.toast('Buy order: ' + X.n + ' at ' + fmt(X.p * 0.985) + '. Confirm in the Steam app'),
+          sell: () => UI.toast(X.own ? 'List one of your ' + X.own + ' ' + X.n + ' for sale' : 'You don’t own a ' + X.n + ' to sell'),
+          alert: () => { const a = Object.assign({}, S.alerts || {}); a[sel] = !a[sel]; this.setState({ alerts: a }); UI.toast(a[sel] ? 'You’ll get a notification when ' + X.n + ' drops below ' + fmt(X.p * 0.95) : 'Price alert removed'); }
+        };
+      })(),
+
       dc: (() => { const on = !!window.SH.discord, inV = !!S.inVoice; return { on, off: !on, state: on ? 'CONNECTED' : 'NOT CONNECTED', c: on ? '#8FDB78' : 'var(--text-3)', connect: () => window.openDiscord(), manage: () => window.openDiscord(),
-        voice: [['Leopard_2A7', true], ['Typhoon_SSN', false], ['Dust2_Rush', true]].concat(inV ? [['Foxbat25', true]] : []).map(([n, talk]) => ({ n, ring: talk ? 'inset 0 0 0 2px #59BF40' : 'none', icon: talk ? 'volume-2' : 'mic-off', mc: talk ? '#8FDB78' : 'var(--text-3)', tip: talk ? n + ' is talking' : n + ' is muted' })),
+        voice: [['Leopard_2A7', true], ['Typhoon_SSN', false], ['Dust2_Rush', true]].concat(inV ? [['Foxbat25', true]] : []).map(([n, talk]) => ({ n, ava: window.AVA(n), ring: talk ? 'inset 0 0 0 2px #59BF40' : 'none', icon: talk ? 'volume-2' : 'mic-off', mc: talk ? '#8FDB78' : 'var(--text-3)', tip: talk ? n + ' is talking' : n + ' is muted' })),
         join: () => { this.setState({ inVoice: !inV }); UI.toast(inV ? 'You left General voice' : 'Joined General voice in Squad HQ'); }, joinLabel: inV ? 'Leave voice' : 'Join voice', joinCls: inV ? 'pb-run' : 'pb-blue', joinSt: inV ? 'in' : 'out' }; })(),
       threads: [
         { t: 'Best order for Witcher 3 side quests?', g: 'THE WITCHER 3', r: 214, n: '2 NEW', nc: 'var(--blue)' },
@@ -1144,7 +1319,6 @@ function drawNow(screenChange) {
   }
   if (inst[k].afterRender) inst[k].afterRender(app);
   window.updHdr();
-  app.querySelectorAll('.band').forEach(h => { let n = h.nextElementSibling; while (n && !n.classList.contains('band')) { n.dataset.who = h.dataset.who; n = n.nextElementSibling; } });
   if (ONLY) { const t = document.getElementById(ONLY); const sec = t && t.closest('section'); if (sec) { let n = sec; while (n && n !== app) { [...n.parentElement.children].forEach(c => { if (c !== n) c.style.display = 'none'; }); n.style.gridColumn = '1 / -1'; n = n.parentElement; } sec.style.maxWidth = ONLYW ? ONLYW + 'px' : ''; if (ONLYS && inst[k].state.phase === 'pre') inst[k].setState({ phase: 'done' }); } }
 }
 // downloads indicator: only visible while something downloads or updates
@@ -1163,15 +1337,15 @@ window.updHdr = () => {
 window.SH = { dl: [{ name: 'Call of Duty: AW', pct: 62, st: 'downloading' }], want: {} };
 window.redraw = () => draw(false);
 document.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', (e) => { if (a.dataset.tab !== keyOf()) return; e.preventDefault(); NAV.go(a.dataset.tab, a.dataset.tab === 'library' ? { detail: null } : a.dataset.tab === 'store' ? { view: 'home', game: null } : {}); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
-window.setView = (v) => { document.documentElement.classList.toggle('casual', v === 'everyone'); try { localStorage.setItem('view', v); } catch (e) {} document.querySelectorAll('#viewSeg button').forEach(x => x.setAttribute('aria-checked', String(x.dataset.v === v))); if (window.UI && UI.toast) UI.toast(v === 'everyone' ? 'Everyone view: only what you need right now' : 'Heavy gamer view: everything, stats and tools included'); };
 window.NAV = { go: (k, set) => { SH.want[k] = Object.assign(SH.want[k] || {}, set); if (keyOf() === k) { draw(false); window.scrollTo({ top: 0, behavior: 'smooth' }); } else location.hash = k; } };
 const CAT = {"library": [{"n": "The Witcher 3", "id": "6c4694250d9d3dd7b31edea7e4cab36f", "sub": "112 h \u00b7 ready to play"}, {"n": "Counter-Strike 2", "id": "6118efe777ec394f5a539e2a9b5a391c", "sub": "310 h \u00b7 update needed"}, {"n": "Baldur's Gate 3", "id": "6c65697aa16ffadb18ce84863ad82f69", "sub": "64 h \u00b7 ready to play"}, {"n": "Dota 2", "id": "d131c340cd8d0e4a0d6df5bb380163dc", "sub": "880 h \u00b7 ready to play"}, {"n": "Black Myth: Wukong", "id": "e2d69246947402bfefed0fafc2acb79b", "sub": "22 h \u00b7 ready to play"}, {"n": "Marvel Rivals", "id": "04526882d7c7e3079f776efc3d299450", "sub": "41 h \u00b7 ready to play"}, {"n": "Kingdom Come II", "id": "ffe68c3909ab0fd22cafe1b2040d2e19", "sub": "31 h \u00b7 ready to play"}, {"n": "F1 24", "id": "c46593b12a5dc73667e83396998dede9", "sub": "12 h \u00b7 ready to play"}, {"n": "Call of Duty: AW", "id": "029a8f1db3d8f554a77522519962ff7d", "sub": "9 h \u00b7 downloading"}, {"n": "Red Dead Redemption 2", "id": "56a07b1bd0a0af49da4c2c1a15e8df1e", "sub": "4 h \u00b7 not installed"}, {"n": "Space Marine 2", "id": "32c5e599e7a69a2b14b1d15f26131431", "sub": "18 h \u00b7 not installed"}], "store": [{"n": "Blood and Wine", "id": "6c4694250d9d3dd7b31edea7e4cab36f", "price": "$9.99 \u00b7 \u221250%"}, {"n": "Clair Obscur: Expedition 33", "id": "2255ebf08e6a3676b4be5aa9d195ce8e", "price": "$49.99"}, {"n": "Killing Floor 3", "id": "e56248cce128b4319fe33a29c58dd038", "price": "$39.99 \u00b7 \u221220%"}, {"n": "PUBG: Battlegrounds", "id": "1e697ce34fed97aedc6bc6e684345e2e", "price": "Free to play"}, {"n": "The Sims 4", "id": "93a23ecb88f321fc2bea5346703ce974", "price": "Free to play"}, {"n": "Space Marine 2: Season Pass", "id": "32c5e599e7a69a2b14b1d15f26131431", "price": "$20.99 \u00b7 \u221230%"}, {"n": "F1 24 Champions Edition", "id": "c46593b12a5dc73667e83396998dede9", "price": "$12.99 \u00b7 \u221235%"}]};
-try { if (localStorage.getItem('view') === 'everyone') { document.documentElement.classList.add('casual'); document.querySelectorAll('#viewSeg button').forEach(x => x.setAttribute('aria-checked', String(x.dataset.v === 'everyone'))); } } catch (e) {}
+try { const T = new S.store({}); Object.values(T.G).forEach(x => { if (!x.lib && !CAT.store.some(s => s.n === x.name)) CAT.store.push({ n: x.name, id: x.id, price: (x.price ? '$' + x.price.toFixed(2) : 'Free') + (x.was ? ' · −' + Math.round((1 - x.price / x.was) * 100) + '%' : '') + ' · ' + x.cats[0] }); }); } catch (e) {}
 // ---------- top bar: search, notifications, friends, account, Big Picture ----------
 (() => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const SHs = window.SH;
+  document.documentElement.style.setProperty('--me', 'url("' + AVA('Foxbat25') + '")');
   SHs.status = SHs.status || 'online';
   const STATUS = { online: ['Online', '#59BF40'], away: ['Away', '#FFC82C'], invisible: ['Invisible', '#8B98A5'], offline: ['Offline', '#4A5563'] };
   const FRIENDS = [
@@ -1200,7 +1374,7 @@ try { if (localStorage.getItem('view') === 'everyone') { document.documentElemen
     let h = '';
     if (r.lib.length) h += `<div class="mlbl">${r.t ? 'In your library' : 'Recently played'}</div>` + r.lib.map((x) => row(art(x.id), x.n, x.sub, `data-go="library" data-name="${esc(x.n)}"`)).join('');
     if (r.store.length) h += '<div class="mlbl">Store</div>' + r.store.map((x) => row(art(x.id), x.n, x.price, `data-go="store" data-name="${esc(x.n)}"`)).join('');
-    if (r.fr.length) h += '<div class="mlbl">Friends</div>' + r.fr.map((x) => row('', x.n, x.g ? 'Playing ' + x.g : x.s, `data-go="friend" data-name="${esc(x.n)}"`)).join('');
+    if (r.fr.length) h += '<div class="mlbl">Friends</div>' + r.fr.map((x) => row(AVA(x.n), x.n, x.g ? 'Playing ' + x.g : x.s, `data-go="friend" data-name="${esc(x.n)}"`)).join('');
     if (!h) h = `<p style="margin:0;padding:var(--s4);font-size:14px;color:var(--text-3)">Nothing matches “${esc(q.value)}”. Try a game, a friend or a genre.</p>`;
     qPop.innerHTML = h;
     qPop.style.width = qWrap.getBoundingClientRect().width + 'px';
@@ -1246,14 +1420,14 @@ try { if (localStorage.getItem('view') === 'everyone') { document.documentElemen
   // ----- friends list, with a dropdown on every player card -----
   const fBtn = $('fBtn'), fPop = $('fPop');
   let showOffline = false;
-  const card = (f) => `<div class="fr" data-f="${esc(f.n)}"><span class="fav" style="--sc:${f.st === 'away' ? STATUS.away[1] : f.st === 'game' ? '#59BF40' : STATUS.online[1]}">${f.id ? `<img src="${art(f.id)}" alt="" class="thumb" style="width:36px;height:36px">` : '<span class="sav" style="width:36px;height:36px"></span>'}</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3"><span style="color:var(--text)">${esc(f.n)}</span><span style="font-size:12px;color:${f.st === 'game' ? '#8FDB78' : 'var(--text-3)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f.g ? f.g + ' · ' + f.s : f.s)}</span></span><button type="button" class="ico sm fmenu" aria-haspopup="menu" aria-expanded="false" aria-label="Options for ${esc(f.n)}" data-mi><i data-i="chevron-down" data-s="14"></i></button></div>`;
+  const card = (f) => `<div class="fr" data-f="${esc(f.n)}"><span class="fav" style="--sc:${f.st === 'away' ? STATUS.away[1] : f.st === 'game' ? '#59BF40' : STATUS.online[1]}"><img src="${AVA(f.n)}" alt="" class="thumb pxa" style="width:36px;height:36px"></span><span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3"><span style="color:var(--text)">${esc(f.n)}</span><span style="font-size:12px;color:${f.st === 'game' ? '#8FDB78' : 'var(--text-3)'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(f.g ? f.g + ' · ' + f.s : f.s)}</span></span><button type="button" class="ico sm fmenu" aria-haspopup="menu" aria-expanded="false" aria-label="Options for ${esc(f.n)}" data-mi><i data-i="chevron-down" data-s="14"></i></button></div>`;
   const drawFriends = (hl) => {
     const me = STATUS[SHs.status], inGame = FRIENDS.filter((f) => f.st === 'game'), on = FRIENDS.filter((f) => f.st !== 'game');
     fPop.innerHTML = `<div class="me"><span class="fav" style="--sc:${me[1]}"><span class="av" style="width:44px;height:44px;border-radius:var(--r-thumb)"></span></span><span style="flex:1;display:flex;flex-direction:column;line-height:1.3"><span style="color:var(--text);font-weight:600">Foxbat25</span><span style="font-size:12px;color:var(--text-3)">Level 42</span></span><button type="button" class="ghost md" id="meSt" aria-haspopup="menu" aria-expanded="false" data-mi><span class="dot" style="width:8px;height:8px;border-radius:4px;background:${me[1]}"></span>${me[0]}<i data-i="chevron-down" data-s="14"></i></button></div>` +
       `<div class="mlbl">In game · ${inGame.length}</div>` + inGame.map(card).join('') +
       `<div class="mlbl">Online · ${on.length}</div>` + on.map(card).join('') +
       `<button type="button" class="mi" id="offT" data-mi aria-expanded="${showOffline}"><span class="mlbl" style="padding:0">Offline · ${OFFLINE.length}</span><span class="k">${showOffline ? 'Hide' : 'Show'}</span></button>` +
-      (showOffline ? OFFLINE.map((n) => `<div class="fr off" data-f="${n}" style="cursor:pointer"><span class="sav" style="width:36px;height:36px"></span><span style="flex:1;color:var(--text-3)">${n}</span></div>`).join('') : '') +
+      (showOffline ? OFFLINE.map((n) => `<div class="fr off" data-f="${n}" style="cursor:pointer"><img src="${AVA(n)}" alt="" class="thumb pxa" style="width:36px;height:36px"><span style="flex:1;color:var(--text-3)">${n}</span></div>`).join('') : '') +
       `<div style="display:flex;gap:var(--s2);padding:var(--s2) var(--s1) var(--s1)"><button type="button" class="ghost md" style="flex:1;justify-content:center" data-toast="Add a friend by name, friend code or invite link">Add a friend</button><button type="button" class="ghost md" style="flex:1;justify-content:center;gap:6px" onclick="openDiscord()">${PX('discord',16)}${SHs.discord ? 'Discord on' : 'Discord'}</button></div>`;
     if (hl) { const el = fPop.querySelector(`[data-f="${hl}"]`); if (el) { el.classList.add('hl-on'); setTimeout(() => el.classList.remove('hl-on'), 1600); } }
   };

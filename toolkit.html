@@ -6,7 +6,7 @@
 <title>Steam redesign UI toolkit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ui.css?v=eeb1bf94">
+<link rel="stylesheet" href="ui.css?v=3e0fd0ac">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text-2);font:var(--fs-body)/1.5 var(--font);position:relative;overflow-x:hidden}
@@ -54,7 +54,7 @@ ul.rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:var(-
 
 <section class="block" id="principles"><div class="head"><span class="lbl">01</span><h2 class="sec">Principles</h2></div>
 <div class="grid g3">
-<div class="tile"><h3>Layered for two players</h3><p>The casual player gets the top of every screen: resume, ready, play. The heavy player scrolls into depth: library management and stats.</p></div>
+<div class="tile"><h3>Layered</h3><p>The top of every screen answers “can I just play?”: resume, ready, play. Scrolling down leads into depth: library management, stats and communities.</p></div>
 <div class="tile"><h3>One loud action</h3><p>Only Play is green and only the main Play glows. Everything else is quieter, so the next step is never in doubt.</p></div>
 <div class="tile"><h3>Calm until touched</h3><p>At rest the interface is still. Light, ripples and motion only answer your cursor and your clicks.</p></div>
 </div></section>
@@ -105,40 +105,6 @@ ul.rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:var(-
 <div class="tile"><span class="lbl">Filter chips</span><div class="chips" role="group" aria-label="Filters" id="chipDemo"><button class="chip" aria-pressed="true">Hide owned</button><button class="chip" aria-pressed="false">On sale</button><button class="chip" aria-pressed="false">Deck verified</button><button class="chip" aria-pressed="false">Free</button></div><p class="note">For filters that can be on together. 30 high, 8 px apart, filled when on.</p></div>
 <div class="tile"><span class="lbl">Dropdown menu</span><div class="row"><button class="ghost md" id="menuDemo" aria-haspopup="menu" aria-expanded="false">Foxbat25 ▾</button></div><p class="note">The same menu everywhere: account, friend player cards, status, manage game. 14 px corners, 6 px padding, 8 px items, so the corners are concentric. Arrow keys move, Esc or a click outside closes. A menu can open inside a panel without closing it.</p></div>
 <div class="tile"><span class="lbl">Dialog</span><div class="row"><button class="ghost md" id="modalDemo">Open a dialog</button></div><p class="note">Opens like a Call of Duty menu: a thin line draws across, the box opens from it, the edge flashes blue and the content ticks in one row at a time. Corner brackets mark it as a dialog. Esc or a click outside closes it. Menus, panels and toasts use the same opening.</p></div>
-<div class="tile"><span class="lbl">Audience chip</span><div class="row" style="gap:var(--s2)"><span class="who"><i data-i="users" data-s="14"></i>For everyone</span><span class="who heavy"><i data-i="gamepad" data-s="14"></i>For the heavy gamer</span></div><p class="note">Every band says who it is for. The Everyone / Heavy gamer switch in the top bar collapses heavy-gamer bands to their header, with a Show button.</p></div>
-<div class="tile"><span class="lbl">Icons</span><div class="row" style="gap:var(--s3);color:var(--text-2)"><i data-i="search"></i><i data-i="bell"></i><i data-i="download"></i><i data-i="heart"></i><i data-i="gift"></i><i data-i="settings-cog-2"></i><i data-i="message"></i><i data-i="discord"></i><i data-i="gamepad"></i></div><p class="note">Pixelarticons (MIT), 24 px pixel grid, drawn at 14, 16 and 18. Pixel icons match the mono labels and the game theme.</p></div>
-<div class="tile"><span class="lbl">Toast</span><div class="row"><button class="ghost md" id="toastDemo">Add to wishlist</button></div><p class="note">A short confirmation at the bottom of the screen for 2.6 s. Used when an action happens out of view, or when a feature only exists in the full Steam app.</p></div>
-<div class="tile"><span class="lbl">Ghost toggle</span><div class="row"><button class="ghost" aria-pressed="false" id="subDemo">Subscribe</button></div><p class="note">A ghost button whose label changes with its state: Subscribe, Subscribed.</p></div>
-</div></section>
-
-<section class="block" id="content"><div class="head"><span class="lbl">08</span><h2 class="sec">Cards and tiles</h2></div>
-<div class="grid g3">
-<div><article class="card" tabindex="0" role="button" aria-label="Baldur's Gate 3, ready to play"><img class="card-img" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/library_600x900_2x.jpg" alt=""><span class="dot" style="background:var(--green)"></span><div class="card-name">Baldur's Gate 3</div><div class="card-more"><div class="mono" style="display:flex;justify-content:space-between;color:#C9D3DB"><span>64 H</span><span>3 DAYS AGO</span></div><button class="pb pb-sm pb-green pb-wide"><span class="pb-l">Play</span></button><span style="font-size:12px;color:var(--text-3);text-align:center">Click the card for details</span></div></article></div>
-<div class="tile"><span class="lbl">Glass tile</span><p>Every block of content sits on one of these: 52% navy glass, 26 px blur, 24 px padding, 20 px corners. The colour behind comes from the game's art.</p></div>
-<div class="tile"><span class="lbl">Card</span><p>Game cards lift on hover and slide up a glass panel with play time, last played and one quick Play. Clicking the card opens the game's page. The dot shows readiness: green ready, blue updating, grey not installed.</p></div>
-</div><div class="grid g3" style="margin-top:var(--s4)">
-<article class="scard"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1430190/library_600x900_2x.jpg" alt="Killing Floor 3 cover"><span style="color:var(--text)">Killing Floor 3</span><span class="use">Co-op shooter. Dust2_Rush has 30 hours.</span><span style="display:flex;gap:var(--s2);align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 6px;border-radius:5px;background:#2F4A1A;color:#BEEE11;font:500 12px var(--mono)">−20%</span><span class="mono" style="color:var(--text)">$39.99</span></span><button class="pb pb-sm pb-green"><span class="pb-l">Add to cart</span></button></article>
-<a href="#content" class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_hero.jpg" alt="Screenshot"><span class="cap"><span>TYPHOON_SSN</span><span>♥ 40</span></span></a>
-<div class="tile"><span class="lbl">Store card and screenshot</span><p>Store cards always say why a game was picked, then show discount and price in mono, then one buy action. Screenshots are 4:3 with the author and likes on the image.</p></div>
-</div></section>
-
-<section class="block" id="data"><div class="head"><span class="lbl">09</span><h2 class="sec">Data</h2><p class="lede">Big figures are light and large; their labels are small mono. Every chart is drawn in steps of Steam blue. Meters, bars and grids fill in once when they come into view.</p></div>
-<div class="grid g3 go" id="dataDemo">
-<div class="tile"><span class="lbl">Big number</span><p style="font-size:56px;font-weight:300;color:var(--text);line-height:1;font-variant-numeric:tabular-nums">2,184<span style="font-size:18px;color:var(--text-3)"> h</span></p><span class="use">Count up from zero, 1.4 s.</span></div>
-<div class="tile"><span class="lbl">Bar</span><div style="display:flex;flex-direction:column;gap:var(--s3)"><span class="bar"><span class="ga" style="width:100%;background:var(--d4);--d:0ms"></span></span><span class="bar"><span class="ga" style="width:64%;background:var(--d3);--d:90ms"></span></span><span class="bar"><span class="ga" style="width:45%;background:var(--d3);--d:180ms"></span></span></div><span class="use">Fill left to right, staggered 90 ms. The top value is the brightest step; the rest share the next one down.</span></div>
-<div class="tile"><div class="th"><span class="lbl">Segmented meter</span><span class="mono">83%</span></div><span class="meter" style="--v:83%"></span><span class="meter sm" style="--v:62%"></span><span class="meter stack" style="background:linear-gradient(90deg,var(--d4) 0 42%,var(--d3) 42% 58%,var(--d2) 58% 62%,var(--d-track) 62%)"></span><span class="use">Thin pills lit up to the value, for progress, XP, completion and points. Three heights: 16, 28, 36. A stacked meter splits the fill into steps of the ramp.</span></div>
-</div>
-<div class="grid g2" style="margin-top:var(--s4)">
-<div class="tile"><span class="lbl">Point at it</span><div class="hlg" style="display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s2);align-items:end;height:120px"><span class="hl" tabindex="0" data-tip="*Fri, Nov 28*|1.2 h · mostly The Witcher 3" style="height:29%;border-radius:4px 4px 2px 2px;background:rgba(102,192,244,.42)"></span><span class="hl" tabindex="0" data-tip="*Sat, Nov 29*|4.1 h · mostly Baldur's Gate 3" style="height:100%;border-radius:4px 4px 2px 2px;background:var(--blue)"></span><span class="hl" tabindex="0" data-tip="*Sun, Nov 30*|3.4 h · mostly Baldur's Gate 3" style="height:83%;border-radius:4px 4px 2px 2px;background:rgba(102,192,244,.42)"></span><span class="hl" tabindex="0" data-tip="*Mon, Dec 1*|0.5 h · mostly Counter-Strike 2" style="height:12%;border-radius:4px 4px 2px 2px;background:rgba(102,192,244,.42)"></span><span class="hl" tabindex="0" data-tip="*Tue, Dec 2*|0.8 h" style="height:20%;border-radius:4px 4px 2px 2px;background:rgba(102,192,244,.42)"></span><span class="hl" tabindex="0" data-tip="*Wed, Dec 3*|1.1 h" style="height:27%;border-radius:4px 4px 2px 2px;background:rgba(102,192,244,.42)"></span><span class="hl" tabindex="0" data-tip="*Today*|1.3 h" style="height:32%;border-radius:4px 4px 2px 2px;background:rgba(102,192,244,.42)"></span></div><p class="note">Every bar, ring segment, cell and point has a tooltip, on hover and on keyboard focus. The rest of the chart dims so the one you point at stands out.</p></div>
-<div class="tile"><div class="th"><span class="lbl">Heatmap legend and footer</span><button class="ghost">Export CSV</button></div><span class="legend">LESS <i style="background:var(--d0)"></i><i style="background:var(--d1)"></i><i style="background:var(--d2)"></i><i style="background:var(--d3)"></i><i style="background:var(--d4)"></i> MORE</span><div class="foot"><div class="fv"><b>225</b><span>Days played</span></div><div class="fv"><b>13 days</b><span>Longest streak</span></div><div class="fv"><b>1.2 h</b><span>Per day</span></div></div><span class="use">Heatmaps carry day labels, a month axis and a legend. Under any chart, a footer of three key numbers answers the next question.</span></div>
-<div class="tile"><div class="th"><span class="lbl">Tile header</span><button class="ghost">View all</button></div><p>Every tile starts the same way: the label on the left, one small action or readout on the right, and a thin line under it. The row is 30 high with or without a button, so headers line up across a row of tiles.</p><span class="mono">.th</span></div>
-<div class="tile"><span class="lbl">Time range</span><div class="seg" role="tablist" aria-label="Time range" id="rangeDemo"><button role="tab" aria-selected="true">Week</button><button role="tab" aria-selected="false">Month</button><button role="tab" aria-selected="false">Year</button><button role="tab" aria-selected="false">All time</button></div><p class="note">One switch redraws every stat. Bars glide to their new size and numbers count from the old value to the new one, so you see what changed.</p></div>
-</div>
-<p class="note"><button class="ghost" id="replay">Replay the data animation</button></p></section>
-
-<section class="block" id="motion"><div class="head"><span class="lbl">10</span><h2 class="sec">Motion</h2><p class="lede">Three curves and three durations. Fast starts with long, soft landings; nothing bounces.</p></div>
-<div class="tile">
-<div class="ease"><div><b class="mono" style="color:var(--text)">--ease-out</b><span class="use" style="display:block">Ripples, morphs, cards</span></div><div class="track" data-e="var(--ease-out)"><i></i></div></div>
 <div class="ease"><div><b class="mono" style="color:var(--text)">--ease-soft</b><span class="use" style="display:block">Fades, edge light</span></div><div class="track" data-e="var(--ease-soft)"><i></i></div></div>
 <div class="ease"><div><b class="mono" style="color:var(--text)">--ease-press</b><span class="use" style="display:block">Play key press</span></div><div class="track" data-e="var(--ease-press)"><i></i></div></div>
 <p class="note"><button class="ghost" id="runEase">Run the curves</button> Durations: --t-fast 160 ms (press), --t-med 300 ms (hover), --t-slow 500 ms (fades). Ripples take 1.15 s, morphs 520 ms.</p>
@@ -153,8 +119,8 @@ ul.rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:var(-
 <li>With reduce transparency on, glass becomes solid navy.</li>
 </ul></div></section>
 </div>
-<script src="icons.js?v=eeb1bf94"></script>
-<script src="ui.js?v=eeb1bf94"></script>
+<script src="icons.js?v=3e0fd0ac"></script>
+<script src="ui.js?v=3e0fd0ac"></script>
 <script>
 {
 // Play lifecycle demo, using the same morph as the dashboard

@@ -115,13 +115,14 @@
     snap: function (root) {
       var m = {};
       root.querySelectorAll('[data-k]').forEach(function (el) { var k = el.dataset.k; (m[k] = m[k] || []).push({ st: el.dataset.st, w: el.getBoundingClientRect().width, bg: getComputedStyle(el).backgroundColor, sh: getComputedStyle(el).boxShadow }); });
-      root.querySelectorAll('[data-m]').forEach(function (el) { var r = el.getBoundingClientRect(); m['m:' + el.dataset.m] = { w: r.width, h: r.height, o: getComputedStyle(el).strokeDasharray }; });
+      root.querySelectorAll('[data-m]').forEach(function (el) { var r = el.getBoundingClientRect(); m['m:' + el.dataset.m] = { w: r.width, h: r.height, o: getComputedStyle(el).strokeDasharray, bv: getComputedStyle(el).getPropertyValue('--bv') }; });
       return m;
     },
     morph: function (root, m) {
       if (!m) return; var seen = {};
       if (!calm) root.querySelectorAll('[data-m]').forEach(function (el) {
         var o = m['m:' + el.dataset.m]; if (!o || !el.animate) return; var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+        if (el.classList.contains('blk')) { var nb = cs.getPropertyValue('--bv'); if (o.bv && nb && o.bv !== nb) el.animate([{ '--bv': o.bv }, { '--bv': nb }], { duration: 600, easing: EASE }); return; }
         if (el instanceof SVGElement) { if (o.o && o.o !== cs.strokeDasharray) el.animate([{ strokeDasharray: o.o }, { strokeDasharray: cs.strokeDasharray }], { duration: 600, easing: EASE }); return; }
         if (Math.abs(o.w - r.width) > .5 || Math.abs(o.h - r.height) > .5) el.animate([{ width: o.w + 'px', height: o.h + 'px' }, { width: r.width + 'px', height: r.height + 'px' }], { duration: 600, easing: EASE });
       });
