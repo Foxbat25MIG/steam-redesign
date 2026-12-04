@@ -26,7 +26,7 @@
     // lay the grid out on whole screen pixels so every pixel and gap is the same size
     var avail = Math.max(120, el.clientWidth || el.getBoundingClientRect().width), gap = weeks > 40 ? 3 : 4;
     var cell = Math.floor((avail + gap) / weeks) - gap, pad = cell >= 20 ? 3 : 2, sg = cell >= 20 ? 2 : 1, sub = Math.max(2, Math.floor((cell - pad * 2 - sg * 2) / 3));
-    cell = pad * 2 + sub * 3 + sg * 2; var C = cell + gap, W = weeks * C - gap, H = 7 * C - gap, rr = Math.max(1, Math.round(sub * .3)), s = '';
+    cell = pad * 2 + sub * 3 + sg * 2; gap = Math.max(2, Math.floor((avail - weeks * cell) / (weeks - 1))); var C = cell + gap, W = weeks * C - gap, H = 7 * C - gap, rr = Math.max(1, Math.round(sub * .3)), s = '';
     for (var i = 0; i < n; i++) {
       var L = +lv[i], w = Math.floor(i / 7), dd = i % 7, x = w * C, y = dd * C, dt = new Date(d0.getTime() + i * 864e5);
       if (i > today) continue;
