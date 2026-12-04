@@ -267,7 +267,10 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
   const ifr = document.getElementById('hmi'), fr = document.getElementById('hmiFrame');
   const MODE = 'c';
   if (MODE === 'scaled') { const fit = () => { ifr.style.transform = 'scale(' + (fr.clientWidth / 1440) + ')'; }; new ResizeObserver(fit).observe(fr); fit(); }
-  if (MODE === 'a' || MODE === 'c') { let ro2; const hook = () => { const d = ifr.contentDocument; if (!d || !d.body || !d.getElementById('app')) return; const grow = () => { ifr.style.height = d.body.scrollHeight + 'px'; }; if (ro2) ro2.disconnect(); ro2 = new ResizeObserver(grow); ro2.observe(d.body); ro2.observe(d.getElementById('app')); grow(); }; ifr.addEventListener('load', hook); hook(); }
+  // phones and tablets: draw the dashboard at desktop width and scale it down, so it never squeezes
+  const fitW = () => { const k = fr.clientWidth < 1100 ? fr.clientWidth / 1280 : 1; ifr.style.transformOrigin = '0 0'; ifr.style.width = k < 1 ? '1280px' : ''; ifr.style.transform = k < 1 ? 'scale(' + k + ')' : ''; fr.style.height = k < 1 ? (ifr.offsetHeight * k) + 'px' : ''; };
+  new ResizeObserver(fitW).observe(fr);
+  if (MODE === 'a' || MODE === 'c') { let ro2; const hook = () => { const d = ifr.contentDocument; if (!d || !d.body || !d.getElementById('app')) return; const grow = () => { ifr.style.height = d.body.scrollHeight + 'px'; fitW(); }; if (ro2) ro2.disconnect(); ro2 = new ResizeObserver(grow); ro2.observe(d.body); ro2.observe(d.getElementById('app')); grow(); }; ifr.addEventListener('load', hook); hook(); }
   ifr.addEventListener('load', () => fr.classList.add('ready')); setTimeout(() => fr.classList.add('ready'), 6000);
   const win = () => { try { return ifr.contentWindow; } catch (e) { return null; } };
   const show = (screen) => { const w = win(); if (!w) return; if (w.location.hash !== '#' + screen) w.location.hash = screen;
