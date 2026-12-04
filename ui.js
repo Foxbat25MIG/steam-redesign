@@ -26,11 +26,67 @@
   document.addEventListener('pointerover', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (el) show(el); else hide(); });
   document.addEventListener('focusin', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (el) show(el); else hide(); });
   document.addEventListener('scroll', hide, true);
+  // Menus and panels. UI.menu(anchor, items) builds a dropdown; UI.panel(anchor, el) opens a prebuilt panel.
+  // items: { label, act, k (hint), dot (colour), checked, warn } or { sep: true } or { head: html } or { label, group: true }
+  var open = null;
+  var close = function (refocus) { if (!open) return; var o = open; open = o.parent || null; if (o.prebuilt) o.el.hidden = true; else o.el.remove(); if (o.anchor) { o.anchor.setAttribute('aria-expanded', 'false'); if (refocus && o.anchor.isConnected) o.anchor.focus({ preventScroll: true }); } };
+  var closeAll = function () { while (open) close(false); };
+  var place = function (el, anchor, align) {
+    var r = anchor.getBoundingClientRect(), w = el.offsetWidth, x = align === 'left' ? r.left : r.right - w;
+    el.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px'; el.style.top = (r.bottom + 8) + 'px';
+  };
+  var items = function (el) { return [].slice.call(el.querySelectorAll('.mi,[data-mi]')); };
+  var keys = function (e) {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    var list = items(open.el); if (!list.length) return; e.preventDefault();
+    var i = list.indexOf(document.activeElement); i = e.key === 'ArrowDown' ? (i + 1) % list.length : (i <= 0 ? list.length - 1 : i - 1); list[i].focus();
+  };
+  document.addEventListener('keydown', keys);
+  document.addEventListener('pointerdown', function (e) { while (open && !open.el.contains(e.target) && !(open.anchor && open.anchor.contains(e.target))) close(false); }, true);
+  window.addEventListener('resize', closeAll);
+  document.addEventListener('scroll', function (e) { if (open && !open.el.contains(e.target) && !(open.parent && open.parent.el.contains(e.target))) closeAll(); }, true);
+  var build = function (list) {
+    var m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role', 'menu');
+    list.forEach(function (it) {
+      if (it.sep) { var s = document.createElement('div'); s.className = 'msep'; m.appendChild(s); return; }
+      if (it.head) { var h = document.createElement('div'); h.className = 'mhead'; h.innerHTML = it.head; m.appendChild(h); return; }
+      if (it.group) { var g = document.createElement('div'); g.className = 'mlbl'; g.textContent = it.label; m.appendChild(g); return; }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'mi' + (it.warn ? ' warn' : '');
+      b.setAttribute('role', it.checked != null ? 'menuitemradio' : 'menuitem'); if (it.checked != null) b.setAttribute('aria-checked', String(!!it.checked));
+      if (it.dot) { var d = document.createElement('span'); d.className = 'dot'; d.style.background = it.dot; b.appendChild(d); }
+      var t = document.createElement('span'); t.textContent = it.label; b.appendChild(t);
+      if (it.k) { var k = document.createElement('span'); k.className = 'k'; k.textContent = it.k; b.appendChild(k); }
+      b.addEventListener('click', function () { close(true); if (it.act) it.act(); });
+      m.appendChild(b);
+    });
+    return m;
+  };
+  var toastEl = null, toastT = 0;
+  window.UI = window.UI || {};
+  UI.menu = function (anchor, list, align) {
+    if (open && open.anchor === anchor) { close(false); return; }
+    var parent = open && open.el.contains(anchor) ? open : null; if (!parent) closeAll();
+    var m = build(list); document.body.appendChild(m); place(m, anchor, align); open = { el: m, anchor: anchor, parent: parent };
+    anchor.setAttribute('aria-expanded', 'true'); var f = items(m)[0]; if (f) f.focus({ preventScroll: true });
+  };
+  UI.panel = function (anchor, el, align) {
+    var again = open && open.anchor === anchor; closeAll(); if (again) return;
+    el.hidden = false; place(el, anchor, align); open = { el: el, anchor: anchor, prebuilt: true }; anchor.setAttribute('aria-expanded', 'true');
+  };
+  UI.close = function (refocus) { closeAll(); };
+  UI.toast = function (msg) {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
+  };
+  // links and buttons that only exist in the full Steam app say so instead of doing nothing
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-toast]'); if (!a) return; e.preventDefault(); UI.toast(a.getAttribute('data-toast')); });
   // Morph: call UI.snap(root) before a re-render and UI.morph(root) after it.
   // A button that keeps its data-k but changes data-st grows or shrinks to its new width,
   // fades its colour across and slides its new label in.
   var EASE = 'cubic-bezier(.16,1,.3,1)';
-  window.UI = {
+  Object.assign(window.UI, {
     snap: function (root) {
       var m = {};
       root.querySelectorAll('[data-k]').forEach(function (el) { var k = el.dataset.k; (m[k] = m[k] || []).push({ st: el.dataset.st, w: el.getBoundingClientRect().width, bg: getComputedStyle(el).backgroundColor, sh: getComputedStyle(el).boxShadow }); });
@@ -52,5 +108,5 @@
         el.querySelectorAll('.pb-l,.pb-s').forEach(function (l, j) { l.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 80 + j * 40, easing: EASE, fill: 'backwards' }); });
       });
     }
-  };
+  });
 })();
