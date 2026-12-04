@@ -205,6 +205,14 @@
 
 .acard{text-align:left;transition:background var(--t-med) var(--ease-soft),transform var(--t-med) var(--ease-out)}.acard:hover{background:var(--fill-2);transform:translateY(-2px)}
 
+/* bitmap heatmap pixels flicker on, then today blinks like a cursor */
+.bm-in{animation:bmIn .5s steps(1) both}
+@keyframes bmIn{0%{opacity:0}30%{opacity:1}45%{opacity:.25}60%,100%{opacity:1}}
+.bm-today rect:not([fill=transparent]){animation:bmBlink 1.6s steps(1) infinite}
+@keyframes bmBlink{0%,60%{opacity:1}61%,100%{opacity:.35}}
+[data-bmap] g:hover rect[fill=transparent]{fill:rgba(255,255,255,.14)}
+@media (prefers-reduced-motion: reduce){.bm-in,.bm-today rect{animation:none!important}}
+
 /* ---------- stats ---------- */
 .bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.07)}.bar>span{display:block;height:100%;border-radius:inherit}
 .pre .ga{width:0!important}.pre .gr{transform:scaleY(0)}.pre .gd{stroke-dasharray:0 100}.pre .gh{opacity:0}
