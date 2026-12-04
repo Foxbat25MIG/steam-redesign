@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 .pop li{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#F2F5F7}
 .pop .bar{height:3px;border-radius:2px;background:#1F2630}.pop .bar span{display:block;height:3px;border-radius:2px;background:#66C0F4}
 #app.live *{transition:none!important}
-html.shot{scrollbar-width:none}html.shot::-webkit-scrollbar{display:none}
+html.is-shot{scrollbar-width:none}html.is-shot::-webkit-scrollbar{display:none}
 ::view-transition-group(gcover){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
 section.flash{animation:flash 1.1s ease-out}@keyframes flash{0%,25%{box-shadow:0 0 0 2px rgba(102,192,244,.9),0 0 32px rgba(102,192,244,.35)}}
 .only .top,.only #amb{display:none}html.only,.only body{background:transparent}.only #app>div{padding:0!important}.only #app>div>div{padding:0!important}
@@ -1541,7 +1541,7 @@ window.addEventListener('hashchange', () => { draw(true); window.scrollTo(0, 0);
 draw(true);
 // showcase options: ?go=library&detail=The Witcher 3&scroll=gst&panel=friends&shot=1
 (() => {
-  if (QP.has('shot')) document.documentElement.classList.add('shot');
+  if (QP.has('shot')) document.documentElement.classList.add('is-shot');
   if (QP.get('go')) { const set = {}; ['detail', 'view', 'game', 'cat'].forEach(k => { if (QP.get(k)) set[k] = QP.get(k); }); if (QP.has('mi')) set.mi = +QP.get('mi'); if (set.detail) set.dtab = 0; setTimeout(() => NAV.go(QP.get('go'), set), 50); }
   if (QP.get('scroll')) setTimeout(() => { const t = document.getElementById(QP.get('scroll')); if (t) { const s = t.closest('section') || t; window.scrollTo(0, s.getBoundingClientRect().top + scrollY - (+QP.get('off') || 90)); } }, 1300);
   if (QP.get('panel') === 'friends') setTimeout(() => { document.getElementById('fBtn').click(); setTimeout(() => { const r = document.querySelectorAll('#fPop .fr')[1]; if (r) r.click(); }, 600); }, 1500);
