@@ -129,7 +129,7 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
 
   <section class="demo" id="demo">
     <div class="demo-bar"><span class="hint">Live prototype · click a game for its page, press Play, switch tabs.</span>
-      <div class="pills"><button class="pill on" data-screen="library">Library</button><button class="pill" data-screen="store">Store</button><button class="pill" data-screen="community">Community</button><a class="pill" href="prototype.html?v=ad534ee7" target="_blank" rel="noopener">Open full screen ↗</a><a class="pill" href="toolkit.html" target="_blank" rel="noopener">UI toolkit ↗</a></div></div>
+      <div class="pills"><button class="pill on" data-screen="library">Library</button><button class="pill" data-screen="store">Store</button><button class="pill" data-screen="community">Community</button><a class="pill" href="prototype.html?v=ad534ee7" target="_blank" rel="noopener">Open full screen ↗</a><a class="pill" href="toolkit.html" target="_blank" rel="noopener">UI toolkit ↗</a><a class="pill" href="study.html" target="_blank" rel="noopener">UI study ↗</a></div></div>
     <div class="frame steam" id="hmiFrame"><div class="load">Loading Steam…</div><iframe id="hmi" title="Steam dashboard prototype" src="prototype.html#library" loading="eager"></iframe></div>
   </section>
 
@@ -141,7 +141,7 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
     <div><b>01</b>Brand and v1 study<p>Steam's logo rules, colour roles and type, and what my first concept got right and wrong.</p></div>
     <div><b>02</b>Client audit<p>Every feature of today's desktop client and Steam Deck: kept, moved or improved.</p></div>
     <div><b>03</b>Reviews and benchmarks<p>Player complaints grouped into pain points, plus ideas from PlayStation, Xbox, Epic and Battle.net.</p></div>
-    <div><b>04</b>Prototype and toolkit<p>A clickable dashboard and the UI toolkit it is built from, tested on its own page first.</p></div>
+    <div><b>04</b>Prototype, toolkit and study<p>A clickable dashboard, the UI toolkit it is built from, and a measured UI study that turned every problem into a rule.</p></div>
   </div>
   <section class="sec">
     <h2>Key features</h2>
@@ -152,12 +152,12 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
     <div class="card"><small>02 · ONE BUTTON</small><h3>Install to Running in one place</h3><p>The same button goes Install, Downloading, Play, Launching, Running, and smoothly reshapes itself at each step.</p></div>
     <div class="card"><small>03 · GAME PAGE</small><h3>Click a game, see everything</h3><p>Progress, play time, achievements, friends who play and Steam's own tabs. Hovering a card still offers a quick Play.</p></div>
     <div class="card"><small>04 · LIBRARY</small><h3>Built for big libraries</h3><p>Installed, Favorites and Backlog one tab apart, sort by recent, name or play time, and switch between grid and list.</p></div>
-    <div class="card"><small>05 · STATS</small><h3>Numbers worth reading</h3><p>This week, Steam level, completion, time played, genres and 20 weeks of activity, each animating in when you reach it.</p></div>
+    <div class="card"><small>05 · STATS</small><h3>Numbers you can question</h3><p>Switch between week, month, year and all time, and point at any bar, segment or day to see the hours and the game behind it.</p></div>
     <div class="card"><small>06 · GLASS</small><h3>Follows your game</h3><p>The glass behind every tile is tinted by the art of the game you are looking at, so the dashboard changes mood with it.</p></div>
   </div>
   <section class="sec">
     <h2>Design system</h2>
-    <div class="body"><p>One set of tokens runs the whole prototype: Steam navy as the ground, glass tiles, blue for information, green only for Play and buying. Figtree for reading, JetBrains Mono for labels, a 4 and 8 px spacing scale, three button heights and three motion curves. <a href="toolkit.html" target="_blank" rel="noopener">See every token and component in the UI toolkit ↗</a></p></div>
+    <div class="body"><p>One set of tokens runs the whole prototype: Steam navy as the ground, glass tiles, blue for information, green only for Play and buying. Figtree for reading, JetBrains Mono for labels, a 4 and 8 px spacing scale, three button heights with one height per row, concentric corners and three motion curves. <a href="toolkit.html" target="_blank" rel="noopener">See every token and component in the UI toolkit ↗</a></p><p>After the first build I measured every screen instead of judging by eye: button heights in each row, empty space in tiles, image resolution and corners. Seven rules came out of it. <a href="study.html" target="_blank" rel="noopener">Read the UI study ↗</a></p></div>
   </section>
   <div class="sw">
     <div style="background:#07090C;box-shadow:inset 0 0 0 1px #2a2a2a">Ground<br>#07090C</div>

@@ -39,6 +39,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 .pop li{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#F2F5F7}
 .pop .bar{height:3px;border-radius:2px;background:#1F2630}.pop .bar span{display:block;height:3px;border-radius:2px;background:#66C0F4}
 #app.live *{transition:none!important}
+.only .top,.only #amb{display:none}.only body{background:transparent}.only #app>div{padding:0!important}.only #app>div>div{padding:0!important}
 
 #app.in-r{animation:inR .32s cubic-bezier(.2,.7,.2,1)}#app.in-l{animation:inL .32s cubic-bezier(.2,.7,.2,1)}
 @keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
@@ -780,6 +781,8 @@ function render(src, sc, out) {
   }
 }
 const ORDER = ['store', 'library', 'community'];
+const QP = new URLSearchParams(location.search), ONLY = QP.get('only'), ONLYW = +QP.get('w') || 0, ONLYS = ONLY && ONLY !== 'x';
+if (ONLY) document.documentElement.classList.add('only');
 const inst = {}, app = document.getElementById('app');
 let cur = null;
 const keyOf = () => { const k = location.hash.slice(1); return S[k] ? k : 'library'; };
@@ -801,6 +804,7 @@ function draw(screenChange) {
   }
   if (inst[k].afterRender) inst[k].afterRender(app);
   window.updHdr();
+  if (ONLY) { const t = document.getElementById(ONLY); const sec = t && t.closest('section'); if (sec) { let n = sec; while (n && n !== app) { [...n.parentElement.children].forEach(c => { if (c !== n) c.style.display = 'none'; }); n.style.gridColumn = '1 / -1'; n = n.parentElement; } sec.style.maxWidth = ONLYW ? ONLYW + 'px' : ''; if (ONLYS && inst[k].state.phase === 'pre') inst[k].setState({ phase: 'done' }); } }
 }
 // downloads indicator: only visible while something downloads or updates
 const dlBtn = document.getElementById('dlBtn'), dlPop = document.getElementById('dlPop');
