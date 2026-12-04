@@ -36,6 +36,42 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
 .about .body{font-size:12px;max-width:34em}.about .body p{margin-bottom:1em}.about strong{font-weight:700}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--pad);padding:0 var(--pad) clamp(40px,5vw,72px);font-size:12px}
 .facts small{display:block;color:var(--muted);font-size:10px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+
+/* ---------- cover: the dashboard on an original handheld ---------- */
+.p-top .media.hh{aspect-ratio:16/9;background:radial-gradient(60% 70% at 50% 45%,#16324a 0%,#0a1119 55%,#05070a 100%);perspective:1800px;display:grid;place-items:center}
+.hh-dev{position:relative;width:78%;aspect-ratio:2.05/1;border-radius:9% / 19%;background:linear-gradient(160deg,#2a2f36 0%,#15181c 45%,#0d0f12 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -6px 18px rgba(0,0,0,.6),0 60px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05);transform:rotateX(14deg) rotateY(-12deg) rotateZ(2deg);transform-style:preserve-3d}
+.hh-scr{position:absolute;left:21.5%;right:21.5%;top:9%;bottom:9%;border-radius:10px;background:#000;overflow:hidden;box-shadow:0 0 0 6px #050607,0 0 40px rgba(102,192,244,.18)}
+.hh-scr .stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;transform:scale(var(--k,.5))}
+.hh-scr iframe,.shot iframe{width:100%;height:100%;border:0;pointer-events:none}
+.hh-scr::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,0) 35%);pointer-events:none}
+.hh-stick{position:absolute;width:11%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a4048,#16191d 60%);box-shadow:0 0 0 5px #0b0d10,0 0 0 6px rgba(255,255,255,.06),0 8px 14px rgba(0,0,0,.6)}
+.hh-pad{position:absolute;left:7%;bottom:18%;width:9%;aspect-ratio:1}
+.hh-pad i{position:absolute;background:#1d2126;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.hh-pad i:nth-child(1){left:33%;top:0;width:34%;height:100%}.hh-pad i:nth-child(2){top:33%;left:0;height:34%;width:100%}
+.hh-face{position:absolute;right:6.5%;top:16%;width:10%;aspect-ratio:1}
+.hh-face i{position:absolute;width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2f353c,#15181c);box-shadow:0 2px 4px rgba(0,0,0,.6)}
+.hh-face i:nth-child(1){left:34%;top:0}.hh-face i:nth-child(2){left:0;top:34%}.hh-face i:nth-child(3){right:0;top:34%}.hh-face i:nth-child(4){left:34%;bottom:0;background:radial-gradient(circle at 40% 35%,#5d94b8,#1d4a6a)}
+.hh-grill{position:absolute;top:8%;width:6%;height:4%;background:radial-gradient(circle,#06080a 35%,transparent 40%) 0 0/6px 6px}
+.hh-led{position:absolute;right:8%;bottom:9%;width:6px;height:6px;border-radius:3px;background:#66C0F4;box-shadow:0 0 10px #66C0F4}
+.hh-cap{position:absolute;left:var(--pad);bottom:18px;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+
+/* ---------- live 3D shots ---------- */
+.shots{padding:clamp(80px,10vw,140px) var(--pad) 0;display:grid;gap:var(--pad)}
+.shots h2{font-weight:400;font-size:clamp(26px,3vw,44px);letter-spacing:-.02em}
+.shot{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:radial-gradient(80% 90% at 30% 40%,#0f2232 0%,#070a0e 60%,#040506 100%);perspective:1600px}
+.shot::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(102,192,244,.05) 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,rgba(102,192,244,.05) 1px,transparent 1px) 0 0/48px 100%;pointer-events:none}
+.shot .tilt{position:absolute;transform-style:preserve-3d;box-shadow:0 50px 120px rgba(0,0,0,.65),0 0 0 1px rgba(102,192,244,.25);border-radius:10px;overflow:hidden;background:#07090C}
+.shot .stage{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;transform:scale(var(--k,.5))}
+.shot .dof{position:absolute;inset:0;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);pointer-events:none}
+.shot .hud{position:absolute;left:28px;top:24px;display:flex;gap:14px;align-items:center;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:rgba(242,245,247,.7);text-transform:uppercase}
+.shot .hud b{color:#66C0F4;font-weight:500}
+.shot .hud i{width:40px;height:1px;background:rgba(102,192,244,.5)}
+.shot .tag{position:absolute;right:28px;bottom:24px;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:rgba(242,245,247,.45)}
+.shot .br{position:absolute;width:18px;height:18px;border:1px solid rgba(102,192,244,.6)}
+.shot .br.a{left:14px;top:14px;border-right:0;border-bottom:0}.shot .br.b{right:14px;top:14px;border-left:0;border-bottom:0}.shot .br.c{left:14px;bottom:14px;border-right:0;border-top:0}.shot .br.d{right:14px;bottom:14px;border-left:0;border-top:0}
+.shot .open{position:absolute;right:28px;top:20px;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#9FD6F8}
+.shot .open:hover{color:#fff}
+@media (max-width:760px){.hh-dev{width:94%}}
 /* the live dashboard, in the place of the three videos */
 .demo{padding:0 var(--pad);display:grid;justify-items:center;gap:16px}
 .demo-bar{width:min(100%,1120px);display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:16px;flex-wrap:wrap}
@@ -111,7 +147,7 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
     <div class="p-title"><h1>Steam</h1></div>
     <div class="p-over"><small>Overview</small><p>Steam is the biggest PC gaming platform, but its desktop client buries the one thing people open it for: playing. This redesign layers Library, Store and Community around two kinds of player, and ships as a live, clickable prototype with its own UI toolkit.</p></div>
   </section>
-  <section class="p-top"><div class="media"><img alt="Steam redesign, earlier version of the Library screen" src="art/cover.jpg" width="1024" height="621" fetchpriority="high" decoding="async"></div></section>
+  <section class="p-top"><div class="media hh" id="hh"><div class="hh-dev"><span class="hh-grill" style="left:6%"></span><span class="hh-grill" style="right:6%"></span><span class="hh-stick" style="left:6%;top:16%"></span><span class="hh-pad"><i></i><i></i></span><span class="hh-face"><i></i><i></i><i></i><i></i></span><span class="hh-stick" style="right:6.5%;bottom:17%"></span><span class="hh-led"></span><div class="hh-scr"><div class="stage"><iframe title="The redesigned Steam Library running on a handheld" data-src="prototype.html?v=48a0cf9c&amp;shot=1&amp;go=library#library" loading="eager" tabindex="-1"></iframe></div></div></div><span class="hh-cap">STEAM REDESIGN · LIVE ON A HANDHELD, 1280 × 800</span></div></section>
   <section class="about">
     <h2>About the project</h2>
     <div class="body">
@@ -133,6 +169,30 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
     <div class="frame steam" id="hmiFrame"><div class="load">Loading Steam…</div><iframe id="hmi" title="Steam dashboard prototype" src="prototype.html#library" loading="eager"></iframe></div>
   </section>
 
+
+  <section class="shots" id="shots">
+    <h2>Screens</h2>
+<figure class="shot" style="margin:0"><span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span>
+<div class="tilt" data-w="1440" style="left:6%;top:12%;width:70%;aspect-ratio:16/10;transform:rotateX(16deg) rotateY(24deg) rotateZ(-3deg)"><div class="stage"><iframe title="Library · Ready to play" data-src="prototype.html?v=48a0cf9c&amp;shot=1&amp;go=library#library" tabindex="-1"></iframe></div></div>
+<div class="dof" style="-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 42%);mask-image:linear-gradient(90deg,#000 0%,transparent 42%)"></div><div class="tilt" style="right:4%;bottom:10%;width:46%;aspect-ratio:1440/420;transform:rotateX(10deg) rotateY(-14deg) rotateZ(2deg);z-index:2"><div class="stage" style="width:1440px;height:420px"><iframe title="" data-src="prototype.html?v=48a0cf9c&amp;shot=1&amp;go=library&amp;only=cont#library" tabindex="-1"></iframe></div></div>
+<div class="hud"><b>01</b><i></i><span>Library · Ready to play</span></div><span class="tag">THE ONE LOUD BUTTON</span></figure>
+<figure class="shot" style="margin:0"><span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span>
+<div class="tilt" data-w="1440" style="right:-4%;top:8%;width:78%;aspect-ratio:16/10;transform:rotateX(20deg) rotateY(-26deg) rotateZ(4deg)"><div class="stage"><iframe title="Game page · every day you played" data-src="prototype.html?v=48a0cf9c&amp;shot=1&amp;go=library&amp;detail=The%20Witcher%203&amp;scroll=gst#library" tabindex="-1"></iframe></div></div>
+<div class="dof" style="-webkit-mask-image:linear-gradient(270deg,#000 0%,transparent 40%);mask-image:linear-gradient(270deg,#000 0%,transparent 40%)"></div><div class="tilt" style="left:4%;bottom:9%;width:52%;aspect-ratio:1440/420;transform:rotateX(8deg) rotateY(16deg) rotateZ(-2deg);z-index:2"><div class="stage" style="width:1440px;height:420px"><iframe title="" data-src="prototype.html?v=48a0cf9c&amp;shot=1&amp;go=library&amp;detail=The%20Witcher%203&amp;only=gst#library" tabindex="-1"></iframe></div></div>
+<div class="hud"><b>02</b><i></i><span>Game page · every day you played</span></div><span class="tag">THE BITMAP DAY MAP</span></figure>
+<figure class="shot" style="margin:0"><span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span>
+<div class="tilt" data-w="1440" style="left:-6%;top:10%;width:80%;aspect-ratio:16/10;transform:rotateX(14deg) rotateY(28deg) rotateZ(-4deg)"><div class="stage"><iframe title="Store · a page for every game" data-src="prototype.html?v=48a0cf9c&amp;shot=1&amp;go=store&amp;view=game&amp;game=Elden%20Ring#store" tabindex="-1"></iframe></div></div>
+<div class="dof" style="-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 38%);mask-image:linear-gradient(90deg,#000 0%,transparent 38%)"></div><div class="tilt" style="right:7%;top:18%;width:24%;aspect-ratio:1;transform:rotateX(6deg) rotateY(-18deg) rotateZ(3deg);z-index:2"><div class="stage" style="width:460px;height:460px"><iframe title="" data-src="prototype.html?v=48a0cf9c&amp;shot=1&amp;go=store&amp;view=game&amp;game=Elden%20Ring&amp;only=sbuy&amp;w=460#store" tabindex="-1"></iframe></div></div>
+<div class="hud"><b>03</b><i></i><span>Store · a page for every game</span></div><span class="tag">43 GAMES, STEAM CATEGORIES</span></figure>
+<figure class="shot" style="margin:0"><span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span>
+<div class="tilt" data-w="1440" style="left:10%;top:6%;width:86%;aspect-ratio:16/10;transform:rotateX(30deg) rotateY(-12deg) rotateZ(6deg)"><div class="stage"><iframe title="Community Market" data-src="prototype.html?v=48a0cf9c&amp;shot=1&amp;go=community&amp;mi=3&amp;scroll=mk#community" tabindex="-1"></iframe></div></div>
+<div class="dof" style="-webkit-mask-image:linear-gradient(0deg,#000 0%,transparent 45%);mask-image:linear-gradient(0deg,#000 0%,transparent 45%)"></div>
+<div class="hud"><b>04</b><i></i><span>Community Market</span></div><span class="tag">MEDIAN SALE PRICE PER DAY</span></figure>
+<figure class="shot" style="margin:0"><span class="br a"></span><span class="br b"></span><span class="br c"></span><span class="br d"></span>
+<div class="tilt" data-w="1440" style="right:-30%;top:-14%;width:118%;aspect-ratio:16/10;transform:rotateX(12deg) rotateY(-22deg) rotateZ(2deg)"><div class="stage"><iframe title="Friends · a menu on every player card" data-src="prototype.html?v=48a0cf9c&amp;shot=1&amp;go=library&amp;panel=friends#library" tabindex="-1"></iframe></div></div>
+<div class="dof" style="-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 40%);mask-image:linear-gradient(90deg,#000 0%,transparent 40%)"></div>
+<div class="hud"><b>05</b><i></i><span>Friends · a menu on every player card</span></div><span class="tag">STATUS, JOIN, MESSAGE</span></figure>
+  </section>
   <section class="sec">
     <h2>Design approach</h2>
     <div class="body"><p>Every screen is layered. The top answers the first question, “can I just play?”, with the game you were in and a Play button that already shows whether it is ready. The depth below holds the full library, filters and stats. Only one thing on a screen is loud: the main Play, with Steam’s blue and green turning around its edge and a key you press down.</p><p>Store and Community follow the same layers. Store puts deals on games you already care about first, then picks that say why, then browsing. Community puts friends who are online first, then their activity, then Workshop, discussions and the market.</p></div>
@@ -196,6 +256,19 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
     document.querySelectorAll('[data-screen]').forEach(x => x.classList.toggle('on', x.dataset.screen === screen)); };
   document.querySelectorAll('[data-screen]').forEach(b => b.addEventListener('click', () => show(b.dataset.screen)));
   ifr.addEventListener('load', () => { const w = win(); if (w) w.addEventListener('hashchange', () => { const s = w.location.hash.slice(1) || 'library'; document.querySelectorAll('[data-screen]').forEach(x => x.classList.toggle('on', x.dataset.screen === s)); }); });
+})();
+</script>
+
+<script>
+// scale each live screen to its frame, load it when it comes near, keep it still
+(() => {
+  const fit = () => {
+    document.querySelectorAll('.hh-scr').forEach(s => s.style.setProperty('--k', s.clientWidth / 1280));
+    document.querySelectorAll('.shot .tilt').forEach(t => { const st = t.querySelector('.stage'); const w = parseFloat(st.style.width) || 1440; st.style.setProperty('--k', t.clientWidth / w); st.style.height = (st.style.height || '900px'); });
+  };
+  fit(); addEventListener('resize', fit);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src; }); }), { rootMargin: '600px' });
+  document.querySelectorAll('.shot, #hh').forEach(s => io.observe(s));
 })();
 </script>
 </body>
