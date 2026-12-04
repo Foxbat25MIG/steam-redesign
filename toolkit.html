@@ -161,9 +161,9 @@ document.getElementById('toastDemo')?.addEventListener('click', () => UI.toast('
 document.getElementById('chipDemo')?.addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); });
 const sub = document.getElementById('subDemo'); sub?.addEventListener('click', () => { const on = sub.getAttribute('aria-pressed') !== 'true'; sub.setAttribute('aria-pressed', String(on)); sub.textContent = on ? 'Subscribed' : 'Subscribe'; });
 // data replay and easing demos
-document.getElementById('replay').addEventListener('click', () => { const d = document.getElementById('dataDemo'); d.classList.remove('go'); d.classList.add('pre'); void d.offsetWidth; requestAnimationFrame(() => { d.classList.remove('pre'); d.classList.add('go'); }); });
+document.getElementById('replay')?.addEventListener('click', () => { const d = document.getElementById('dataDemo'); d.classList.remove('go'); d.classList.add('pre'); void d.offsetWidth; requestAnimationFrame(() => { d.classList.remove('pre'); d.classList.add('go'); }); });
 document.querySelectorAll('.track').forEach(t => { t.querySelector('i').style.transition = 'left 1.1s ' + t.dataset.e; });
-document.getElementById('runEase').addEventListener('click', () => document.querySelectorAll('.track').forEach(t => t.classList.toggle('go')));
+document.getElementById('runEase')?.addEventListener('click', () => document.querySelectorAll('.track').forEach(t => t.classList.toggle('go')));
 }
 </script>
 </body>
