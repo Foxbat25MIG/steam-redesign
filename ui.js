@@ -47,7 +47,7 @@
   };
   document.addEventListener('keydown', keys);
   document.addEventListener('pointerdown', function (e) { while (open && !open.el.contains(e.target) && !(open.anchor && open.anchor.contains(e.target))) close(false); }, true);
-  window.addEventListener('resize', closeAll);
+  window.addEventListener('resize', function () { if (!document.documentElement.classList.contains('is-shot')) closeAll(); });
   document.addEventListener('scroll', function (e) { if (open && !open.el.contains(e.target) && !(open.parent && open.parent.el.contains(e.target))) closeAll(); }, true);
   var build = function (list) {
     var m = document.createElement('div'); m.className = 'menu'; m.setAttribute('role', 'menu');
