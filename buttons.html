@@ -68,6 +68,15 @@ h1{margin:0 0 6px;font-size:34px;font-weight:300;color:#F2F5F7}
 .g4:hover .glow{opacity:.6}.g4:hover .b::after{opacity:1}.g4:hover .b::before{opacity:1}
 
 @keyframes turn{to{--a:360deg}}
+/* G1 + 3D key press (after uiverse.io/elijahgummer/sweet-rabbit-5): stacked shadows give Play thickness; a click pushes it down */
+.k3{box-shadow:inset 0 1px 0 0 rgba(255,255,255,.38),0 1px 0 0 #52B03A,0 2px 0 0 #4CA637,0 4px 0 0 #44982F,0 5px 0 0 #3F8F2C,0 6px 0 0 #3B8A28,0 7px 0 0 #347C22,0 7px 12px 0 rgba(0,0,0,.45);transition:translate .16s cubic-bezier(.3,.7,.4,1),box-shadow .16s cubic-bezier(.3,.7,.4,1),filter .3s var(--soft);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.k3:hover{filter:brightness(1.05)}
+.k3:active,.k3.down{translate:0 4px;transform:none!important;box-shadow:inset 0 1px 0 0 rgba(255,255,255,.3),0 0.5px 0 0 #52B03A,0 1px 0 0 #4CA637,0 2px 0 0 #44982F,0 2px 0 0 #3F8F2C,0 3px 0 0 #3B8A28,0 3px 0 0 #347C22,0 3px 6px 0 rgba(0,0,0,.4)}
+.pw:has(.k3:active) .glow,.pw:has(.k3.down) .glow{translate:0 4px}
+.pw .glow{transition:opacity .6s var(--soft),translate .16s cubic-bezier(.3,.7,.4,1)}
+.hero{display:flex;align-items:center;gap:40px;flex-wrap:wrap;padding:36px;margin-bottom:24px}
+.hero .pw{margin:6px 0 10px}
+
 
 /* smoother ripples: an outline drifts outward and fades, so the shape stays true to the rounded corners */
 .rp{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;outline:1.5px solid rgba(var(--c),.85);outline-offset:0;will-change:outline-offset,outline-color}
@@ -86,11 +95,18 @@ h1{margin:0 0 6px;font-size:34px;font-weight:300;color:#F2F5F7}
 <span class="mono">Button study · edge lighting</span>
 <h1>Edge light that works on Play</h1>
 <p class="lede">Play is green, so a green edge glint disappears into it. These four give Play a Gemini-style gradient edge and glow in Steam's blue, green and white instead. Every other button keeps S3 edge glint. Clicks now ripple smoothly: Play and Install send two rings, small buttons send one.</p>
+<section class="col hero" aria-labelledby="pick">
+<span class="pw g1"><span class="glow" aria-hidden="true"></span><button class="b xl play k3">Play</button></span>
+<div style="display:flex;flex-direction:column;gap:8px;max-width:560px">
+<h2 id="pick">Chosen: G1 glow + 3D press</h2>
+<p style="margin:0">The Gemini-style gradient turns slowly around Play. The button now has a little thickness, and clicking pushes it down like a key, then it springs back. Hold the mouse down to feel the pressed state.</p>
+</div>
+</section>
 <div class="cols">
 <section class="col" aria-labelledby="g1">
 <h2 id="g1">G1 · Gemini glow</h2>
 <p>A Steam blue, green and white gradient turns slowly around Play, with a tight glow hugging the edge. It is faint at rest and brightens on hover.</p>
-<div class="row"><span class="pw g1"><span class="glow" aria-hidden="true"></span><button class="b xl play major">Play</button></span></div>
+<div class="row"><span class="pw g1"><span class="glow" aria-hidden="true"></span><button class="b xl play k3">Play</button></span></div>
 <div class="row"><button class="b inst major s3">Install <small>119 GB</small></button><button class="b prog major s3">Downloading <small>48%</small></button></div>
 <div class="row"><button class="b minor s3">Join</button><button class="b ico minor s3" aria-label="Favorite">★</button></div>
 <div class="seg"><button class="b on minor s3">Installed</button><button class="b minor s3">Favorites</button><button class="b minor s3">Backlog</button></div>
@@ -126,7 +142,7 @@ const track = (el, target) => el.addEventListener('pointermove', e => { const r 
 document.querySelectorAll('.b').forEach(b => track(b, b));
 document.querySelectorAll('.pw').forEach(w => track(w, w.querySelector('.b')));
 document.querySelectorAll('.b').forEach(b => b.addEventListener('pointerdown', () => {
-  if (calm) return;
+  if (calm || b.classList.contains('k3')) return;
   const add = (cls, d) => setTimeout(() => { const s = document.createElement('span'); s.className = 'rp ' + cls; b.appendChild(s); s.addEventListener('animationend', () => s.remove()); }, d);
   if (b.classList.contains('major')) { add('big', 0); add('big', 140); } else add('small', 0);
 }));
