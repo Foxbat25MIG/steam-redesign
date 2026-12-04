@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steam button effects</title>
+<title>Steam button effects: ring variations</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Three ways to bring matveyan.com's corner-marker feel to rounded buttons. */
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#07090C;color:#C9D3DB;font:15px/1.5 Figtree,system-ui,sans-serif;position:relative;overflow-x:hidden}
 .amb{position:fixed;inset:-120px;background:url(art/6c65697aa16ffadb18ce84863ad82f69.jpg) center/cover;filter:blur(90px) saturate(170%);opacity:.55;z-index:0}
@@ -22,56 +21,57 @@ h1{margin:0 0 6px;font-size:34px;font-weight:300;color:#F2F5F7}
 .col h2{margin:0;font-size:20px;font-weight:600;color:#F2F5F7}
 .col p{margin:-14px 0 0;font-size:13px;color:#A3AFBA}
 .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-
-/* base buttons (same as the dashboard) */
-.b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;color:#F2F5F7;background:rgba(255,255,255,.08);transition:transform .15s ease,background-color .2s,box-shadow .2s}
-.b.xl{height:56px;padding:0 40px;font-size:18px;border-radius:14px}
-.b.play{background:#59BF40;color:#07090C}
-.b.inst{background:rgba(26,38,51,.8);color:#9FD6F8}
-.b.prog{background:linear-gradient(90deg,#2E5A78 48%,rgba(26,38,51,.8) 48%)}
+.b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;color:#F2F5F7;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);transition:transform .2s cubic-bezier(.2,.7,.2,1),background-color .2s,box-shadow .25s;--r:10px;--c:242,245,247}
+.b.xl{height:56px;padding:0 40px;font-size:18px;border-radius:14px;--r:14px}
+.b.play{background:#59BF40;color:#07090C;--c:143,224,122}
+.b.inst{background:rgba(26,38,51,.8);color:#9FD6F8;--c:102,192,244}
+.b.prog{background:linear-gradient(90deg,#2E5A78 48%,rgba(26,38,51,.8) 48%);--c:102,192,244}
 .b small{font-weight:500;opacity:.75}
 .b.ico{width:40px;padding:0}
-.seg{display:inline-flex;align-self:flex-start;padding:3px;border-radius:10px;background:rgba(7,9,12,.5);gap:2px}
-.seg .b{height:32px;padding:0 12px;font-size:13px;font-weight:500;background:transparent;color:#A3AFBA;border-radius:7px}
+.seg{display:inline-flex;align-self:flex-start;padding:3px;border-radius:10px;background:rgba(7,9,12,.5);gap:4px}
+.seg .b{height:32px;padding:0 12px;font-size:13px;font-weight:500;background:transparent;color:#A3AFBA;border-radius:7px;--r:7px;box-shadow:none}
 .seg .b.on{background:rgba(255,255,255,.14);color:#F2F5F7;font-weight:600}
-.b:active{transform:scale(.97)}
 .b:focus-visible{outline:2px solid #66C0F4;outline-offset:3px}
+.b::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}
 
-/* A. Viewfinder brackets: four L-shaped corners just outside the button slide out on hover */
-.fa{box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
-.fa .c{position:absolute;width:8px;height:8px;border:0 solid rgba(242,245,247,.45);transition:all .2s ease;pointer-events:none}
-.fa .tl{top:-4px;left:-4px;border-top-width:1.5px;border-left-width:1.5px;border-top-left-radius:4px}
-.fa .tr{top:-4px;right:-4px;border-top-width:1.5px;border-right-width:1.5px;border-top-right-radius:4px}
-.fa .bl{bottom:-4px;left:-4px;border-bottom-width:1.5px;border-left-width:1.5px;border-bottom-left-radius:4px}
-.fa .br{bottom:-4px;right:-4px;border-bottom-width:1.5px;border-right-width:1.5px;border-bottom-right-radius:4px}
-.fa:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
-.fa:hover .c,.fa:focus-visible .c{border-color:#F2F5F7}
-.fa:hover .tl{top:-9px;left:-9px}.fa:hover .tr{top:-9px;right:-9px}.fa:hover .bl{bottom:-9px;left:-9px}.fa:hover .br{bottom:-9px;right:-9px}
-.fa:active .tl{top:-2px;left:-2px}.fa:active .tr{top:-2px;right:-2px}.fa:active .bl{bottom:-2px;left:-2px}.fa:active .br{bottom:-2px;right:-2px}
-.fa.play .c{border-color:rgba(89,191,64,.6)}.fa.play:hover .c{border-color:#8FE07A}
-.seg .fa .c{width:6px;height:6px}
+/* C1 ring: grows out of the edge, Play gets a light sweep */
+.r1::after{border:1px solid rgba(var(--c),0);transition:inset .25s ease,border-color .25s,border-radius .25s}
+.r1:hover::after,.r1:focus-visible::after{inset:-6px;border-color:rgba(var(--c),.6);border-radius:calc(var(--r) + 6px)}
+.r1:active::after{inset:-2px}.r1:active{transform:scale(.97)}
+.r1.play::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%) -150% 0/200% 100% no-repeat;transition:background-position .6s ease}
+.r1.play:hover::before{background-position:150% 0}
 
-/* B. Crosshair corners: matveyan's + marks at the four corners, spreading out on hover */
-.fb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
-.fb .x{position:absolute;width:7px;height:7px;transition:all .2s ease;pointer-events:none;opacity:.55}
-.fb .x::before,.fb .x::after{content:'';position:absolute;background:#F2F5F7}
-.fb .x::before{left:3px;top:0;width:1px;height:7px}.fb .x::after{top:3px;left:0;width:7px;height:1px}
-.fb .tl{top:-3px;left:-3px}.fb .tr{top:-3px;right:-3px}.fb .bl{bottom:-3px;left:-3px}.fb .br{bottom:-3px;right:-3px}
-.fb:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
-.fb:hover .x,.fb:focus-visible .x{opacity:1}
-.fb:hover .tl{top:-8px;left:-8px}.fb:hover .tr{top:-8px;right:-8px}.fb:hover .bl{bottom:-8px;left:-8px}.fb:hover .br{bottom:-8px;right:-8px}
-.fb:active .x{opacity:1;transform:scale(.6)}
+/* C2 gradient ring that turns */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.r2::after{padding:1.5px;background:conic-gradient(from var(--a),#66C0F4,#59BF40,#66C0F4 50%,rgba(102,192,244,.1) 70%,#66C0F4);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:inset .3s ease,opacity .3s,border-radius .3s}
+.r2:hover::after,.r2:focus-visible::after{inset:-6px;opacity:1;border-radius:calc(var(--r) + 6px);animation:turn 2.4s linear infinite}
+.r2:active{transform:scale(.97)}
+@keyframes turn{to{--a:360deg}}
 
-/* C. Expanding ring: a thin outline grows out from the rounded edge and brightens */
-.fc{box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
-.fc::after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(242,245,247,0);transition:inset .25s ease,border-color .25s ease,border-radius .25s ease;pointer-events:none}
-.fc:hover::after,.fc:focus-visible::after{inset:-6px;border-color:rgba(242,245,247,.55);border-radius:calc(10px + 6px)}
-.fc.xl:hover::after{border-radius:20px}
-.fc.play:hover::after{border-color:rgba(143,224,122,.8)}
-.fc:active::after{inset:-2px}
-.fc.play{overflow:visible}
-.fc.play::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%) -150% 0/200% 100% no-repeat;transition:background-position .6s ease}
-.fc.play:hover::before{background-position:150% 0}
+/* C3 ripple: two rings ping outward once */
+.r3::before,.r3::after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(var(--c),0);pointer-events:none}
+.r3:hover::before{animation:ping .9s cubic-bezier(.2,.7,.2,1) both}
+.r3:hover::after{animation:ping .9s cubic-bezier(.2,.7,.2,1) .18s both}
+.r3:hover{box-shadow:inset 0 0 0 1px rgba(var(--c),.5)}
+.r3:active{transform:scale(.97)}
+@keyframes ping{0%{inset:0;border-color:rgba(var(--c),.8)}100%{inset:-14px;border-color:rgba(var(--c),0);border-radius:calc(var(--r) + 14px)}}
+
+/* C4 glow ring in the button's own colour */
+.r4::after{border:1px solid rgba(var(--c),0);transition:inset .3s ease,border-color .3s,border-radius .3s,box-shadow .3s}
+.r4:hover::after,.r4:focus-visible::after{inset:-5px;border-color:rgba(var(--c),.75);border-radius:calc(var(--r) + 5px);box-shadow:0 0 22px rgba(var(--c),.35),inset 0 0 12px rgba(var(--c),.15)}
+.r4:hover{transform:translateY(-1px)}.r4:active{transform:translateY(0) scale(.97)}
+
+/* C5 ring draws itself clockwise */
+@property --p{syntax:'<percentage>';initial-value:0%;inherits:false}
+.r5::after{inset:-6px;border-radius:calc(var(--r) + 6px);border:1.5px solid rgba(var(--c),.75);-webkit-mask:conic-gradient(#000 var(--p),transparent 0);mask:conic-gradient(#000 var(--p),transparent 0);transition:--p .45s cubic-bezier(.4,0,.2,1)}
+.r5:hover::after,.r5:focus-visible::after{--p:100%}
+.r5:active{transform:scale(.97)}
+
+/* C6 magnetic lean + press ring */
+.r6::after{border:1px solid rgba(var(--c),0);transition:inset .25s ease,border-color .25s,border-radius .25s}
+.r6:hover::after{inset:-5px;border-color:rgba(var(--c),.45);border-radius:calc(var(--r) + 5px)}
+.r6 .pr{position:absolute;inset:0;border-radius:inherit;border:1.5px solid rgba(var(--c),.9);pointer-events:none;animation:press .55s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes press{to{inset:-18px;opacity:0;border-radius:calc(var(--r) + 18px)}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .note{margin-top:28px;font-size:13px;color:#A3AFBA}
@@ -80,39 +80,67 @@ h1{margin:0 0 6px;font-size:34px;font-weight:300;color:#F2F5F7}
 <body>
 <div class="amb" aria-hidden="true"></div>
 <main>
-<span class="mono">Button study</span>
-<h1>Three ways to give our rounded buttons a feel</h1>
-<p class="lede">Hover, click and tab through each set. All three take their cue from matveyan.com: a faint outline at rest, a precise mark that moves on hover, and a quick snap when pressed.</p>
-
+<span class="mono">Button study · ring variations</span>
+<h1>Six takes on the expanding ring</h1>
+<p class="lede">C1 is the version you picked. Hover, click and tab through each set; C6 also reacts to where your cursor is.</p>
 <div class="cols">
-<section class="col" aria-labelledby="a">
-<h2 id="a">A · Viewfinder brackets</h2>
-<p>Four L-shaped corners frame the button and slide out on hover, like a camera locking focus.</p>
-<div class="row"><button class="b xl play fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Play</button></div>
-<div class="row"><button class="b inst fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Install <small>119 GB</small></button><button class="b prog fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Downloading <small>48%</small></button></div>
-<div class="row"><button class="b fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Join</button><button class="b ico fa" aria-label="Favorite"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>★</button></div>
-<div class="seg"><button class="b fa on"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Installed</button><button class="b fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Favorites</button><button class="b fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Backlog</button></div>
-</section>
-
-<section class="col" aria-labelledby="bh">
-<h2 id="bh">B · Crosshair corners</h2>
-<p>matveyan's + marks, placed at the corners of the rounded button. They spread out and light up on hover.</p>
-<div class="row"><button class="b xl play fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Play</button></div>
-<div class="row"><button class="b inst fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Install <small>119 GB</small></button><button class="b prog fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Downloading <small>48%</small></button></div>
-<div class="row"><button class="b fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Join</button><button class="b ico fb" aria-label="Favorite"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>★</button></div>
-<div class="seg"><button class="b fb on"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Installed</button><button class="b fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Favorites</button><button class="b fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Backlog</button></div>
-</section>
-
-<section class="col" aria-labelledby="c">
-<h2 id="c">C · Expanding ring</h2>
-<p>No marks. A thin ring grows out of the rounded edge; Play also gets a light sweep across it.</p>
-<div class="row"><button class="b xl play fc">Play</button></div>
-<div class="row"><button class="b inst fc">Install <small>119 GB</small></button><button class="b prog fc">Downloading <small>48%</small></button></div>
-<div class="row"><button class="b fc">Join</button><button class="b ico fc" aria-label="Favorite">★</button></div>
-<div class="seg"><button class="b fc on">Installed</button><button class="b fc">Favorites</button><button class="b fc">Backlog</button></div>
+<section class="col" aria-labelledby="c1">
+<h2 id="c1">C1 · Ring</h2>
+<p>Your pick. A thin ring grows out of the rounded edge; Play gets a light sweep.</p>
+<div class="row"><button class="b xl play r1">Play</button></div>
+<div class="row"><button class="b inst r1">Install <small>119 GB</small></button><button class="b prog r1">Downloading <small>48%</small></button></div>
+<div class="row"><button class="b  r1">Join</button><button class="b ico r1" aria-label="Favorite">★</button></div>
+<div class="seg"><button class="b on r1">Installed</button><button class="b  r1">Favorites</button><button class="b  r1">Backlog</button></div>
+</section><section class="col" aria-labelledby="c2">
+<h2 id="c2">C2 · Gradient ring</h2>
+<p>The ring is a Steam blue-to-green gradient that slowly turns while you hover.</p>
+<div class="row"><button class="b xl play r2">Play</button></div>
+<div class="row"><button class="b inst r2">Install <small>119 GB</small></button><button class="b prog r2">Downloading <small>48%</small></button></div>
+<div class="row"><button class="b  r2">Join</button><button class="b ico r2" aria-label="Favorite">★</button></div>
+<div class="seg"><button class="b on r2">Installed</button><button class="b  r2">Favorites</button><button class="b  r2">Backlog</button></div>
+</section><section class="col" aria-labelledby="c3">
+<h2 id="c3">C3 · Ripple</h2>
+<p>Two rings ripple outward once on hover, like a sonar ping.</p>
+<div class="row"><button class="b xl play r3">Play</button></div>
+<div class="row"><button class="b inst r3">Install <small>119 GB</small></button><button class="b prog r3">Downloading <small>48%</small></button></div>
+<div class="row"><button class="b  r3">Join</button><button class="b ico r3" aria-label="Favorite">★</button></div>
+<div class="seg"><button class="b on r3">Installed</button><button class="b  r3">Favorites</button><button class="b  r3">Backlog</button></div>
+</section><section class="col" aria-labelledby="c4">
+<h2 id="c4">C4 · Glow ring</h2>
+<p>The ring brings a soft glow in the button's own colour: green for Play, blue for Install.</p>
+<div class="row"><button class="b xl play r4">Play</button></div>
+<div class="row"><button class="b inst r4">Install <small>119 GB</small></button><button class="b prog r4">Downloading <small>48%</small></button></div>
+<div class="row"><button class="b  r4">Join</button><button class="b ico r4" aria-label="Favorite">★</button></div>
+<div class="seg"><button class="b on r4">Installed</button><button class="b  r4">Favorites</button><button class="b  r4">Backlog</button></div>
+</section><section class="col" aria-labelledby="c5">
+<h2 id="c5">C5 · Draw-on ring</h2>
+<p>The ring draws itself around the button, clockwise from the top.</p>
+<div class="row"><button class="b xl play r5">Play</button></div>
+<div class="row"><button class="b inst r5">Install <small>119 GB</small></button><button class="b prog r5">Downloading <small>48%</small></button></div>
+<div class="row"><button class="b  r5">Join</button><button class="b ico r5" aria-label="Favorite">★</button></div>
+<div class="seg"><button class="b on r5">Installed</button><button class="b  r5">Favorites</button><button class="b  r5">Backlog</button></div>
+</section><section class="col" aria-labelledby="c6">
+<h2 id="c6">C6 · Magnetic + press</h2>
+<p>The button leans toward your cursor; clicking sends a ring outward.</p>
+<div class="row"><button class="b xl play r6">Play</button></div>
+<div class="row"><button class="b inst r6">Install <small>119 GB</small></button><button class="b prog r6">Downloading <small>48%</small></button></div>
+<div class="row"><button class="b  r6">Join</button><button class="b ico r6" aria-label="Favorite">★</button></div>
+<div class="seg"><button class="b on r6">Installed</button><button class="b  r6">Favorites</button><button class="b  r6">Backlog</button></div>
 </section>
 </div>
-<p class="note">Reference: matveyan.com buttons use a 1px outline at 10% white with + marks at each corner; on hover the outline goes to full white and the marks move 5px outward in 0.2 s.</p>
+<p class="note">All six turn their motion off when the system's reduce-motion setting is on.</p>
 </main>
+<script>
+{
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.r6').forEach(b => {
+  if (!calm) {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; b.style.transform = 'translate(' + (x * 6).toFixed(1) + 'px,' + (y * 5).toFixed(1) + 'px)'; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  }
+  b.addEventListener('pointerdown', () => { if (calm) return; const s = document.createElement('span'); s.className = 'pr'; b.appendChild(s); s.addEventListener('animationend', () => s.remove()); });
+});
+}
+</script>
 </body>
 </html>
