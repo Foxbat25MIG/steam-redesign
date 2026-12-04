@@ -76,6 +76,7 @@ h1{margin:0 0 6px;font-size:34px;font-weight:300;color:#F2F5F7}
 .pw .glow{transition:opacity .6s var(--soft),translate .16s cubic-bezier(.3,.7,.4,1)}
 .hero{display:flex;flex-direction:row!important;align-items:center;gap:40px;flex-wrap:wrap;padding:36px;margin-bottom:24px}
 .hero .pw{margin:6px 0 10px}
+.noglow .glow{display:none}
 
 
 /* smoother ripples: an outline drifts outward and fades, so the shape stays true to the rounded corners */
@@ -100,6 +101,13 @@ h1{margin:0 0 6px;font-size:34px;font-weight:300;color:#F2F5F7}
 <div style="display:flex;flex-direction:column;gap:8px;max-width:560px">
 <h2 id="pick">Chosen: G1 glow + 3D press</h2>
 <p style="margin:0">The Gemini-style gradient turns slowly around Play. The button now has a little thickness, and clicking pushes it down like a key, then it springs back. Hold the mouse down to feel the pressed state.</p>
+</div>
+</section>
+<section class="col hero" aria-labelledby="pick2">
+<span class="pw g1 noglow"><span class="glow" aria-hidden="true"></span><button class="b xl play k3">Play</button></span>
+<div style="display:flex;flex-direction:column;gap:8px;max-width:560px">
+<h2 id="pick2">G1 without the glow + 3D press</h2>
+<p style="margin:0">Only the crisp gradient line turns around the edge of Play; no soft haze around it. Same press as above.</p>
 </div>
 </section>
 <div class="cols">
