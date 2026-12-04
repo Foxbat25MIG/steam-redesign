@@ -7,7 +7,7 @@
 <title>Steam Dashboard Redesign</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ui.css?v=37fd0a2e">
+<link rel="stylesheet" href="ui.css?v=7222a0d3">
 <style>
 body{margin:0;background:#07090C;color:#C9D3DB;font-family:Figtree,system-ui,sans-serif;position:relative;overflow-x:hidden}
 #amb{position:absolute;left:0;right:0;top:0;height:1500px;z-index:0;pointer-events:none;overflow:hidden}
@@ -216,6 +216,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <div class="th"><h2 id="lvl" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Steam level</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">18 BADGES</span></div>
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3)"><p style="margin: 0; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; font-size: 56px" data-count="42">42</p><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--text-2)">1,240 / 1,500 XP</span></div>
 <span class="meter" tabindex="0" data-tip="*Level 42*|1,240 of 1,500 XP · 83%|_260 XP to level 43_" style="--v: 83%"></span>
+<p style="margin: 0; font-size: 13px; color: var(--text-3)">At your pace you reach level 43 in about two weeks.</p>
 <div class="foot" style="margin-top: auto"><div class="fv"><b>+<span data-count="{{ st.xp }}" data-ck="xp">{{ st.xpTxt }}</span></b><span>XP {{ st.xpWhen }}</span></div><div class="fv"><b>260</b><span>XP to level 43</span></div><div class="fv"><b>Top 9%</b><span>Of players</span></div></div>
 </section>
 
@@ -497,7 +498,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 
 </div>
 </div></template>
-<script src="ui.js?v=37fd0a2e"></script>
+<script src="ui.js?v=7222a0d3"></script>
 <script>
 {
 const S = {};
@@ -637,7 +638,7 @@ S.library = class extends DCLogic {
       this.heat = Array.from({ length: 364 }, (_, i) => { const lv = i > 361 ? 0 : Math.min(4, Math.floor(r() * 3 * (i % 7 >= 5 ? 1.6 : 0.8))), dt = new Date(end - (363 - i) * 864e5), h = [0, 0.6, 1.4, 2.5, 3.8][lv]; return { lv, i, h, dt, tip: '*' + DN[i % 7] + ', ' + dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '*|' + (h ? h + ' h played' : 'No play'), c: sh[lv], d: (Math.floor(i / 7) * 12) + 'ms' }; });
       const played = this.heat.filter(h => h.i <= 361 && h.lv > 0); let run = 0, best = 0; this.heat.forEach(h => { if (h.i > 361) return; run = h.lv ? run + 1 : 0; best = Math.max(best, run); });
       this.heatFoot = { days: played.length, streak: best + ' days', avg: (played.reduce((a, h) => a + h.h, 0) / played.length).toFixed(1) + ' h' };
-      this.heatAxis = Array.from({ length: 52 }, (_, w) => { const first = this.heat[w * 7].dt, last = this.heat[w * 7 + 6].dt; return (w === 0 || last.getMonth() !== first.getMonth() || first.getDate() === 1) && w < 51 ? (w === 0 ? first : last).toLocaleDateString('en-US', { month: 'short' }).toUpperCase() : ''; }).map((m, w, a) => (m && a.slice(Math.max(0, w - 3), w).some(Boolean)) ? '' : m); }
+      this.heatAxis = Array.from({ length: 52 }, (_, w) => { const first = this.heat[w * 7].dt, last = this.heat[w * 7 + 6].dt; return w > 0 && w < 51 && (last.getMonth() !== first.getMonth() || first.getDate() === 1) ? last.toLocaleDateString('en-US', { month: 'short' }).toUpperCase() : ''; }); }
     const hn = ({ week: 7, month: 30, year: 364, all: 364 })[S.range];
     return {
       phase: S.phase, st,
@@ -679,7 +680,7 @@ S.library = class extends DCLogic {
       setGrid: () => this.setState({ view: 'grid' }), setList: () => this.setState({ view: 'list' }),
       games: list.map(x => ({ name: x.name, img: x.img, dot: dot(x), state: state(x), hours: x.hours + ' H', last: ago(x.last).toUpperCase(), ach: x.ach[1] ? x.ach[0] + ' / ' + x.ach[1] : 'None', achw: x.ach[1] ? Math.round(x.ach[0] / x.ach[1] * 100) + '%' : '0%', size: x.size + ' GB', b: this.btn(x), fav: x.fav, favFill: x.fav ? 'currentColor' : 'none', favLabel: x.fav ? 'Remove ' + x.name + ' from favorites' : 'Add ' + x.name + ' to favorites', toggleFav: () => this.set(x.name, { fav: !x.fav }), swap: () => this.swap(x.name), open: () => this.open(x.name), key: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.open(x.name); } } })),
       donut,
-      heat: this.heat.map(h => Object.assign({}, h, { o: h.i > 361 ? '0' : h.i <= 361 - hn ? '.3' : '1' })), heatAxis: this.heatAxis, heatFoot: this.heatFoot, cmpBg,
+      heat: this.heat.map(h => Object.assign({}, h, { o: h.i > 361 ? '0' : h.i <= 361 - hn ? '.4' : '1' })), heatAxis: this.heatAxis, heatFoot: this.heatFoot, cmpBg,
       heatSpan: ({ week: 'THIS WEEK HIGHLIGHTED', month: 'LAST 30 DAYS HIGHLIGHTED', year: 'DEC 2025 – DEC 2026', all: 'DEC 2025 – DEC 2026' })[S.range],
       exportCsv: () => { const csv = 'date,hours\n' + this.heat.filter(h => h.i <= 361).map(h => h.dt.toISOString().slice(0, 10) + ',' + h.h).join('\n'); const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv); a.download = 'steam-play-time.csv'; a.click(); },
     };

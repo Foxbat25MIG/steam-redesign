@@ -149,7 +149,7 @@
 .foot{display:flex;align-items:flex-end;gap:var(--s6);padding-top:var(--s4);border-top:1px solid var(--glass-line)}
 .foot .fv{display:flex;flex-direction:column;gap:2px}
 .foot .fv b{font-size:20px;font-weight:400;color:var(--text);font-variant-numeric:tabular-nums}
-.foot .fv span{font:400 var(--fs-label) var(--mono);color:var(--text-3);text-transform:uppercase;letter-spacing:.04em}
+.foot .fv>span{font:400 var(--fs-label) var(--mono);color:var(--text-3);text-transform:uppercase;letter-spacing:.04em}
 
 /* ---------- stats ---------- */
 .bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.07)}.bar>span{display:block;height:100%;border-radius:inherit}
