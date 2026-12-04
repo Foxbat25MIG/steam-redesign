@@ -52,6 +52,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 .lrow{display:grid;grid-template-columns:minmax(220px,2.2fr) 1fr 1.2fr 1fr .8fr 140px;align-items:center}.lrow>*{padding:var(--s2) var(--s3)}
 .trow{border-top:1px solid rgba(255,255,255,.07);transition:background var(--t-med)}.trow:hover{background:rgba(255,255,255,.05)}
 .mini-l{font:500 var(--fs-label) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -294,184 +296,179 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 </sc-if>
 </div>
 </div></template>
-<template id="t-store"><div style="min-height: 1200px; background: #07090C; color: #C9D3DB; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 4px 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<template id="t-store"><div style="position: relative; color: #C9D3DB; font-family: var(--font); font-size: var(--fs-body); line-height: 1.45; padding: var(--s1) var(--s5) var(--s6); box-sizing: border-box">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4)">
 
-<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px">
+<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">01</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">For you</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Deals on games you already care about.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR EVERYONE</span></div>
 
-<section aria-labelledby="ft" style="grid-column: span 8; position: relative; border-radius: 20px; overflow: hidden; min-height: 340px; background: #12161C">
-<img src="art/6c4694250d9d3dd7b31edea7e4cab36f.jpg" alt="The Witcher 3: Blood and Wine key art" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,9,12,.94) 0%, rgba(7,9,12,.55) 45%, rgba(7,9,12,0) 75%)"></div>
-<div style="position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between"><h2 id="ft" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>Expansion for a game you play</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB">ENDS IN 47:12:08</span></div>
-<div style="position: absolute; left: 20px; bottom: 20px; max-width: 420px; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 300; color: #F2F5F7">Blood and Wine</p>
-<p style="margin: 0; color: #C9D3DB">The final Witcher 3 expansion. You're 62% through the main quest, so it unlocks right when you finish.</p>
-<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
-<span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: 5px; background: #2F4A1A; color: #BEEE11; font-family: JetBrains Mono, monospace; font-size: 12px; font-weight: 500">−50%</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; font-size: 13px; text-decoration: line-through">$19.99</span><span style="font-size: 28px; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums">$9.99</span>
-<button type="button" style="margin-left: 8px; height: 44px; padding: 0 22px; border: 0; border-radius: 12px; background: #59BF40; color: #07090C; font: inherit; font-weight: 700; cursor: pointer">Add to cart</button>
-</div>
+<section aria-labelledby="ft" style="grid-column: span 8; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; flex-direction: row; gap: var(--s6)">
+<img src="art/6c4694250d9d3dd7b31edea7e4cab36f.jpg" alt="The Witcher 3: Blood and Wine art" class="cover" style="width: 200px; height: 266px; object-position: 60% 30%">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--s3)">
+<h2 id="ft" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Expansion for a game you play</h2>
+<p style="margin: 0; font-size: var(--fs-display); line-height: 1.05; font-weight: 300; color: var(--text)">Blood and Wine</p>
+<p style="margin: 0; color: var(--text-2); max-width: 460px">The final Witcher 3 expansion. You are 62% through the main story, so it unlocks right when you finish.</p>
+<div style="display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: 5px; background: #2F4A1A; color: #BEEE11; font: 500 12px var(--mono)">−50%</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; font-size: 13px; text-decoration: line-through">$19.99</span><span style="font-size: 28px; font-weight: 300; color: var(--text); font-variant-numeric: tabular-nums">$9.99</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">ENDS IN 2 DAYS</span></div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap"><span class="pw {{ hero.glow }}"><span class="glow" aria-hidden="true"></span><button type="button" class="pb pb-lg {{ hero.b.cls }}" data-k="{{ hero.b.k }}" data-st="{{ hero.b.st }}" onClick="{{ hero.b.go }}" aria-label="{{ hero.b.aria }}" style="{{ hero.b.bg }}"><span class="pb-l">{{ hero.b.label }}</span><span class="pb-s">{{ hero.b.sub }}</span></button></span><button type="button" class="ghost" onClick="{{ hero.wish }}" aria-pressed="{{ hero.wished }}">{{ hero.wishLabel }}</button></div>
 </div>
 </section>
 
-<div style="grid-column: span 4; display: flex; flex-direction: column; gap: 12px">
-<section aria-labelledby="pts" style="background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0; flex: 1">
-<h2 id="pts" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M8 12h8"></path></svg>Steam Points</h2>
-<p style="margin: 0; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; font-size: 64px">2,400</p>
-<div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto"><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">WALLET $12.40 · CART 0</span><a href="#" style="font-size: 14px">Points Shop</a></div>
-</section>
-<section aria-labelledby="dq" style="background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="dq" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Discovery queue</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">12 LEFT</span></div>
-<div style="display: flex; align-items: center; gap: 12px">
-<div aria-hidden="true" style="position: relative; width: 88px; height: 64px; flex: none"><img src="art/93a23ecb88f321fc2bea5346703ce974.jpg" alt="" style="position: absolute; left: 24px; top: 0; width: 56px; height: 56px; border-radius: 8px; object-fit: cover; filter: grayscale(1) brightness(.5)"><img src="art/e56248cce128b4319fe33a29c58dd038.jpg" alt="" style="position: absolute; left: 12px; top: 4px; width: 56px; height: 56px; border-radius: 8px; object-fit: cover; filter: grayscale(1) brightness(.7)"><img src="art/1e697ce34fed97aedc6bc6e684345e2e.jpg" alt="" style="position: absolute; left: 0; top: 8px; width: 56px; height: 56px; border-radius: 8px; object-fit: cover"></div>
-<span style="flex: 1; font-size: 13px; color: #8B98A5">Picked from your tags: RPG, open world, co-op</span>
-<button type="button" style="height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: #F2F5F7; color: #07090C; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Start</button>
-</div>
-</section>
-</div>
-
-<section aria-labelledby="rec" style="grid-column: span 8; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
-<h2 id="rec" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><path d="M12 2v20M2 12h20"></path></svg>Recommended for you</h2>
-<div role="group" aria-label="Filters" style="display: flex; gap: 6px; flex-wrap: wrap">
-<sc-for list="{{ chips }}" as="c"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.flip }}" style="height: 30px; padding: 0 12px; border-radius: 8px; font: inherit; font-size: 13px; cursor: pointer; {{ c.style }}">{{ c.label }}</button></sc-for>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
-<sc-for list="{{ recs }}" as="r">
-<a href="#" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #C9D3DB">
-<img src="{{ r.img }}" alt="{{ r.name }} cover" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px">
-<span style="color: #F2F5F7; line-height: 1.25">{{ r.name }}</span>
-<span style="font-size: 13px; color: #8B98A5; line-height: 1.35">{{ r.why }}</span>
-<span style="display: flex; align-items: center; gap: 8px"><sc-if value="{{ r.sale }}"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: 5px; background: #2F4A1A; color: #BEEE11; font-family: JetBrains Mono, monospace; font-size: 12px; font-weight: 500">{{ r.off }}</span></sc-if><span style="font-family: JetBrains Mono, monospace; font-size: 13px; color: #F2F5F7">{{ r.price }}</span></span>
-</a>
-</sc-for>
-</div>
-</section>
-
-<section aria-labelledby="ws" style="grid-column: span 4; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="ws" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"></path></svg>Wishlist</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">14 GAMES · 3 ON SALE</span></div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<section aria-labelledby="ws" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: var(--s2)">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s2)"><h2 id="ws" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Wishlist</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ wishCount }}</span></div>
 <sc-for list="{{ wish }}" as="w">
-<li style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #1F2630">
-<img src="{{ w.img }}" alt="" style="width: 32px; height: 32px; border-radius: 7px; object-fit: cover">
-<span style="flex: 1; min-width: 0; color: #F2F5F7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ w.name }}</span>
-<sc-if value="{{ w.sale }}"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: 5px; background: #2F4A1A; color: #BEEE11; font-family: JetBrains Mono, monospace; font-size: 12px; font-weight: 500">{{ w.off }}</span></sc-if>
-<span style="font-family: JetBrains Mono, monospace; font-size: 13px; color: {{ w.c }}; min-width: 56px; text-align: right">{{ w.price }}</span>
-</li>
+<div class="row" style="display: flex; align-items: center; gap: var(--s3); padding: var(--s2)">
+<img src="{{ w.img }}" alt="" style="width: 40px; height: 40px; border-radius: 9px; object-fit: cover; flex: none">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ w.name }}</span><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">{{ w.note }}</span></span>
+<sc-if value="{{ w.sale }}"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: 5px; background: #2F4A1A; color: #BEEE11; font: 500 12px var(--mono)">{{ w.off }}</span></sc-if>
+<span style="font: 400 13px var(--mono); color: var(--text); min-width: 52px; text-align: right">{{ w.price }}</span>
+</div>
 </sc-for>
-</ul>
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: var(--s2)"><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Cart: {{ cart }} · Wallet $12.40</span><button type="button" class="ghost">View cart</button></div>
 </section>
 
-<section aria-labelledby="top" style="grid-column: span 5; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="top" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Top sellers this week</h2><a href="#" style="font-size: 14px">See all</a></div>
+<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">02</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Picked for you</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Every pick says why. You decide what shows.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR EVERYONE</span></div>
+
+<section aria-labelledby="rec" style="grid-column: span 8; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap"><h2 id="rec" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Because you play RPGs and shooters</h2>
+<div class="chips" role="group" aria-label="Filters"><sc-for list="{{ chips }}" as="c"><button type="button" class="chip" aria-pressed="{{ c.on }}" onClick="{{ c.flip }}">{{ c.label }}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4)">
+<sc-for list="{{ recs }}" as="r">
+<article class="scard">
+<img src="{{ r.img }}" alt="{{ r.name }} cover">
+<span style="color: var(--text); line-height: 1.25">{{ r.name }}</span>
+<span style="margin: 0; font-size: var(--fs-small); color: var(--text-3); line-height: 1.35">{{ r.why }}</span>
+<span style="display: flex; align-items: center; gap: var(--s2)"><sc-if value="{{ r.sale }}"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: 5px; background: #2F4A1A; color: #BEEE11; font: 500 12px var(--mono)">{{ r.off }}</span></sc-if><span style="font: 400 13px var(--mono); color: var(--text)">{{ r.price }}</span></span>
+<button type="button" class="pb pb-sm {{ r.b.cls }}" data-k="{{ r.b.k }}" data-st="{{ r.b.st }}" onClick="{{ r.b.go }}" aria-label="{{ r.b.aria }}" style="{{ r.b.bg }}"><span class="pb-l">{{ r.b.label }}</span><span class="pb-s">{{ r.b.sub }}</span></button>
+</article>
+</sc-for>
+<sc-if value="{{ noRecs }}"><p style="grid-column: 1 / -1; margin: 0; color: var(--text-3)">Nothing matches these filters. Turn one off to see more.</p></sc-if>
+</div>
+</section>
+
+<section aria-labelledby="dq" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="dq" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Discovery queue</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ dq.pos }}</span></div>
+<img src="{{ dq.img }}" alt="{{ dq.name }} cover" class="cover" style="width: 100%; height: 180px">
+<div style="display: flex; flex-direction: column; gap: var(--s1)"><span style="color: var(--text); font-size: 17px">{{ dq.name }}</span><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">{{ dq.why }}</span></div>
+<div style="margin-top: auto; display: flex; gap: var(--s2)"><button type="button" class="ghost" onClick="{{ dq.wish }}" aria-pressed="{{ dq.wished }}">{{ dq.wishLabel }}</button><button type="button" class="ghost" onClick="{{ dq.next }}">Next in queue</button></div>
+</section>
+
+<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">03</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Browse</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">For when you want to dig.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR THE HEAVY GAMER</span></div>
+
+<section aria-labelledby="top" style="grid-column: span 5; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="top" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Top sellers this week</h2><button type="button" class="ghost">See all</button></div>
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
 <sc-for list="{{ top }}" as="t">
-<li style="display: flex; align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid #1F2630">
-<span style="font-size: 22px; font-weight: 300; color: #4A5563; width: 28px; font-variant-numeric: tabular-nums">{{ t.rank }}</span>
-<span style="flex: 1; color: #F2F5F7">{{ t.name }}</span>
+<li class="row" style="display: flex; align-items: center; gap: var(--s3); padding: var(--s2)">
+<span style="font-size: 20px; font-weight: 300; color: var(--grey); width: 28px; font-variant-numeric: tabular-nums">{{ t.rank }}</span>
+<img src="{{ t.img }}" alt="" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover">
+<span style="flex: 1; color: var(--text)">{{ t.name }}</span>
 <span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: {{ t.mc }}">{{ t.move }}</span>
-<span style="font-family: JetBrains Mono, monospace; font-size: 13px; color: #C9D3DB; min-width: 64px; text-align: right">{{ t.price }}</span>
+<span style="font: 400 13px var(--mono); color: var(--text-2); min-width: 56px; text-align: right">{{ t.price }}</span>
 </li>
 </sc-for>
 </ol>
 </section>
 
-<section aria-labelledby="cat" style="grid-column: span 7; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<h2 id="cat" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>Browse by category</h2>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
-<sc-for list="{{ cats }}" as="k">
-<a href="#" style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 12px; background: #07090C; text-decoration: none">
-<span style="color: #F2F5F7">{{ k.n }}</span>
-<span aria-hidden="true" style="display: block; height: 3px; border-radius: 2px; background: #1F2630"><span style="display: block; height: 3px; border-radius: 2px; background: {{ k.c }}; width: {{ k.w }}"></span></span>
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ k.v }}</span>
-</a>
-</sc-for>
+<section aria-labelledby="cat" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<h2 id="cat" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Categories, by how much you play them</h2>
+<div style="display: flex; flex-direction: column; gap: var(--s3)">
+<sc-for list="{{ cats }}" as="k"><a href="#" style="display: flex; flex-direction: column; gap: var(--s1); text-decoration: none"><span style="display: flex; justify-content: space-between"><span style="color: var(--text)">{{ k.n }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ k.v }}</span></span><span class="bar" style="height: 4px"><span style="background: {{ k.c }}; width: {{ k.w }}"></span></span></a></sc-for>
 </div>
 </section>
 
+<section aria-labelledby="pts" style="grid-column: span 3; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<h2 id="pts" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Steam Points</h2>
+<p style="margin: 0; font-size: 56px; line-height: 1; font-weight: 300; color: var(--text); font-variant-numeric: tabular-nums">2,400</p>
+<p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">You earn 100 points for every $1 you spend. Spend them on profile items and stickers.</p>
+<button type="button" class="ghost" style="margin-top: auto; align-self: flex-start">Open Points Shop</button>
+</section>
+
 </div>
-<footer style="display: flex; justify-content: space-between; padding: 0 8px; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span>STORE · PRICES IN USD</span><span>NEXT SALE IN 9 DAYS</span></footer>
 </div></template>
-<template id="t-community"><div style="min-height: 1120px; background: #07090C; color: #C9D3DB; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 4px 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<template id="t-community"><div style="position: relative; color: #C9D3DB; font-family: var(--font); font-size: var(--fs-body); line-height: 1.45; padding: var(--s1) var(--s5) var(--s6); box-sizing: border-box">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4)">
 
-<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px">
+<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">01</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Friends now</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Who is online and what you can join.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR EVERYONE</span></div>
 
-<section aria-labelledby="feed" style="grid-column: span 7; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="feed" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>Friend activity</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">LIVE · 3 ONLINE · 24 FRIENDS</span></div>
-<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-<sc-for list="{{ feed }}" as="f">
-<li style="display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #1F2630">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; width: 44px; padding-top: 3px">{{ f.t }}</span>
-<img src="{{ f.img }}" alt="" style="width: 40px; height: 40px; border-radius: 9px; object-fit: cover; flex: none">
-<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="color: #F2F5F7">{{ f.who }} <span style="color: #8B98A5">{{ f.what }}</span></span><span style="font-size: 13px; color: #8B98A5">{{ f.detail }}</span></div>
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: {{ f.tc }}; padding-top: 3px">{{ f.tag }}</span>
-</li>
+<section aria-labelledby="on" style="grid-column: span 7; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: var(--s2)">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s2)"><h2 id="on" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Online</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--green)">3 OF 24 FRIENDS</span></div>
+<sc-for list="{{ friends }}" as="f">
+<div class="row" style="display: flex; align-items: center; gap: var(--s3); padding: var(--s2)">
+<span aria-hidden="true" style="position: relative; width: 44px; height: 44px; flex: none"><img src="{{ f.img }}" alt="" style="width: 44px; height: 44px; border-radius: 10px; object-fit: cover"><span style="position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 5px; background: var(--green); box-shadow: 0 0 0 2px #10151C"></span></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="color: var(--text)">{{ f.n }}</span><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">{{ f.s }}</span></span>
+<button type="button" class="pb pb-sm {{ f.b.cls }}" data-k="{{ f.b.k }}" data-st="{{ f.b.st }}" onClick="{{ f.b.go }}" aria-label="{{ f.b.aria }}" style="{{ f.b.bg }}"><span class="pb-l">{{ f.b.label }}</span><span class="pb-s">{{ f.b.sub }}</span></button>
+<button type="button" class="ico" aria-label="Message {{ f.n }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg></button>
+</div>
 </sc-for>
-</ol>
 </section>
 
-<section aria-labelledby="live" style="grid-column: span 5; position: relative; border-radius: 20px; overflow: hidden; min-height: 360px; background: #12161C">
+<section aria-labelledby="live" style="grid-column: span 5; position: relative; border-radius: var(--r-xl); overflow: hidden; min-height: 300px; border: 1px solid var(--glass-line)">
 <img src="art/d131c340cd8d0e4a0d6df5bb380163dc.jpg" alt="Dota 2 broadcast preview" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,12,.2) 0%, rgba(7,9,12,.92) 100%)"></div>
-<div style="position: absolute; top: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between"><h2 id="live" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"></path></svg>Broadcasting now</h2><span style="display: flex; align-items: center; gap: 6px; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #F2F5F7"><span style="width: 7px; height: 7px; border-radius: 4px; background: #E35E1C"></span>LIVE 1:42:10</span></div>
-<div style="position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 28px; line-height: 1.1; font-weight: 300; color: #F2F5F7">jun is playing Dota 2</p>
-<p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; font-size: 12px; color: #C9D3DB">RANKED · ANCIENT II · 38 VIEWERS · 2 FRIENDS WATCHING</p>
-<div style="display: flex; gap: 8px"><button type="button" style="height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: #F2F5F7; color: #07090C; font: inherit; font-weight: 600; cursor: pointer">Watch</button><button type="button" style="height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: rgba(18,22,28,.8); color: #F2F5F7; font: inherit; cursor: pointer">Message jun</button></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,12,.15) 0%, rgba(7,9,12,.9) 100%)"></div>
+<div style="position: absolute; top: var(--s5); left: var(--s5); right: var(--s5); display: flex; justify-content: space-between"><h2 id="live" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Broadcasting now</h2><span style="display: flex; align-items: center; gap: var(--s2); font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--text)"><span style="width: 7px; height: 7px; border-radius: 4px; background: var(--orange)"></span>LIVE 1:42:10</span></div>
+<div style="position: absolute; left: var(--s5); right: var(--s5); bottom: var(--s5); display: flex; flex-direction: column; gap: var(--s3)">
+<p style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 300; color: var(--text)">jun is playing Dota 2</p>
+<p style="margin: 0; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--text-2)">RANKED · ANCIENT II · 38 VIEWERS · 2 FRIENDS WATCHING</p>
+<div style="display: flex; gap: var(--s2)"><button type="button" class="pb  {{ watch.b.cls }}" data-k="{{ watch.b.k }}" data-st="{{ watch.b.st }}" onClick="{{ watch.b.go }}" aria-label="{{ watch.b.aria }}" style="{{ watch.b.bg }}"><span class="pb-l">{{ watch.b.label }}</span><span class="pb-s">{{ watch.b.sub }}</span></button><button type="button" class="ghost">Message jun</button></div>
 </div>
 </section>
 
-<section aria-labelledby="mk" style="grid-column: span 4; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="mk" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path></svg>Market watch</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">7 DAYS</span></div>
-<div><p style="margin: 0; color: #F2F5F7">AK-47 | Redline</p><p style="margin: 2px 0 0; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FIELD-TESTED · COUNTER-STRIKE 2</p></div>
-<div style="display: flex; align-items: baseline; gap: 10px"><span style="margin: 0; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; font-size: 48px">$38.12</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; font-size: 13px; color: #59BF40">▲ 6.4%</span></div>
-<svg viewBox="0 0 240 64" role="img" aria-label="Price over 7 days, rising from $35.80 to $38.12" style="width: 100%; height: 64px"><polyline points="0,48 34,44 68,50 102,38 136,40 170,26 204,30 240,14" fill="none" stroke="#66C0F4" stroke-width="2"></polyline><circle cx="240" cy="14" r="3" fill="#F2F5F7"></circle><line x1="0" y1="63" x2="240" y2="63" stroke="#2A3440"></line></svg>
+<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">02</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Activity</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">What your friends did lately.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR EVERYONE</span></div>
+
+<section aria-labelledby="feed" style="grid-column: 1 / -1; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: 0">
+<h2 id="feed" class="sr">Friend activity</h2>
+<sc-for list="{{ feed }}" as="a">
+<article class="row" style="display: flex; gap: var(--s4); align-items: center; padding: var(--s3) var(--s2)">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; width: 44px; flex: none">{{ a.t }}</span>
+<img src="{{ a.img }}" alt="" style="width: 40px; height: 40px; border-radius: 9px; object-fit: cover; flex: none">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="color: var(--text)">{{ a.who }} <span style="color: var(--text-3)">{{ a.what }}</span></span><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">{{ a.detail }}</span></span>
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: {{ a.tc }}">{{ a.tag }}</span>
+</article>
+</sc-for>
+</section>
+
+<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: var(--s3); padding: var(--s5) 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--blue)">03</span><h2 style="margin: 0; font-size: var(--fs-title); line-height: 1.2; font-weight: 600; color: var(--text)">Your communities</h2><p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">Mods, threads and the market for your games.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR THE HEAVY GAMER</span></div>
+
+<section aria-labelledby="wk" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: var(--s2)">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s2)"><h2 id="wk" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Workshop</h2><button type="button" class="ghost">Browse</button></div>
+<sc-for list="{{ mods }}" as="m">
+<div class="row" style="display: flex; align-items: center; gap: var(--s3); padding: var(--s2)">
+<img src="{{ m.img }}" alt="" style="width: 40px; height: 40px; border-radius: 9px; object-fit: cover; flex: none">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="color: var(--text)">{{ m.n }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ m.g }} · {{ m.s }} SUBS</span></span>
+<button type="button" class="ghost" aria-pressed="{{ m.on }}" onClick="{{ m.flip }}">{{ m.label }}</button>
+</div>
+</sc-for>
+</section>
+
+<section aria-labelledby="ds" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0; gap: var(--s2)">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s2)"><h2 id="ds" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Discussions you follow</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">5 NEW REPLIES</span></div>
+<sc-for list="{{ threads }}" as="d">
+<a href="#" class="row" style="display: flex; flex-direction: column; gap: var(--s1); padding: var(--s2); text-decoration: none"><span style="color: var(--text)">{{ d.t }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ d.g }} · {{ d.r }} REPLIES · <span style="color: {{ d.nc }}">{{ d.n }}</span></span></a>
+</sc-for>
+</section>
+
+<section aria-labelledby="mk" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="mk" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Market watch</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">7 DAYS</span></div>
+<div><p style="margin: 0; color: var(--text)">AK-47 | Redline</p><p style="margin: var(--s1) 0 0; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FIELD-TESTED · COUNTER-STRIKE 2</p></div>
+<div style="display: flex; align-items: baseline; gap: var(--s3)"><span style="font-size: 44px; line-height: 1; font-weight: 300; color: var(--text); font-variant-numeric: tabular-nums">$38.12</span><span style="font: 400 13px var(--mono); color: var(--green)">▲ 6.4%</span></div>
+<svg viewBox="0 0 240 64" role="img" aria-label="Price over 7 days, rising from $35.80 to $38.12" style="width: 100%; height: 64px"><polyline points="0,48 34,44 68,50 102,38 136,40 170,26 204,30 240,14" fill="none" stroke="#66C0F4" stroke-width="2"></polyline><circle cx="240" cy="14" r="3" fill="#F2F5F7"></circle><line x1="0" y1="63" x2="240" y2="63" stroke="rgba(255,255,255,.12)"></line></svg>
 <div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span>LOW $35.80</span><span>2 IN YOUR INVENTORY</span></div>
 </section>
 
-<section aria-labelledby="wk" style="grid-column: span 4; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="wk" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><path d="M14 7l3 3-8 8H6v-3z"></path><path d="M13 8l3 3"></path></svg>Workshop, your games</h2><a href="#" style="font-size: 14px">Browse</a></div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-<sc-for list="{{ mods }}" as="m">
-<li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #1F2630">
-<img src="{{ m.img }}" alt="" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover; filter: grayscale(1) brightness(.8)">
-<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><span style="color: #F2F5F7">{{ m.n }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ m.g }} · {{ m.s }} SUBS</span></span>
-<button type="button" aria-label="Subscribe to {{ m.n }}" style="height: 32px; padding: 0 12px; border: 1px solid #2A3440; border-radius: 8px; background: transparent; color: #C9D3DB; font: inherit; font-size: 13px; cursor: pointer">Subscribe</button>
-</li>
-</sc-for>
-</ul>
-</section>
-
-<section aria-labelledby="ds" style="grid-column: span 4; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="ds" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg>Discussions you follow</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">5 NEW REPLIES</span></div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
-<sc-for list="{{ threads }}" as="d">
-<li style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid #1F2630">
-<a href="#" style="color: #F2F5F7; text-decoration: none">{{ d.t }}</a>
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ d.g }} · {{ d.r }} REPLIES · <span style="color: {{ d.nc }}">{{ d.n }}</span></span>
-</li>
-</sc-for>
-</ul>
-</section>
-
-<section aria-labelledby="sh" style="grid-column: span 12; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
-<h2 id="sh" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#66C0F4" stroke-width="2.5" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M8 6l2-3h4l2 3"></path></svg>Screenshots from friends</h2>
-<div role="tablist" aria-label="Show" style="display: flex; padding: 3px; border-radius: 10px; background: #07090C">
-<sc-for list="{{ tabs }}" as="t"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 7px; font: inherit; font-size: 13px; cursor: pointer; {{ t.style }}">{{ t.label }}</button></sc-for>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
-<sc-for list="{{ shots }}" as="s">
-<a href="#" style="position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; text-decoration: none">
-<img src="{{ s.img }}" alt="Screenshot from {{ s.g }} by {{ s.by }}" style="width: 100%; height: 100%; object-fit: cover">
-<span style="position: absolute; left: 8px; right: 8px; bottom: 6px; display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #F2F5F7; text-shadow: 0 1px 4px rgba(0,0,0,.8)"><span>{{ s.by }}</span><span>♥ {{ s.l }}</span></span>
-</a>
-</sc-for>
+<section aria-labelledby="sh" style="grid-column: 1 / -1; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap"><h2 id="sh" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Screenshots</h2>
+<div role="tablist" aria-label="Show" class="seg"><sc-for list="{{ tabs }}" as="t"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s3)">
+<sc-for list="{{ shots }}" as="s"><a href="#" class="shot"><img src="{{ s.img }}" alt="Screenshot from {{ s.g }} by {{ s.by }}"><span class="cap"><span>{{ s.by }}</span><span>♥ {{ s.l }}</span></span></a></sc-for>
 </div>
 </section>
 
 </div>
-<footer style="display: flex; justify-content: space-between; padding: 0 8px; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span>COMMUNITY · 24 FRIENDS · 3 GROUPS</span><span>MARKET OPEN</span></footer>
 </div></template>
 <script src="ui.js"></script>
 <script>
@@ -607,43 +604,55 @@ S.library = class extends DCLogic {
   }
 }
 S.store = class extends DCLogic {
-  constructor(p) { super(p); this.state = { on: { owned: true, sale: false, deck: false, u20: false } }; }
+  constructor(p) { super(p); this.state = { on: { owned: true, sale: false, deck: false, free: false }, cart: [], wished: ['GTA VI'], dq: 0, bought: {} }; }
+  btn(k, inCart, price) {
+    const go = (e) => { if (e && e.stopPropagation) e.stopPropagation(); const c = this.state.cart; this.setState({ cart: inCart ? c.filter(x => x !== k) : c.concat(k) }); };
+    return inCart ? { k, st: 'in', cls: 'pb-run', label: 'In cart', sub: 'Remove', aria: 'Remove ' + k + ' from cart', go, bg: '' }
+                  : { k, st: 'out', cls: 'pb-green', label: price === 'Free' ? 'Get' : 'Add to cart', sub: '', aria: (price === 'Free' ? 'Get ' : 'Add to cart: ') + k, go, bg: '' };
+  }
   renderVals() {
-    const on = this.state.on, b = (id) => 'art/' + id + '.jpg';
-    const defs = [['owned', 'Hide owned'], ['sale', 'On sale'], ['deck', 'Deck verified'], ['u20', 'Under $20']];
-    const recs = [
-      { name: 'Killing Floor 3', img: b('e56248cce128b4319fe33a29c58dd038'), why: 'Co-op shooter. theo_r has 30 hours.', sale: true, off: '−20%', price: '$39.99' },
-      { name: 'PUBG: Battlegrounds', img: b('1e697ce34fed97aedc6bc6e684345e2e'), why: 'Free to play. Fits your shooter hours.', sale: false, off: '', price: 'Free' },
-      { name: 'The Sims 4', img: b('93a23ecb88f321fc2bea5346703ce974'), why: 'Base game is free. Short sessions.', sale: false, off: '', price: 'Free' },
-      { name: 'Grand Theft Auto VI', img: b('2255ebf08e6a3676b4be5aa9d195ce8e'), why: 'Open world, like Red Dead Redemption 2.', sale: false, off: '', price: '[PRICE]' }
-    ].filter(r => !on.sale || r.sale).filter(r => !on.u20 || r.price === 'Free');
+    const S = this.state, b = (id) => 'art/' + id + '.jpg', on = S.on, inCart = (k) => S.cart.includes(k), wished = (k) => S.wished.includes(k);
+    const toggleWish = (k) => () => this.setState({ wished: wished(k) ? S.wished.filter(x => x !== k) : S.wished.concat(k) });
+    const recsAll = [
+      { name: 'Killing Floor 3', img: b('e56248cce128b4319fe33a29c58dd038'), why: 'Co-op shooter. theo_r has 30 hours.', sale: true, off: '−20%', price: '$39.99', deck: false, free: false },
+      { name: 'PUBG: Battlegrounds', img: b('1e697ce34fed97aedc6bc6e684345e2e'), why: 'Free to play. Fits your shooter hours.', sale: false, off: '', price: 'Free', deck: false, free: true },
+      { name: 'The Sims 4', img: b('93a23ecb88f321fc2bea5346703ce974'), why: 'Free base game, made for short sessions.', sale: false, off: '', price: 'Free', deck: true, free: true },
+      { name: 'Space Marine 2: Season Pass', img: b('32c5e599e7a69a2b14b1d15f26131431'), why: 'Add-on for a game in your backlog.', sale: true, off: '−30%', price: '$20.99', deck: true, free: false }
+    ];
+    const recs = recsAll.filter(r => (!on.sale || r.sale) && (!on.deck || r.deck) && (!on.free || r.free));
+    const queue = [
+      { name: 'Grand Theft Auto VI', img: b('2255ebf08e6a3676b4be5aa9d195ce8e'), why: 'Open world like Red Dead Redemption 2. Coming soon.' },
+      { name: 'The Sims 4', img: b('93a23ecb88f321fc2bea5346703ce974'), why: 'Free to play. Popular with players who like Stardew Valley.' },
+      { name: 'Killing Floor 3', img: b('e56248cce128b4319fe33a29c58dd038'), why: 'Co-op horde shooter. 2 friends own it.' }
+    ];
+    const q = queue[S.dq % queue.length];
+    const wishAll = [
+      { name: 'Blood and Wine', img: b('6c4694250d9d3dd7b31edea7e4cab36f'), note: 'The Witcher 3 expansion', sale: true, off: '−50%', price: '$9.99' },
+      { name: 'Killing Floor 3', img: b('e56248cce128b4319fe33a29c58dd038'), note: 'Co-op shooter', sale: true, off: '−20%', price: '$39.99' },
+      { name: 'F1 25 Iconic Edition', img: b('c46593b12a5dc73667e83396998dede9'), note: 'Upgrade for F1 25', sale: true, off: '−35%', price: '$12.99' },
+      { name: 'GTA VI', img: b('2255ebf08e6a3676b4be5aa9d195ce8e'), note: 'Coming soon', sale: false, off: '', price: 'SOON' }
+    ];
+    const heroWished = wished('Blood and Wine');
     return {
-      chips: defs.map(([k, label]) => ({ label, on: !!on[k], flip: () => this.setState({ on: { ...on, [k]: !on[k] } }),
-        style: on[k] ? 'border: 1px solid #F2F5F7; background: #F2F5F7; color: #07090C; font-weight: 600' : 'border: 1px solid #2A3440; background: transparent; color: #C9D3DB' })),
-      recs,
-      wish: [
-        { name: 'Blood and Wine', img: b('6c4694250d9d3dd7b31edea7e4cab36f'), sale: true, off: '−50%', price: '$9.99', c: '#F2F5F7' },
-        { name: 'Killing Floor 3', img: b('e56248cce128b4319fe33a29c58dd038'), sale: true, off: '−20%', price: '$39.99', c: '#F2F5F7' },
-        { name: 'F1 25 Iconic Edition', img: b('c46593b12a5dc73667e83396998dede9'), sale: true, off: '−35%', price: '$45.49', c: '#F2F5F7' },
-        { name: 'Grand Theft Auto VI', img: b('2255ebf08e6a3676b4be5aa9d195ce8e'), sale: false, off: '', price: 'SOON', c: '#7E8B97' },
-        { name: 'Space Marine 2 DLC', img: b('32c5e599e7a69a2b14b1d15f26131431'), sale: false, off: '', price: '$14.99', c: '#C9D3DB' }
-      ],
-      top: [
-        ['01', 'Counter-Strike 2', '—', 'Free', '#7E8B97'], ['02', 'Marvel Rivals', '▲ 2', 'Free', '#59BF40'],
-        ['03', 'Black Myth: Wukong', '▼ 1', '$59.99', '#E35E1C'], ['04', 'Dota 2', '▼ 1', 'Free', '#E35E1C'],
-        ['05', 'Kingdom Come: Deliverance II', '▲ 4', '$59.99', '#59BF40']
-      ].map(([rank, name, move, price, mc]) => ({ rank, name, move, price, mc })),
-      cats: [
-        ['Role-playing', '#66C0F4', '33'], ['Action', '#E35E1C', '21'], ['Strategy', '#FFC82C', '15'], ['Simulation', '#59BF40', '13'],
-        ['Co-op', '#66C0F4', '9'], ['Racing', '#E35E1C', '4'], ['Free to play', '#FFC82C', '3'], ['Indie', '#59BF40', '2']
-      ].map(([n, c, p]) => ({ n, c, w: (p * 3) + '%', v: 'YOU PLAY ' + p + '%' }))
+      hero: { b: this.btn('Blood and Wine', inCart('Blood and Wine'), '$9.99'), glow: inCart('Blood and Wine') ? 'off' : 'g1', wish: toggleWish('Blood and Wine'), wished: heroWished, wishLabel: heroWished ? 'On your wishlist' : 'Add to wishlist' },
+      wish: wishAll, wishCount: '14 GAMES · 3 ON SALE', cart: S.cart.length === 1 ? '1 item' : S.cart.length + ' items',
+      chips: [['owned', 'Hide owned'], ['sale', 'On sale'], ['deck', 'Deck verified'], ['free', 'Free']].map(([k, label]) => ({ label, on: !!on[k], flip: () => this.setState({ on: Object.assign({}, on, { [k]: !on[k] }) }) })),
+      recs: recs.map(r => Object.assign({}, r, { b: this.btn(r.name, inCart(r.name), r.price) })), noRecs: recs.length === 0,
+      dq: { name: q.name, img: q.img, why: q.why, pos: (S.dq % queue.length + 1) + ' OF 12', next: () => this.setState({ dq: S.dq + 1 }), wish: toggleWish(q.name), wished: wished(q.name), wishLabel: wished(q.name) ? 'On your wishlist' : 'Add to wishlist' },
+      top: [['01', 'Counter-Strike 2', '—', 'Free', 'var(--text-3)', '6118efe777ec394f5a539e2a9b5a391c'], ['02', 'Marvel Rivals', '▲ 2', 'Free', 'var(--green)', '04526882d7c7e3079f776efc3d299450'], ['03', 'Black Myth: Wukong', '▼ 1', '$59.99', 'var(--orange)', 'e2d69246947402bfefed0fafc2acb79b'], ['04', 'Dota 2', '▼ 1', 'Free', 'var(--orange)', 'd131c340cd8d0e4a0d6df5bb380163dc'], ['05', 'Kingdom Come: Deliverance II', '▲ 4', '$59.99', 'var(--green)', 'ffe68c3909ab0fd22cafe1b2040d2e19']].map(([rank, name, move, price, mc, id]) => ({ rank, name, move, price, mc, img: b(id) })),
+      cats: [['Role-playing', '#66C0F4', 33], ['Shooter', '#E35E1C', 21], ['Strategy', '#FFC82C', 15], ['Simulation', '#59BF40', 13], ['Racing', '#8B98A5', 4]].map(([n, c, p]) => ({ n, c, w: Math.round(p / 33 * 100) + '%', v: 'YOU ' + p + '%' }))
     };
   }
 }
 S.community = class extends DCLogic {
-  constructor(p) { super(p); this.state = { tab: 0 }; }
+  constructor(p) { super(p); this.state = { tab: 0, asked: {}, watching: false, subs: { 'Aim Botz Training': true } }; }
   renderVals() {
-    const b = (id) => 'art/' + id + '.jpg', t = this.state.tab;
+    const S = this.state, b = (id) => 'art/' + id + '.jpg';
+    const fb = (n, act, done) => {
+      const on = !!S.asked[n];
+      const go = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ asked: Object.assign({}, S.asked, { [n]: !on }) }); };
+      return on ? { k: n, st: 'done', cls: 'pb-run', label: done, sub: '', aria: done + ', click to cancel', go, bg: '' } : { k: n, st: 'idle', cls: 'pb-blue', label: act, sub: '', aria: act + ' ' + n, go, bg: '' };
+    };
     const all = [
       { img: b('6c65697aa16ffadb18ce84863ad82f69'), g: "Baldur's Gate 3", by: 'MIRA.K', l: 24, f: 1 },
       { img: b('ffe68c3909ab0fd22cafe1b2040d2e19'), g: 'Kingdom Come II', by: 'THEO_R', l: 11, f: 1 },
@@ -652,28 +661,28 @@ S.community = class extends DCLogic {
       { img: b('04526882d7c7e3079f776efc3d299450'), g: 'Marvel Rivals', by: 'MIRA.K', l: 17, f: 1 },
       { img: b('32c5e599e7a69a2b14b1d15f26131431'), g: 'Space Marine 2', by: 'ODIN', l: 52, f: 0 }
     ];
-    const labels = ['Friends', 'Your games', 'Popular'];
+    const t = S.tab;
     return {
-      tabs: labels.map((label, i) => ({ label, on: i === t, pick: () => this.setState({ tab: i }),
-        style: i === t ? 'background: #2A3440; color: #F2F5F7; font-weight: 600' : 'background: transparent; color: #8B98A5' })),
-      shots: t === 0 ? all.filter(s => s.f).concat(all.filter(s => !s.f)).slice(0, 6) : t === 2 ? all.slice().sort((a, c) => c.l - a.l) : all,
+      friends: [
+        { n: 'mira.k', s: "Baldur's Gate 3 · co-op lobby, 1 slot open", img: b('6c65697aa16ffadb18ce84863ad82f69'), b: fb('mira.k', 'Join', 'Joining') },
+        { n: 'theo_r', s: 'Counter-Strike 2 · Premier match, round 14', img: b('6118efe777ec394f5a539e2a9b5a391c'), b: fb('theo_r', 'Spectate', 'Watching') },
+        { n: 'jun', s: 'Dota 2 · broadcasting a ranked match', img: b('d131c340cd8d0e4a0d6df5bb380163dc'), b: fb('jun', 'Invite', 'Invited') }
+      ],
+      watch: { b: S.watching ? { k: 'watch', st: 'on', cls: 'pb-run', label: 'Watching', sub: 'Stop', aria: 'Stop watching', go: () => this.setState({ watching: false }), bg: '' } : { k: 'watch', st: 'off', cls: 'pb-blue', label: 'Watch', sub: '', aria: "Watch jun's broadcast", go: () => this.setState({ watching: true }), bg: '' } },
       feed: [
-        { t: '12M', img: b('d131c340cd8d0e4a0d6df5bb380163dc'), who: 'jun', what: 'started broadcasting Dota 2', detail: 'Ranked match, 38 viewers', tag: 'LIVE', tc: '#E35E1C' },
-        { t: '1H', img: b('6c65697aa16ffadb18ce84863ad82f69'), who: 'mira.k', what: "unlocked an achievement in Baldur's Gate 3", detail: 'Foehammer, earned by 4% of players', tag: 'RARE', tc: '#FFC82C' },
-        { t: '3H', img: b('6118efe777ec394f5a539e2a9b5a391c'), who: 'theo_r', what: 'reviewed Counter-Strike 2', detail: 'Recommended, 310 hours on record', tag: 'REVIEW', tc: '#66C0F4' },
-        { t: '5H', img: b('ffe68c3909ab0fd22cafe1b2040d2e19'), who: 'theo_r', what: 'bought Kingdom Come: Deliverance II', detail: "It's on your wishlist too", tag: 'NEW', tc: '#59BF40' },
-        { t: '1D', img: b('04526882d7c7e3079f776efc3d299450'), who: 'mira.k', what: 'posted a screenshot from Marvel Rivals', detail: '17 likes, 3 comments', tag: 'MEDIA', tc: '#7E8B97' }
+        { t: '12M', img: b('d131c340cd8d0e4a0d6df5bb380163dc'), who: 'jun', what: 'started broadcasting Dota 2', detail: 'Ranked match, 38 viewers', tag: 'LIVE', tc: 'var(--orange)' },
+        { t: '1H', img: b('6c65697aa16ffadb18ce84863ad82f69'), who: 'mira.k', what: "unlocked an achievement in Baldur's Gate 3", detail: 'Foehammer, earned by 4% of players', tag: 'RARE', tc: 'var(--gold)' },
+        { t: '3H', img: b('6118efe777ec394f5a539e2a9b5a391c'), who: 'theo_r', what: 'reviewed Counter-Strike 2', detail: 'Recommended, 310 hours on record', tag: 'REVIEW', tc: 'var(--blue)' },
+        { t: '5H', img: b('ffe68c3909ab0fd22cafe1b2040d2e19'), who: 'theo_r', what: 'bought Kingdom Come: Deliverance II', detail: 'It is in your library too', tag: 'NEW', tc: 'var(--green)' }
       ],
-      mods: [
-        { n: 'Custom Hero Chaos', g: 'DOTA 2', s: '2.1M', img: b('d131c340cd8d0e4a0d6df5bb380163dc') },
-        { n: 'Party Limit Begone', g: "BALDUR'S GATE 3", s: '96K', img: b('6c65697aa16ffadb18ce84863ad82f69') },
-        { n: 'Aim Botz Training', g: 'COUNTER-STRIKE 2', s: '1.2M', img: b('6118efe777ec394f5a539e2a9b5a391c') }
-      ],
+      mods: [['Custom Hero Chaos', 'DOTA 2', '2.1M', 'd131c340cd8d0e4a0d6df5bb380163dc'], ['Party Limit Begone', "BALDUR'S GATE 3", '96K', '6c65697aa16ffadb18ce84863ad82f69'], ['Aim Botz Training', 'COUNTER-STRIKE 2', '1.2M', '6118efe777ec394f5a539e2a9b5a391c']].map(([n, g, s, id]) => { const on = !!S.subs[n]; return { n, g, s, img: b(id), on, label: on ? 'Subscribed' : 'Subscribe', flip: () => this.setState({ subs: Object.assign({}, S.subs, { [n]: !on }) }) }; }),
       threads: [
-        { t: 'Best order for Witcher 3 side quests?', g: 'THE WITCHER 3', r: 214, n: '2 NEW', nc: '#66C0F4' },
-        { t: 'Act 2 performance tips on Steam Deck', g: "BALDUR'S GATE 3", r: 88, n: '3 NEW', nc: '#66C0F4' },
-        { t: 'Patch notes discussion', g: 'COUNTER-STRIKE 2', r: 1204, n: 'READ', nc: '#7E8B97' }
-      ]
+        { t: 'Best order for Witcher 3 side quests?', g: 'THE WITCHER 3', r: 214, n: '2 NEW', nc: 'var(--blue)' },
+        { t: 'Act 2 performance tips on Steam Deck', g: "BALDUR'S GATE 3", r: 88, n: '3 NEW', nc: 'var(--blue)' },
+        { t: 'Patch notes discussion', g: 'COUNTER-STRIKE 2', r: 1204, n: 'READ', nc: 'var(--text-3)' }
+      ],
+      tabs: ['Friends', 'Your games', 'Popular'].map((label, i) => ({ label, on: i === t, pick: () => this.setState({ tab: i }) })),
+      shots: t === 0 ? all.filter(s => s.f).concat(all.filter(s => !s.f)) : t === 2 ? all.slice().sort((a, c) => c.l - a.l) : all
     };
   }
 }
