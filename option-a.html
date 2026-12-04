@@ -192,7 +192,7 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
   const ifr = document.getElementById('hmi'), fr = document.getElementById('hmiFrame');
   const MODE = 'a';
   if (MODE === 'scaled') { const fit = () => { ifr.style.transform = 'scale(' + (fr.clientWidth / 1440) + ')'; }; new ResizeObserver(fit).observe(fr); fit(); }
-  if (MODE === 'a' || MODE === 'c') { ifr.addEventListener('load', () => { const d = ifr.contentDocument; const grow = () => { ifr.style.height = d.documentElement.scrollHeight + 'px'; }; new ResizeObserver(grow).observe(d.body); grow(); }); }
+  if (MODE === 'a' || MODE === 'c') { let ro2; const hook = () => { const d = ifr.contentDocument; if (!d || !d.body || !d.getElementById('app')) return; const app = d.getElementById('app'); const grow = () => { ifr.style.height = Math.ceil(app.getBoundingClientRect().height + (d.querySelector('footer.site-foot')?.offsetHeight || 0)) + 'px'; }; if (ro2) ro2.disconnect(); ro2 = new ResizeObserver(grow); ro2.observe(app); grow(); }; ifr.addEventListener('load', hook); hook(); }
   ifr.addEventListener('load', () => fr.classList.add('ready')); setTimeout(() => fr.classList.add('ready'), 6000);
   const win = () => { try { return ifr.contentWindow; } catch (e) { return null; } };
   const show = (screen) => { const w = win(); if (!w) return; if (w.location.hash !== '#' + screen) w.location.hash = screen;
