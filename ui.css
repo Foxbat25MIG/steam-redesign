@@ -1,0 +1,109 @@
+/* Steam redesign UI toolkit: one source for the dashboard and the toolkit page.
+   Tokens first, then components. Every size sits on a 4/8 px grid. */
+@property --ga{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{
+  /* colour */
+  --bg:#07090C; --glass:rgba(16,21,28,.52); --glass-line:rgba(255,255,255,.09); --fill:rgba(255,255,255,.08); --fill-2:rgba(255,255,255,.14); --well:rgba(7,9,12,.5);
+  --text:#F2F5F7; --text-2:#DCE3E9; --text-3:#A3AFBA;
+  --blue:#66C0F4; --blue-deep:#2E5A78; --green:#59BF40; --green-light:#D8FFC8; --gold:#FFC82C; --orange:#E35E1C; --grey:#4A5563;
+  /* type */
+  --font:Figtree,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --fs-display:40px; --fs-title:20px; --fs-body:15px; --fs-small:13px; --fs-label:11px;
+  /* space: 4 8 12 16 24 32 48 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  /* radius */
+  --r-sm:8px; --r-md:10px; --r-lg:14px; --r-xl:20px;
+  /* control heights */
+  --h-sm:30px; --h-md:36px; --h-lg:44px;
+  /* motion */
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-soft:cubic-bezier(.22,1,.36,1); --ease-press:cubic-bezier(.3,.7,.4,1);
+  --t-fast:.16s; --t-med:.3s; --t-slow:.5s;
+}
+
+/* labels */
+.lbl{margin:0;display:flex;align-items:center;gap:var(--s2);font:500 var(--fs-label)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.lbl svg{color:var(--blue)}
+.mono{font:400 var(--fs-label)/1.4 var(--mono);color:#7E8B97}
+
+/* glass tile */
+.tile{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);border-radius:var(--r-xl);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4);min-width:0;box-sizing:border-box}
+.mini{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4);border-radius:var(--r-lg);background:rgba(255,255,255,.04)}
+
+/* ---------- buttons ---------- */
+.pb{--c:242,245,247;--k:1;--mx:50%;--my:50%;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:var(--h-md);padding:0 var(--s4);border:0;border-radius:var(--r-md);font:700 14px/1 var(--font);cursor:pointer;white-space:nowrap;color:var(--text);background:var(--fill);transition:filter var(--t-med) var(--ease-soft),transform var(--t-fast) var(--ease-press)}
+.pb:hover{filter:brightness(1.08)}
+.pb:not(.pb-green):active{transform:scale(.97)}
+.pb-lg{height:var(--h-lg);padding:0 var(--s6);font-size:16px;border-radius:var(--r-lg);min-width:148px}
+.pb-sm{height:var(--h-sm);padding:0 var(--s3);font-size:13px;min-width:88px;border-radius:var(--r-sm)}
+.pb-wide{width:100%}
+.pb-s{font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}.pb-s:empty{display:none}
+.pb-blue{background:rgba(26,38,51,.8);color:#9FD6F8;box-shadow:inset 0 0 0 1px var(--blue-deep);--c:102,192,244}
+.pb-prog{color:var(--text);--c:102,192,244}
+.pb-run{background:rgba(7,9,12,.4);color:var(--green);box-shadow:inset 0 0 0 1px var(--green);--c:89,191,64}
+.pb-wait{cursor:progress}
+.pb-wait .pb-l::after{content:'';display:inline-block;width:12px;height:12px;margin-left:var(--s2);border:2px solid #07090C;border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Play: green key with depth, pressed on click */
+.pb-green{background:var(--green);color:#07090C;--c:170,235,150;text-shadow:0 1px 0 rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 1px 0 #52B03A,0 2px 0 #4CA637,0 3px 0 #44982F,0 4px 0 #3B8A28,0 4px 8px rgba(0,0,0,.4);transition:translate var(--t-fast) var(--ease-press),box-shadow var(--t-fast) var(--ease-press),filter var(--t-med)}
+.pb-green:active{translate:0 3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 .5px 0 #52B03A,0 1px 0 #44982F,0 1px 0 #3B8A28,0 1px 3px rgba(0,0,0,.35)}
+.pb-lg.pb-green{box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 1px 0 #52B03A,0 2px 0 #4CA637,0 3px 0 #44982F,0 4px 0 #3F8F2C,0 5px 0 #3B8A28,0 6px 0 #347C22,0 6px 10px rgba(0,0,0,.45)}
+.pb-lg.pb-green:active{translate:0 4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 .5px 0 #52B03A,0 1px 0 #44982F,0 2px 0 #3B8A28,0 2px 0 #347C22,0 2px 4px rgba(0,0,0,.4)}
+
+/* G1 glow around the main Play */
+.pw{position:relative;display:inline-flex;border-radius:var(--r-lg)}
+.pw .pb{position:relative;z-index:1}
+.pw.off .glow{display:none}
+.pw .glow{position:absolute;inset:-1px;border-radius:calc(var(--r-lg) + 1px);pointer-events:none;filter:blur(5px);opacity:.25;background:conic-gradient(from var(--ga),var(--blue),var(--green),var(--green-light),var(--blue));animation:gturn 6s linear infinite;transition:opacity .6s var(--ease-soft),translate var(--t-fast) var(--ease-press)}
+.pw.g1 .pb::before{content:'';position:absolute;inset:-2px;border-radius:calc(var(--r-lg) + 2px);padding:2px;background:conic-gradient(from var(--ga),var(--blue),var(--green),var(--green-light),var(--blue));animation:gturn 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:.55;transition:opacity .6s var(--ease-soft);pointer-events:none}
+.pw.g1:hover .glow{opacity:.6}.pw.g1:hover .pb::before{opacity:1}
+.pw:has(.pb:active) .glow{translate:0 4px}
+@keyframes gturn{to{--ga:360deg}}
+
+/* secondary controls */
+.ghost,.ico,.seg button,.hb,.tabs a{--c:242,245,247;--k:.6;--mx:50%;--my:50%;position:relative}
+.ghost{display:inline-flex;align-items:center;gap:var(--s1);height:var(--h-sm);padding:0 var(--s3);border:0;border-radius:var(--r-sm);background:var(--fill);color:var(--text);font:500 13px/1 var(--font);cursor:pointer;transition:background var(--t-med) var(--ease-soft)}
+.ghost:hover{background:var(--fill-2)}
+.ico{width:var(--h-md);height:var(--h-md);flex:none;border:0;border-radius:var(--r-md);background:var(--fill);color:#C9D3DB;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background var(--t-med) var(--ease-soft),color var(--t-med)}
+.ico:hover{background:var(--fill-2);color:var(--text)}
+.ico[aria-pressed=true]{color:var(--gold)}
+.ico-row{display:flex;gap:var(--s2)}
+.seg{display:inline-flex;align-self:flex-start;gap:var(--s1);padding:3px;border-radius:var(--r-md);background:var(--well)}
+.seg button{height:var(--h-sm);padding:0 var(--s3);border:0;border-radius:7px;background:transparent;color:var(--text-3);font:500 13px/1 var(--font);cursor:pointer;transition:background var(--t-med) var(--ease-soft),color var(--t-med)}
+.seg button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--fill-2);color:var(--text);font-weight:600}
+
+/* edge glint: the outline lights up where the cursor is */
+.pb:not(.pb-green)::after,.ghost::after,.ico::after,.seg button::after,.hb::after,.tabs a::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(90px circle at var(--mx) var(--my),rgba(var(--c),var(--k)),rgba(var(--c),0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity var(--t-slow) var(--ease-soft);pointer-events:none}
+.pb:not(.pb-green):hover::after,.ghost:hover::after,.ico:hover::after,.seg button:hover::after,.hb:hover::after,.tabs a:hover::after{opacity:1}
+
+/* click ripples: two rings for main actions, one small ring for the rest */
+.rp{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;outline:1.5px solid rgba(var(--c),.85);outline-offset:0}
+.rp.big{animation:rBig 1.15s var(--ease-out) forwards}
+.rp.small{outline-width:1px;animation:rSmall .7s var(--ease-out) forwards}
+@keyframes rBig{0%{outline-offset:0;outline-color:rgba(var(--c),.85)}60%{outline-color:rgba(var(--c),.3)}100%{outline-offset:16px;outline-color:rgba(var(--c),0)}}
+@keyframes rSmall{0%{outline-offset:0;outline-color:rgba(var(--c),.7)}100%{outline-offset:8px;outline-color:rgba(var(--c),0)}}
+
+/* ---------- game card ---------- */
+.card{position:relative;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;background:#1A1F27;outline:none;cursor:pointer;transition:transform var(--t-med) var(--ease-out),box-shadow var(--t-med) var(--ease-out)}
+.card-img{width:100%;height:100%;object-fit:cover;transition:transform var(--t-slow) var(--ease-out)}
+.card .dot{position:absolute;top:var(--s3);right:var(--s3);width:8px;height:8px;border-radius:4px;box-shadow:0 0 0 2px rgba(7,9,12,.6)}
+.card-name{position:absolute;left:0;right:0;bottom:0;padding:var(--s6) var(--s3) var(--s3);background:linear-gradient(180deg,rgba(7,9,12,0),rgba(7,9,12,.9));font-size:var(--fs-small);color:var(--text);line-height:1.25;transition:opacity var(--t-med)}
+.card-more{position:absolute;inset:auto 0 0 0;padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);background:rgba(12,16,22,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateY(100%);transition:transform var(--t-med) var(--ease-out)}
+.card:hover,.card:focus-visible,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 1px rgba(102,192,244,.5)}
+.card:hover .card-more,.card:focus-within .card-more{transform:none}
+.card:hover .card-name,.card:focus-within .card-name{opacity:0}
+.card:hover .card-img,.card:focus-within .card-img{transform:scale(1.04)}
+.card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- stats ---------- */
+.bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.07)}.bar>span{display:block;height:100%;border-radius:inherit}
+.pre .ga{width:0!important}.pre .gr{transform:scaleY(0)}.pre .gd{stroke-dasharray:0 100}.pre .gh{opacity:0}
+.go .ga{animation:grow 1.2s var(--ease-out) both;animation-delay:var(--d)}
+.go .gr{animation:rise .9s var(--ease-out) both;animation-delay:var(--d)}
+.go .gd{animation:dash 1.4s var(--ease-out) both}
+.go .gh{animation:pop .35s ease both;animation-delay:var(--d)}
+.gr{transform-origin:bottom}
+@keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}@keyframes dash{from{stroke-dasharray:0 100}}@keyframes pop{from{opacity:0;transform:scale(.4)}}
+
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -109,70 +109,67 @@ a{color:inherit;text-decoration:none}img,video,iframe{display:block;max-width:10
 <main>
   <section class="p-head">
     <div class="p-title"><h1>Steam</h1></div>
-    <div class="p-over"><small>Overview</small><p>Steam is the world's largest PC gaming platform, but its desktop client feels dated, cluttered and hard to scan. This redesign turns Library, Store and Community into one calm, data-driven dashboard, built as a live, clickable prototype.</p></div>
+    <div class="p-over"><small>Overview</small><p>Steam is the biggest PC gaming platform, but its desktop client buries the one thing people open it for: playing. This redesign layers Library, Store and Community around two kinds of player, and ships as a live, clickable prototype with its own UI toolkit.</p></div>
   </section>
   <section class="p-top"><div class="media"><img alt="Steam redesign, earlier version of the Library screen" src="art/cover.jpg" width="1024" height="621" fetchpriority="high" decoding="async"></div></section>
   <section class="about">
     <h2>About the project</h2>
     <div class="body">
-      <p>Steam has two kinds of users: the <strong>heavy gamer</strong>, who wants stats, control and dense information, and the <strong>casual gamer</strong>, who just wants to get back into a game. The goal is one interface that serves both.</p>
-      <p>The redesign starts from three inputs: Steam's own brand rules, a feature audit of today's client, and what players actually complain about in reviews and on the Steam forums: a home screen full of promotions, tedious collection management, and recommendations that don't feel personal.</p>
-      <p>The visual language takes cues from film interface design: flat dark tiles, oversized thin numerals, small technical labels, and data drawn as the graphic itself.</p>
+      <p>Steam serves two very different players. The <strong>casual gamer</strong> opens it to get back into a game: resume in one click, and know the game is ready before pressing Play. The <strong>heavy gamer</strong> wants control: a library of hundreds of games, downloads and updates, achievements and stats.</p>
+      <p>The redesign comes from three inputs: my original Steam concept, an audit of every feature in today's desktop client and Steam Deck, and what players complain about in reviews and on the Steam forums, like a home screen full of promotions, updates that block Play, and recommendations that don't feel personal. Ideas from PlayStation's weekly wrap-up, Xbox's closest unlocks and Epic's XP shaped the stats.</p>
+      <p>The look takes cues from Ash Thorp's film interfaces: glass tiles tinted by the art of the game you are playing, oversized light numerals and small technical labels. Every button effect was studied side by side before it went in.</p>
     </div>
   </section>
   <section class="facts">
     <div><small>Role</small>UX research, UI and interaction design, prototyping</div>
     <div><small>Platform</small>Steam desktop client</div>
     <div><small>Year</small>2026</div>
-    <div><small>Built with</small>Figma, GitHub, HTML, CSS, JavaScript</div>
+    <div><small>Built with</small>HTML, CSS, JavaScript, GitHub Pages</div>
   </section>
 
   <section class="demo" id="demo">
-    <div class="demo-bar"><span class="hint">Live prototype · click the tabs, collections and filters.</span>
-      <div class="pills"><button class="pill on" data-screen="library">Library</button><button class="pill" data-screen="store">Store</button><button class="pill" data-screen="community">Community</button><a class="pill" href="prototype.html" target="_blank" rel="noopener">Open full screen ↗</a></div></div>
+    <div class="demo-bar"><span class="hint">Live prototype · click a game for its page, press Play, switch tabs.</span>
+      <div class="pills"><button class="pill on" data-screen="library">Library</button><button class="pill" data-screen="store">Store</button><button class="pill" data-screen="community">Community</button><a class="pill" href="prototype.html" target="_blank" rel="noopener">Open full screen ↗</a><a class="pill" href="toolkit.html" target="_blank" rel="noopener">UI toolkit ↗</a></div></div>
     <div class="frame steam" id="hmiFrame"><div class="load">Loading Steam…</div><iframe id="hmi" title="Steam dashboard prototype" src="prototype.html#library" loading="eager"></iframe></div>
   </section>
 
   <section class="sec">
     <h2>Design approach</h2>
-    <div class="body"><p>Playing comes first. The game you were last in sits at the top with one green Play button, and every other tile answers a question a player actually asks: what's downloading, who's online, what should I play next. Green is kept for Play and Buy only, so the main action is never in doubt.</p></div>
+    <div class="body"><p>Every screen is layered. The top answers the casual player’s question, “can I just play?”, with the game you were in and a Play button that already shows whether it is ready. The depth below serves the heavy player: the full library, filters, and stats. Only one thing on a screen is loud: the main Play, with Steam’s blue and green turning around its edge and a key you press down.</p></div>
   </section>
   <div class="steps">
-    <div><b>01</b>Brand study<p>Steam's logo rules, colour roles and type, plus the v1 concept.</p></div>
-    <div><b>02</b>Client audit<p>Every feature of today's desktop client and Steam Deck, kept, moved or improved.</p></div>
-    <div><b>03</b>Review mining<p>Player complaints from forums and reviews, grouped into pain points.</p></div>
-    <div><b>04</b>Hi-fi prototype<p>One clickable dashboard: Library, Store and Community.</p></div>
+    <div><b>01</b>Brand and v1 study<p>Steam's logo rules, colour roles and type, and what my first concept got right and wrong.</p></div>
+    <div><b>02</b>Client audit<p>Every feature of today's desktop client and Steam Deck: kept, moved or improved.</p></div>
+    <div><b>03</b>Reviews and benchmarks<p>Player complaints grouped into pain points, plus ideas from PlayStation, Xbox, Epic and Battle.net.</p></div>
+    <div><b>04</b>Prototype and toolkit<p>A clickable dashboard and the UI toolkit it is built from, tested on its own page first.</p></div>
   </div>
-
   <section class="sec">
     <h2>Key features</h2>
-    <div class="body"><p>Each tile answers one pain point from the reviews.</p></div>
+    <div class="body"><p>Each one answers a pain point from the research.</p></div>
   </section>
   <div class="cards">
-    <div class="card"><small>01 · LIBRARY</small><h3>Back in one click</h3><p>Continue playing shows where you stopped, how far you are and a single Play button, with no promotions in the way.</p></div>
-    <div class="card"><small>02 · COLLECTIONS</small><h3>Your games, your order</h3><p>Installed, Favorites and Backlog sit one tab apart, with clear ready, updating and not-installed states.</p></div>
-    <div class="card"><small>03 · BACKLOG</small><h3>What to play next</h3><p>A pick from games you already own, with the reason it was chosen and a one-click install.</p></div>
-    <div class="card"><small>04 · STORE</small><h3>Recommendations that explain themselves</h3><p>Every suggestion says why it fits you, and filters like Hide owned and Under $20 stay in your hands.</p></div>
-    <div class="card"><small>05 · COMMUNITY</small><h3>Friends first</h3><p>A live feed of what friends play, broadcast and unlock, plus Workshop and discussions for your games.</p></div>
-    <div class="card"><small>06 · DATA</small><h3>Stats you can read</h3><p>Play time, genres and weekly activity drawn as labelled gauges, bars and a heatmap instead of decoration.</p></div>
+    <div class="card"><small>01 · READY TO PLAY</small><h3>Back in one click</h3><p>Resume shows where you stopped and how far you are. Every Play button shows its real state, so an update never surprises you after you click.</p></div>
+    <div class="card"><small>02 · ONE BUTTON</small><h3>Install to Running in one place</h3><p>The same button goes Install, Downloading, Play, Launching, Running, and smoothly reshapes itself at each step.</p></div>
+    <div class="card"><small>03 · GAME PAGE</small><h3>Click a game, see everything</h3><p>Progress, play time, achievements, friends who play and Steam's own tabs. Hovering a card still offers a quick Play.</p></div>
+    <div class="card"><small>04 · LIBRARY</small><h3>Built for big libraries</h3><p>Installed, Favorites and Backlog one tab apart, sort by recent, name or play time, and switch between grid and list.</p></div>
+    <div class="card"><small>05 · STATS</small><h3>Numbers worth reading</h3><p>This week, Steam level, completion, time played, genres and 20 weeks of activity, each animating in when you reach it.</p></div>
+    <div class="card"><small>06 · GLASS</small><h3>Follows your game</h3><p>The glass behind every tile is tinted by the art of the game you are looking at, so the dashboard changes mood with it.</p></div>
   </div>
-
   <section class="sec">
     <h2>Design system</h2>
-    <div class="body"><p>A near-black ground with flat tiles, Steam blue as the single accent and Steam's green reserved for Play and Buy. Figtree for reading, JetBrains Mono for technical labels, and large light numerals for the figures that matter.</p></div>
+    <div class="body"><p>One set of tokens runs the whole prototype: Steam navy as the ground, glass tiles, blue for information, green only for Play and buying. Figtree for reading, JetBrains Mono for labels, a 4 and 8 px spacing scale, three button heights and three motion curves. <a href="toolkit.html" target="_blank" rel="noopener">See every token and component in the UI toolkit ↗</a></p></div>
   </section>
   <div class="sw">
     <div style="background:#07090C;box-shadow:inset 0 0 0 1px #2a2a2a">Ground<br>#07090C</div>
-    <div style="background:#12161C;box-shadow:inset 0 0 0 1px #2a2a2a">Tile<br>#12161C</div>
+    <div style="background:#10151C;box-shadow:inset 0 0 0 1px #2a2a2a">Glass<br>16 21 28 · 52%</div>
     <div class="l" style="background:#66C0F4">Steam blue<br>#66C0F4</div>
     <div class="l" style="background:#59BF40">Play green<br>#59BF40</div>
-    <div class="l" style="background:#C9D3DB">Text<br>#C9D3DB</div>
+    <div class="l" style="background:#FFC82C">Achievement<br>#FFC82C</div>
     <div style="background:#E35E1C">Live<br>#E35E1C</div>
   </div>
-
   <section class="sec">
     <h2>Built for the web</h2>
-    <div class="body"><p>The dashboard runs in the browser as plain HTML, CSS and JavaScript with no framework, so it loads fast and every control on the page is real.</p></div>
+    <div class="body"><p>Plain HTML, CSS and JavaScript, no framework. One stylesheet and one script power both the dashboard and the UI toolkit, so the two can never drift apart.</p></div>
   </section>
 
   <p class="note">This is a personal design study, not an official Valve or Steam product. Game artwork belongs to its publishers. Play times, prices, friends and market figures in the prototype are sample data.</p>
