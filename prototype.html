@@ -6,7 +6,7 @@
 <title>Steam Dashboard Redesign</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ui.css?v=5a67af74">
+<link rel="stylesheet" href="ui.css?v=ad534ee7">
 <style>
 body{margin:0;background:#07090C;color:#C9D3DB;font-family:Figtree,system-ui,sans-serif;position:relative;overflow-x:hidden}
 #amb{position:absolute;left:0;right:0;top:0;height:1500px;z-index:0;pointer-events:none;overflow:hidden}
@@ -85,8 +85,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <h2 id="cont" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Resume</h2>
 <p class="hero-title" style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 300; color: #F2F5F7">{{ hero.name }}</p>
 <p style="margin: 0; color: #DCE3E9; max-width: 460px">{{ hero.where }}</p>
+<dl style="margin: 0; display: flex; gap: var(--s6); flex-wrap: wrap"><sc-for list="{{ hero.facts }}" as="f"><div><dt style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ f.l }}</dt><dd style="margin: 2px 0 0; color: var(--text)">{{ f.v }}</dd></div></sc-for></dl>
 <div style="max-width: 380px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB"><span>{{ hero.plab }}</span><span>{{ hero.prog }}</span></div><span style="display: block; height: 4px; border-radius: 2px; background: rgba(242,245,247,.16)"><span class="hero-bar" style="display: block; height: 4px; border-radius: 2px; background: #66C0F4; width: {{ hero.prog }}"></span></span></div>
-<div class="act" style="margin-top: auto; gap: var(--s3)"><span class="pw {{ hero.glowCls }}"><span class="glow" aria-hidden="true"></span><button type="button" class="pb pb-lg {{ hero.b.cls }}" data-k="{{ hero.b.k }}" data-st="{{ hero.b.st }}" onClick="{{ hero.b.go }}" aria-label="{{ hero.b.aria }}" style="{{ hero.b.bg }}"><span class="pb-l">{{ hero.b.label }}</span><span class="pb-s">{{ hero.b.sub }}</span></button></span><button type="button" class="ghost lg" onClick="{{ hero.open }}">Game details</button><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB">{{ hero.note }}</span></div>
+<div class="act" style="margin-top: auto; gap: var(--s3)"><span class="pw {{ hero.glowCls }}"><span class="glow" aria-hidden="true"></span><button type="button" class="pb pb-lg {{ hero.b.cls }}" data-k="{{ hero.b.k }}" data-st="{{ hero.b.st }}" onClick="{{ hero.b.go }}" aria-label="{{ hero.b.aria }}" style="{{ hero.b.bg }}"><span class="pb-l">{{ hero.b.label }}</span><span class="pb-s">{{ hero.b.sub }}</span></button></span><button type="button" class="ghost lg" onClick="{{ hero.open }}">Game details</button></div>
 </div>
 </section>
 
@@ -360,7 +361,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <img src="{{ r.img }}" alt="{{ r.name }} cover">
 <span style="color: var(--text); line-height: 1.25">{{ r.name }}</span>
 <span style="margin: 0; font-size: var(--fs-small); color: var(--text-3); line-height: 1.35">{{ r.why }}</span>
-<span style="display: flex; align-items: center; gap: var(--s2)"><sc-if value="{{ r.sale }}"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: 5px; background: #2F4A1A; color: #BEEE11; font: 500 12px var(--mono)">{{ r.off }}</span></sc-if><span style="font: 400 13px var(--mono); color: var(--text)">{{ r.price }}</span></span>
+<span style="display: flex; align-items: center; gap: var(--s2); min-height: 22px; margin-top: auto"><sc-if value="{{ r.sale }}"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: 5px; background: #2F4A1A; color: #BEEE11; font: 500 12px var(--mono)">{{ r.off }}</span></sc-if><span style="font: 400 13px var(--mono); color: var(--text)">{{ r.price }}</span></span>
 <button type="button" class="pb pb-sm {{ r.b.cls }}" data-k="{{ r.b.k }}" data-st="{{ r.b.st }}" onClick="{{ r.b.go }}" aria-label="{{ r.b.aria }}" style="{{ r.b.bg }}"><span class="pb-l">{{ r.b.label }}</span><span class="pb-s">{{ r.b.sub }}</span></button>
 </article>
 </sc-for>
@@ -370,7 +371,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 
 <section aria-labelledby="dq" style="grid-column: span 4; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 id="dq" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Discovery queue</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ dq.pos }}</span></div>
-<img src="{{ dq.img }}" alt="{{ dq.name }} art" class="cover" style="width: 100%; height: 180px; box-shadow: none">
+<img src="{{ dq.img }}" alt="{{ dq.name }} art" class="cover" style="width: 100%; flex: 1; min-height: 180px; box-shadow: none">
 <div style="display: flex; flex-direction: column; gap: var(--s1)"><span style="color: var(--text); font-size: 17px">{{ dq.name }}</span><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">{{ dq.why }}</span></div>
 <div class="act" style="margin-top: auto"><button type="button" class="ghost md" onClick="{{ dq.wish }}" aria-pressed="{{ dq.wished }}">{{ dq.wishLabel }}</button><button type="button" class="ghost md" onClick="{{ dq.next }}">Next in queue</button></div>
 </section>
@@ -403,8 +404,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <section aria-labelledby="pts" style="grid-column: span 3; background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: var(--r-xl); padding: var(--s5); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--s4); min-width: 0">
 <h2 id="pts" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Steam Points</h2>
 <p style="margin: 0; font-size: 56px; line-height: 1; font-weight: 300; color: var(--text); font-variant-numeric: tabular-nums">2,400</p>
-<p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">You earn 100 points for every $1 you spend. Spend them on profile items and stickers.</p>
-<button type="button" class="ghost" style="margin-top: auto; align-self: flex-start">Open Points Shop</button>
+<p style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">You earn 100 points for every $1 you spend.</p>
+<div tabindex="0" data-tip="*Animated avatar: Witcher medallion*|3,000 points · 600 to go|_About $6 of purchases_" style="margin-top: auto; display: flex; flex-direction: column; gap: var(--s2)"><span style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span>NEXT REWARD</span><span>2,400 / 3,000</span></span><span class="bar" style="height: 4px"><span style="width: 80%; background: var(--gold)"></span></span><span style="font-size: 13px; color: var(--text-2)">Animated avatar, 600 points to go</span></div>
+<button type="button" class="ghost md" style="align-self: flex-start">Open Points Shop</button>
 </section>
 
 </div>
@@ -421,15 +423,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <div class="row" style="display: flex; align-items: center; gap: var(--s3); padding: var(--s2)">
 <span aria-hidden="true" style="position: relative; width: 44px; height: 44px; flex: none"><img src="{{ f.img }}" alt="" class="thumb" style="width: 44px; height: 44px"><span style="position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 5px; background: var(--green); box-shadow: 0 0 0 2px #10151C"></span></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="color: var(--text)">{{ f.n }}</span><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">{{ f.s }}</span></span>
-<button type="button" class="pb  {{ f.b.cls }}" data-k="{{ f.b.k }}" data-st="{{ f.b.st }}" onClick="{{ f.b.go }}" aria-label="{{ f.b.aria }}" style="{{ f.b.bg }}"><span class="pb-l">{{ f.b.label }}</span><span class="pb-s">{{ f.b.sub }}</span></button>
-<button type="button" class="ico" aria-label="Message {{ f.n }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg></button>
+<button type="button" class="pb fixw {{ f.b.cls }}" data-k="{{ f.b.k }}" data-st="{{ f.b.st }}" onClick="{{ f.b.go }}" aria-label="{{ f.b.aria }}" style="{{ f.b.bg }}"><span class="pb-l">{{ f.b.label }}</span><span class="pb-s">{{ f.b.sub }}</span></button>
+<button type="button" class="ico" aria-label="Message {{ f.n }}" data-tip="Message {{ f.n }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg></button>
 </div>
 </sc-for>
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: var(--s2) var(--s2) 0; border-top: 1px solid rgba(255,255,255,.07)"><span style="margin: 0; font-size: var(--fs-small); color: var(--text-3)">21 offline · 2 away</span><button type="button" class="ghost">All friends</button></div>
 </section>
 
 <section aria-labelledby="live" style="grid-column: span 5; position: relative; border-radius: var(--r-xl); overflow: hidden; min-height: 300px; border: 1px solid var(--glass-line)">
 <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/library_hero.jpg" alt="Dota 2 broadcast preview" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,12,.15) 0%, rgba(7,9,12,.9) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,12,.7) 0%, rgba(7,9,12,0) 28%, rgba(7,9,12,.2) 50%, rgba(7,9,12,.92) 100%)"></div>
 <div style="position: absolute; top: var(--s5); left: var(--s5); right: var(--s5); display: flex; justify-content: space-between"><h2 id="live" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Broadcasting now</h2><span style="display: flex; align-items: center; gap: var(--s2); font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: var(--text)"><span style="width: 7px; height: 7px; border-radius: 4px; background: var(--orange)"></span>LIVE 1:42:10</span></div>
 <div style="position: absolute; left: var(--s5); right: var(--s5); bottom: var(--s5); display: flex; flex-direction: column; gap: var(--s3)">
 <p style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 300; color: var(--text)">jun is playing Dota 2</p>
@@ -462,7 +465,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <div class="row" style="display: flex; align-items: center; gap: var(--s3); padding: var(--s2)">
 <img src="{{ m.img }}" alt="" class="thumb" style="width: 40px; height: 40px">
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="color: var(--text)">{{ m.n }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">{{ m.g }} · {{ m.s }} SUBS</span></span>
-<button type="button" class="ghost" aria-pressed="{{ m.on }}" onClick="{{ m.flip }}">{{ m.label }}</button>
+<button type="button" class="ghost md fixw" aria-pressed="{{ m.on }}" onClick="{{ m.flip }}">{{ m.label }}</button>
 </div>
 </sc-for>
 </section>
@@ -478,7 +481,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 id="mk" style="margin: 0; display: flex; align-items: center; gap: var(--s2); font: 500 var(--fs-label)/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3)">Market watch</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">7 DAYS</span></div>
 <div><p style="margin: 0; color: var(--text)">AK-47 | Redline</p><p style="margin: var(--s1) 0 0; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FIELD-TESTED · COUNTER-STRIKE 2</p></div>
 <div style="display: flex; align-items: baseline; gap: var(--s3)"><span style="font-size: 44px; line-height: 1; font-weight: 300; color: var(--text); font-variant-numeric: tabular-nums">$38.12</span><span style="font: 400 13px var(--mono); color: var(--green)">▲ 6.4%</span></div>
-<svg viewBox="0 0 240 64" role="img" aria-label="Price over 7 days, rising from $35.80 to $38.12" style="width: 100%; height: 64px"><polyline points="0,48 34,44 68,50 102,38 136,40 170,26 204,30 240,14" fill="none" stroke="#66C0F4" stroke-width="2"></polyline><circle cx="240" cy="14" r="3" fill="#F2F5F7"></circle><line x1="0" y1="63" x2="240" y2="63" stroke="rgba(255,255,255,.12)"></line></svg>
+<div class="hlg" role="img" aria-label="Price over 7 days, rising from $35.80 to $38.12" style="position: relative; flex: 1; min-height: 72px">
+<svg viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><polyline points="4,48 42,44 80,50 118,38 156,40 194,26 236,14" fill="none" stroke="#66C0F4" stroke-width="2" vector-effect="non-scaling-stroke"></polyline><line x1="0" y1="63" x2="240" y2="63" stroke="rgba(255,255,255,.12)" vector-effect="non-scaling-stroke"></line></svg>
+<sc-for list="{{ mkt }}" as="p"><span class="hl" tabindex="0" data-tip="{{ p.tip }}" style="position: absolute; left: {{ p.x }}; top: {{ p.y }}; width: 24px; height: 24px; margin: -12px 0 0 -12px; display: flex; align-items: center; justify-content: center"><span style="width: 7px; height: 7px; border-radius: 4px; background: {{ p.c }}; box-shadow: 0 0 0 2px #10151C"></span></span></sc-for>
+</div>
 <div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span>LOW $35.80</span><span>2 IN YOUR INVENTORY</span></div>
 </section>
 
@@ -492,7 +498,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 
 </div>
 </div></template>
-<script src="ui.js?v=5a67af74"></script>
+<script src="ui.js?v=ad534ee7"></script>
 <script>
 {
 const S = {};
@@ -652,7 +658,7 @@ S.library = class extends DCLogic {
       dTabText: D ? ['', 'The store page for ' + D.name + ': price, reviews, system requirements.', 'Expansions and add-ons you own or can buy for ' + D.name + '.', 'Screenshots, artwork, videos and workshop items from players.', 'Forum threads about ' + D.name + ', newest first.', 'Player-written guides, sorted by rating.', 'Help with refunds, crashes and account issues for ' + D.name + '.'][S.dtab] : '',
       toOverview: () => this.setState({ dtab: 0 }),
       isHome: !D, isDetail: !!D,
-      hero: { open: () => this.open(R.name), glowCls: ['play', 'running', 'launching'].includes(R.st) ? 'g1' : 'off', name: R.name, img: R.img, where: R.where, prog: R.prog + '%', plab: R.plab.toUpperCase(), b: this.btn(R), note: R.st === 'running' ? 'IN GAME NOW' : 'CLOUD SAVE SYNCED · LAST SESSION ' + R.sess },
+      hero: { open: () => this.open(R.name), glowCls: ['play', 'running', 'launching'].includes(R.st) ? 'g1' : 'off', name: R.name, img: R.img, where: R.where, prog: R.prog + '%', plab: R.plab.toUpperCase(), b: this.btn(R), note: '', facts: [{ l: 'LAST PLAYED', v: R.st === 'running' ? 'Now' : ago(R.last) }, { l: 'LAST SESSION', v: R.sess === '—' ? '—' : R.sess.toLowerCase().replace('h ', ' h ').replace('m', ' m') }, { l: 'PLAY TIME', v: R.hours + ' h' }, { l: 'CLOUD SAVE', v: 'Synced' }] },
       quick: recent.map(x => ({ name: x.name, img: x.img, meta: x.st === 'update' ? 'Update needed before you play' : x.st === 'downloading' ? 'Downloading, ' + Math.round(x.pct) + '%' : ago(x.last) + ' · ' + x.hours + ' h', b: this.btn(x), swap: () => this.swap(x.name) })),
       pick: { name: pk.name, img: pk.img, why, meta, b: this.btn(pk), skip: () => this.setState({ pick: S.pick + 1 }) },
       friends: [
@@ -742,10 +748,12 @@ S.community = class extends DCLogic {
         { t: '3H', img: b('6118efe777ec394f5a539e2a9b5a391c'), who: 'theo_r', what: 'reviewed Counter-Strike 2', detail: 'Recommended, 310 hours on record', tag: 'REVIEW', tc: 'var(--blue)' },
         { t: '5H', img: b('ffe68c3909ab0fd22cafe1b2040d2e19'), who: 'theo_r', what: 'bought Kingdom Come: Deliverance II', detail: 'It is in your library too', tag: 'NEW', tc: 'var(--green)' }
       ],
-      mods: [['Custom Hero Chaos', 'DOTA 2', '2.1M', 'd131c340cd8d0e4a0d6df5bb380163dc'], ['Party Limit Begone', "BALDUR'S GATE 3", '96K', '6c65697aa16ffadb18ce84863ad82f69'], ['Aim Botz Training', 'COUNTER-STRIKE 2', '1.2M', '6118efe777ec394f5a539e2a9b5a391c']].map(([n, g, s, id]) => { const on = !!S.subs[n]; return { n, g, s, img: b(id), on, label: on ? 'Subscribed' : 'Subscribe', flip: () => this.setState({ subs: Object.assign({}, S.subs, { [n]: !on }) }) }; }),
+      mods: [['Custom Hero Chaos', 'DOTA 2', '2.1M', 'd131c340cd8d0e4a0d6df5bb380163dc'], ['Party Limit Begone', "BALDUR'S GATE 3", '96K', '6c65697aa16ffadb18ce84863ad82f69'], ['Aim Botz Training', 'COUNTER-STRIKE 2', '1.2M', '6118efe777ec394f5a539e2a9b5a391c'], ['HD Texture Pack', 'THE WITCHER 3', '640K', '6c4694250d9d3dd7b31edea7e4cab36f']].map(([n, g, s, id]) => { const on = !!S.subs[n]; return { n, g, s, img: b(id), on, label: on ? 'Subscribed' : 'Subscribe', flip: () => this.setState({ subs: Object.assign({}, S.subs, { [n]: !on }) }) }; }),
+      mkt: [[4, 48, 35.95, 'Sat, Nov 28'], [42, 44, 36.30, 'Sun, Nov 29'], [80, 50, 35.80, 'Mon, Nov 30'], [118, 38, 36.90, 'Tue, Dec 1'], [156, 40, 36.70, 'Wed, Dec 2'], [194, 26, 37.60, 'Thu, Dec 3'], [236, 14, 38.12, 'Today']].map(([x, y, v, d], i) => ({ x: (x / 240 * 100).toFixed(1) + '%', y: (y / 64 * 100).toFixed(1) + '%', c: i === 6 ? '#F2F5F7' : '#66C0F4', tip: '*' + d + '*|$' + v.toFixed(2) + (i ? ' · ' + (v >= [35.95, 36.30, 35.80, 36.90, 36.70, 37.60][i - 1] ? '▲' : '▼') + ' from the day before' : '') })),
       threads: [
         { t: 'Best order for Witcher 3 side quests?', g: 'THE WITCHER 3', r: 214, n: '2 NEW', nc: 'var(--blue)' },
         { t: 'Act 2 performance tips on Steam Deck', g: "BALDUR'S GATE 3", r: 88, n: '3 NEW', nc: 'var(--blue)' },
+        { t: 'Best perks for the new season?', g: 'MARVEL RIVALS', r: 342, n: '1 NEW', nc: 'var(--blue)' },
         { t: 'Patch notes discussion', g: 'COUNTER-STRIKE 2', r: 1204, n: 'READ', nc: 'var(--text-3)' }
       ],
       tabs: ['Friends', 'Your games', 'Popular'].map((label, i) => ({ label, on: i === t, pick: () => this.setState({ tab: i }) })),
