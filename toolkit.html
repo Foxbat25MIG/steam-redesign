@@ -152,7 +152,7 @@ const draw = () => {
   UI.morph(host, snap); label.textContent = 'STATE: ' + st.toUpperCase();
 };
 const next = () => {
-  if (st === 'install') { st = 'downloading'; pct = 0; timer = setInterval(() => { pct = Math.min(100, pct + 4); if (pct >= 100) { clearInterval(timer); st = 'play'; } draw(); }, 90); }
+  if (st === 'install') { st = 'downloading'; pct = 0; timer = setInterval(() => { pct = Math.min(100, pct + 4); if (pct >= 100) { clearInterval(timer); st = 'play'; draw(); return; } const b = host.querySelector('.pb'); b.style.background = 'linear-gradient(90deg,#2E5A78 ' + pct + '%,rgba(26,38,51,.8) ' + pct + '%)'; b.querySelector('.pb-s').textContent = pct + '%'; }, 90); }
   else if (st === 'play') { st = 'launching'; setTimeout(() => { st = 'running'; draw(); }, 1600); }
   else if (st === 'running') st = 'play';
   draw();
