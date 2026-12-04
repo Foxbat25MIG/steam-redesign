@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam button effects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Three ways to bring matveyan.com's corner-marker feel to rounded buttons. */
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#07090C;color:#C9D3DB;font:15px/1.5 Figtree,system-ui,sans-serif;position:relative;overflow-x:hidden}
+.amb{position:fixed;inset:-120px;background:url(art/6c65697aa16ffadb18ce84863ad82f69.jpg) center/cover;filter:blur(90px) saturate(170%);opacity:.55;z-index:0}
+.amb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.2),rgba(7,9,12,.75))}
+main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:48px 24px 64px}
+h1{margin:0 0 6px;font-size:34px;font-weight:300;color:#F2F5F7}
+.lede{margin:0 0 32px;color:#A3AFBA;max-width:640px}
+.mono{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#A3AFBA}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.cols{grid-template-columns:1fr}}
+.col{padding:24px;border-radius:20px;background:rgba(16,21,28,.52);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:22px}
+.col h2{margin:0;font-size:20px;font-weight:600;color:#F2F5F7}
+.col p{margin:-14px 0 0;font-size:13px;color:#A3AFBA}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+
+/* base buttons (same as the dashboard) */
+.b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;color:#F2F5F7;background:rgba(255,255,255,.08);transition:transform .15s ease,background-color .2s,box-shadow .2s}
+.b.xl{height:56px;padding:0 40px;font-size:18px;border-radius:14px}
+.b.play{background:#59BF40;color:#07090C}
+.b.inst{background:rgba(26,38,51,.8);color:#9FD6F8}
+.b.prog{background:linear-gradient(90deg,#2E5A78 48%,rgba(26,38,51,.8) 48%)}
+.b small{font-weight:500;opacity:.75}
+.b.ico{width:40px;padding:0}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:rgba(7,9,12,.5);gap:2px}
+.seg .b{height:32px;padding:0 12px;font-size:13px;font-weight:500;background:transparent;color:#A3AFBA;border-radius:7px}
+.seg .b.on{background:rgba(255,255,255,.14);color:#F2F5F7;font-weight:600}
+.b:active{transform:scale(.97)}
+.b:focus-visible{outline:2px solid #66C0F4;outline-offset:3px}
+
+/* A. Viewfinder brackets: four L-shaped corners just outside the button slide out on hover */
+.fa{box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.fa .c{position:absolute;width:8px;height:8px;border:0 solid rgba(242,245,247,.45);transition:all .2s ease;pointer-events:none}
+.fa .tl{top:-4px;left:-4px;border-top-width:1.5px;border-left-width:1.5px;border-top-left-radius:4px}
+.fa .tr{top:-4px;right:-4px;border-top-width:1.5px;border-right-width:1.5px;border-top-right-radius:4px}
+.fa .bl{bottom:-4px;left:-4px;border-bottom-width:1.5px;border-left-width:1.5px;border-bottom-left-radius:4px}
+.fa .br{bottom:-4px;right:-4px;border-bottom-width:1.5px;border-right-width:1.5px;border-bottom-right-radius:4px}
+.fa:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.fa:hover .c,.fa:focus-visible .c{border-color:#F2F5F7}
+.fa:hover .tl{top:-9px;left:-9px}.fa:hover .tr{top:-9px;right:-9px}.fa:hover .bl{bottom:-9px;left:-9px}.fa:hover .br{bottom:-9px;right:-9px}
+.fa:active .tl{top:-2px;left:-2px}.fa:active .tr{top:-2px;right:-2px}.fa:active .bl{bottom:-2px;left:-2px}.fa:active .br{bottom:-2px;right:-2px}
+.fa.play .c{border-color:rgba(89,191,64,.6)}.fa.play:hover .c{border-color:#8FE07A}
+.seg .fa .c{width:6px;height:6px}
+
+/* B. Crosshair corners: matveyan's + marks at the four corners, spreading out on hover */
+.fb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.fb .x{position:absolute;width:7px;height:7px;transition:all .2s ease;pointer-events:none;opacity:.55}
+.fb .x::before,.fb .x::after{content:'';position:absolute;background:#F2F5F7}
+.fb .x::before{left:3px;top:0;width:1px;height:7px}.fb .x::after{top:3px;left:0;width:7px;height:1px}
+.fb .tl{top:-3px;left:-3px}.fb .tr{top:-3px;right:-3px}.fb .bl{bottom:-3px;left:-3px}.fb .br{bottom:-3px;right:-3px}
+.fb:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.fb:hover .x,.fb:focus-visible .x{opacity:1}
+.fb:hover .tl{top:-8px;left:-8px}.fb:hover .tr{top:-8px;right:-8px}.fb:hover .bl{bottom:-8px;left:-8px}.fb:hover .br{bottom:-8px;right:-8px}
+.fb:active .x{opacity:1;transform:scale(.6)}
+
+/* C. Expanding ring: a thin outline grows out from the rounded edge and brightens */
+.fc{box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.fc::after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(242,245,247,0);transition:inset .25s ease,border-color .25s ease,border-radius .25s ease;pointer-events:none}
+.fc:hover::after,.fc:focus-visible::after{inset:-6px;border-color:rgba(242,245,247,.55);border-radius:calc(10px + 6px)}
+.fc.xl:hover::after{border-radius:20px}
+.fc.play:hover::after{border-color:rgba(143,224,122,.8)}
+.fc:active::after{inset:-2px}
+.fc.play{overflow:visible}
+.fc.play::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%) -150% 0/200% 100% no-repeat;transition:background-position .6s ease}
+.fc.play:hover::before{background-position:150% 0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.note{margin-top:28px;font-size:13px;color:#A3AFBA}
+</style>
+</head>
+<body>
+<div class="amb" aria-hidden="true"></div>
+<main>
+<span class="mono">Button study</span>
+<h1>Three ways to give our rounded buttons a feel</h1>
+<p class="lede">Hover, click and tab through each set. All three take their cue from matveyan.com: a faint outline at rest, a precise mark that moves on hover, and a quick snap when pressed.</p>
+
+<div class="cols">
+<section class="col" aria-labelledby="a">
+<h2 id="a">A · Viewfinder brackets</h2>
+<p>Four L-shaped corners frame the button and slide out on hover, like a camera locking focus.</p>
+<div class="row"><button class="b xl play fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Play</button></div>
+<div class="row"><button class="b inst fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Install <small>119 GB</small></button><button class="b prog fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Downloading <small>48%</small></button></div>
+<div class="row"><button class="b fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Join</button><button class="b ico fa" aria-label="Favorite"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>★</button></div>
+<div class="seg"><button class="b fa on"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Installed</button><button class="b fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Favorites</button><button class="b fa"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>Backlog</button></div>
+</section>
+
+<section class="col" aria-labelledby="bh">
+<h2 id="bh">B · Crosshair corners</h2>
+<p>matveyan's + marks, placed at the corners of the rounded button. They spread out and light up on hover.</p>
+<div class="row"><button class="b xl play fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Play</button></div>
+<div class="row"><button class="b inst fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Install <small>119 GB</small></button><button class="b prog fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Downloading <small>48%</small></button></div>
+<div class="row"><button class="b fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Join</button><button class="b ico fb" aria-label="Favorite"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>★</button></div>
+<div class="seg"><button class="b fb on"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Installed</button><button class="b fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Favorites</button><button class="b fb"><i class="x tl"></i><i class="x tr"></i><i class="x bl"></i><i class="x br"></i>Backlog</button></div>
+</section>
+
+<section class="col" aria-labelledby="c">
+<h2 id="c">C · Expanding ring</h2>
+<p>No marks. A thin ring grows out of the rounded edge; Play also gets a light sweep across it.</p>
+<div class="row"><button class="b xl play fc">Play</button></div>
+<div class="row"><button class="b inst fc">Install <small>119 GB</small></button><button class="b prog fc">Downloading <small>48%</small></button></div>
+<div class="row"><button class="b fc">Join</button><button class="b ico fc" aria-label="Favorite">★</button></div>
+<div class="seg"><button class="b fc on">Installed</button><button class="b fc">Favorites</button><button class="b fc">Backlog</button></div>
+</section>
+</div>
+<p class="note">Reference: matveyan.com buttons use a 1px outline at 10% white with + marks at each corner; on hover the outline goes to full white and the marks move 5px outward in 0.2 s.</p>
+</main>
+</body>
+</html>
