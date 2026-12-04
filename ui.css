@@ -161,6 +161,10 @@
 .menu{min-width:232px;display:flex;flex-direction:column;gap:2px}
 /* opening, after Call of Duty menus: a thin line draws across, the box opens from it, the edge flashes, items tick in one by one */
 @keyframes codOpen{0%{clip-path:inset(calc(50% - 1px) 50% calc(50% - 1px) 50% round 14px)}38%{clip-path:inset(calc(50% - 1px) 0 calc(50% - 1px) 0 round 14px)}100%{clip-path:inset(0 0 0 0 round 14px)}}
+/* closing is the opening in reverse: the box folds into a line, then the line shrinks to the centre */
+@keyframes codClose{0%{clip-path:inset(0 0 0 0 round 14px)}62%{clip-path:inset(calc(50% - 1px) 0 calc(50% - 1px) 0 round 14px)}100%{clip-path:inset(calc(50% - 1px) 50% calc(50% - 1px) 50% round 14px)}}
+.menu.closing,.panel.closing,.modal.closing{animation:codClose .26s cubic-bezier(.5,0,.75,.2) both!important;pointer-events:none}
+.menu.closing>*,.panel.closing>*{animation:none}
 @keyframes codItem{0%{opacity:0;transform:translateX(-6px)}55%{opacity:.5}70%{opacity:.25}100%{opacity:1;transform:none}}
 .menu>*,.panel>*,.modal-b>*{animation:codItem .3s ease-out both;animation-delay:calc(.14s + var(--n,0) * 22ms)}
 /* corner brackets on dialogs */
@@ -212,5 +216,5 @@
 @keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}@keyframes dash{from{stroke-dasharray:0 100}}@keyframes pop{from{opacity:0;transform:scale(.4)}}
 
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media (prefers-reduced-motion: reduce){.menu,.panel,.modal,.toast.on,.scrim,.menu>*,.panel>*,.modal-b>*{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.menu.closing,.panel.closing,.modal.closing,.menu,.panel,.modal,.toast.on,.scrim,.menu>*,.panel>*,.modal-b>*{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

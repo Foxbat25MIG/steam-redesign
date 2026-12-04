@@ -29,7 +29,9 @@
   // Menus and panels. UI.menu(anchor, items) builds a dropdown; UI.panel(anchor, el) opens a prebuilt panel.
   // items: { label, act, k (hint), dot (colour), checked, warn } or { sep: true } or { head: html } or { label, group: true }
   var open = null;
-  var close = function (refocus) { if (!open) return; var o = open; open = o.parent || null; if (o.prebuilt) o.el.hidden = true; else o.el.remove(); if (o.anchor) { o.anchor.setAttribute('aria-expanded', 'false'); if (refocus && o.anchor.isConnected) o.anchor.focus({ preventScroll: true }); } };
+  var calmNow = function () { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  var fold = function (el, done) { if (calmNow()) { done(); return; } el.classList.add('closing'); clearTimeout(el._ct); el._ct = setTimeout(function () { el.classList.remove('closing'); done(); }, 260); };
+  var close = function (refocus) { if (!open) return; var o = open; open = o.parent || null; if (o.prebuilt) fold(o.el, function () { o.el.hidden = true; }); else fold(o.el, function () { o.el.remove(); }); if (o.anchor) { o.anchor.setAttribute('aria-expanded', 'false'); if (refocus && o.anchor.isConnected) o.anchor.focus({ preventScroll: true }); } };
   var closeAll = function () { while (open) close(false); };
   var place = function (el, anchor, align) {
     var r = anchor.getBoundingClientRect(), w = el.offsetWidth, x = align === 'left' ? r.left : r.right - w;
@@ -75,7 +77,7 @@
   };
   UI.panel = function (anchor, el, align) {
     var again = open && open.anchor === anchor; closeAll(); if (again) return;
-    el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; [].forEach.call(el.children, function (c, i) { c.style.setProperty('--n', Math.min(i, 12)); }); place(el, anchor, align); open = { el: el, anchor: anchor, prebuilt: true }; anchor.setAttribute('aria-expanded', 'true');
+    clearTimeout(el._ct); el.classList.remove('closing'); el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; [].forEach.call(el.children, function (c, i) { c.style.setProperty('--n', Math.min(i, 12)); }); place(el, anchor, align); open = { el: el, anchor: anchor, prebuilt: true }; anchor.setAttribute('aria-expanded', 'true');
   };
   // Dialog: UI.modal({ title, html, actions: [{ label, primary, act }] }) returns { close, set }
   UI.modal = function (o) {
@@ -84,7 +86,7 @@
     var d = document.createElement('div'); d.className = 'modal'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
     s.appendChild(d); document.body.appendChild(s);
     var ctl = {
-      close: function () { s.classList.add('out'); setTimeout(function () { s.remove(); }, 200); document.removeEventListener('keydown', esc, true); if (back && back.focus) back.focus({ preventScroll: true }); },
+      close: function () { d.classList.add('closing'); setTimeout(function () { s.classList.add('out'); }, 120); setTimeout(function () { s.remove(); }, 300); document.removeEventListener('keydown', esc, true); if (back && back.focus) back.focus({ preventScroll: true }); },
       set: function (p) {
         d.style.animation = 'none'; void d.offsetWidth; d.style.animation = '';
         d.setAttribute('aria-label', p.title || '');
