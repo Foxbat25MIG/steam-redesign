@@ -7,24 +7,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#07090C;color:#C9D3DB;font-family:Figtree,system-ui,sans-serif}
+body{margin:0;background:#07090C;color:#C9D3DB;font-family:Figtree,system-ui,sans-serif;position:relative;overflow-x:hidden}
+#amb{position:absolute;left:0;right:0;top:0;height:1500px;z-index:0;pointer-events:none;overflow:hidden}
+#amb img{position:absolute;inset:-120px;width:calc(100% + 240px);height:calc(100% + 240px);object-fit:cover;filter:blur(90px) saturate(170%);opacity:.6;transition:opacity .5s}
+#amb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.15) 0%,rgba(7,9,12,.55) 55%,#07090C 100%)}
+#app{position:relative;z-index:1}
 a{color:#66C0F4}a:hover{color:#B3DFFF}
 button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid #66C0F4;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;height:56px;margin:12px 12px 12px;padding:0 10px 0 16px;border-radius:16px;background:rgba(18,22,28,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top{position:relative;z-index:5;display:flex;align-items:center;gap:16px;height:64px;margin:0 0 8px;padding:0 20px;background:rgba(10,13,18,.5);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.08)}
 .logo{display:flex}
-.tabs{display:flex;padding:3px;border-radius:12px;background:#07090C}
+.tabs{display:flex;padding:3px;border-radius:12px;background:rgba(7,9,12,.55)}
 .tabs a{display:inline-flex;align-items:center;height:34px;padding:0 18px;border-radius:9px;color:#8B98A5;text-decoration:none;font-size:14px;transition:background .2s,color .2s}
 .tabs a:hover{color:#F2F5F7}.tabs a[aria-current=page]{background:#F2F5F7;color:#07090C;font-weight:600}
-.search{flex:1;max-width:380px;display:flex;align-items:center;gap:10px;height:38px;padding:0 14px;border-radius:10px;background:#07090C;color:#8B98A5}
+.search{flex:1;max-width:380px;display:flex;align-items:center;gap:10px;height:38px;padding:0 14px;border-radius:10px;background:rgba(7,9,12,.55);color:#A3AFBA}
 .search input{flex:1;min-width:0;background:none;border:0;color:#F2F5F7;font:inherit;font-size:14px;outline:none}
 .right{margin-left:auto;display:flex;align-items:center;gap:6px}
 .hb{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:38px;height:38px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:#C9D3DB;font:inherit;font-size:13px;cursor:pointer;transition:background .15s}
-.hb:hover{background:#1F2630}
+.hb:hover{background:rgba(255,255,255,.1)}
 .badge{position:absolute;top:4px;right:4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#59BF40;color:#07090C;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .stack{display:flex}.stack img{width:22px;height:22px;border-radius:6px;object-fit:cover;box-shadow:0 0 0 2px #12161C;margin-left:-6px}.stack img:first-child{margin-left:0}
 .friends span:last-child{color:#59BF40}
-.acct{background:#07090C;color:#F2F5F7;padding:0 10px 0 4px}.av{width:30px;height:30px;border-radius:8px;background:#2A475E;box-shadow:inset 0 0 0 2px #59BF40}
+.acct{background:rgba(7,9,12,.55);color:#F2F5F7;padding:0 10px 0 4px}.av{width:30px;height:30px;border-radius:8px;background:#2A475E;box-shadow:inset 0 0 0 2px #59BF40}
 .ring{width:18px;height:18px;border-radius:50%}
 #dlBtn{color:#9FD6F8;font-family:'JetBrains Mono',monospace;font-size:12px}
 .dlwrap{position:relative}
@@ -39,40 +43,53 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 @keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.pb{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .12s ease,filter .15s ease,background-color .2s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden}
+.hero-cover{width:210px;height:280px;border-radius:16px;object-fit:cover;flex:none;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:opacity .25s}
+.pb{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .12s ease,filter .15s ease}
 .pb:hover{filter:brightness(1.12)}.pb:active{transform:scale(.97)}
-.pb-xl{height:56px;padding:0 36px;font-size:18px;border-radius:14px}
-.pb-sm{height:34px;padding:0 12px;font-size:13px;min-width:96px}
-.pb-fill{flex:1}
-.pb-s{font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}
-.pb-s:empty{display:none}
-.pb-green{background:#59BF40;color:#07090C;box-shadow:0 6px 20px rgba(89,191,64,.25)}
-.pb-blue{background:#1A2633;color:#9FD6F8;box-shadow:inset 0 0 0 1px #2E5A78}
+.pb-xl{height:56px;padding:0 40px;font-size:18px;border-radius:14px}
+.pb-sm{height:34px;padding:0 12px;font-size:13px;min-width:92px}
+.pb-wide{width:100%}
+.pb-s{font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}.pb-s:empty{display:none}
+.pb-green{background:#59BF40;color:#07090C;box-shadow:0 6px 20px rgba(89,191,64,.28)}
+.pb-blue{background:rgba(26,38,51,.8);color:#9FD6F8;box-shadow:inset 0 0 0 1px #2E5A78}
 .pb-prog{color:#F2F5F7}
-.pb-run{background:transparent;color:#59BF40;box-shadow:inset 0 0 0 1px #59BF40}
+.pb-run{background:rgba(7,9,12,.4);color:#59BF40;box-shadow:inset 0 0 0 1px #59BF40}
 .pb-wait{opacity:.85;cursor:progress}
 .pb-wait .pb-l::after{content:'';display:inline-block;width:12px;height:12px;margin-left:8px;border:2px solid #07090C;border-right-color:transparent;border-radius:50%;vertical-align:-1px;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.ghost{height:34px;padding:0 14px;border:0;border-radius:10px;background:#1F2630;color:#F2F5F7;font:inherit;font-size:13px;cursor:pointer;transition:background .15s}.ghost:hover{background:#2A3440}
-.row{transition:background .15s}.row:hover{background:#1A1F27}
-.seg{display:flex;padding:3px;border-radius:10px;background:#07090C}
-.seg button{height:32px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:#8B98A5;font:inherit;font-size:13px;cursor:pointer}
-.seg button[aria-selected=true],.seg button[aria-pressed=true]{background:#2A3440;color:#F2F5F7;font-weight:600}
+.ghost{height:34px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:#F2F5F7;font:inherit;font-size:13px;cursor:pointer;transition:background .15s}.ghost:hover{background:rgba(255,255,255,.14)}
+.row{transition:background .15s}.row:hover{background:rgba(255,255,255,.06)}
+.swap{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:8px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer}
+.seg{display:flex;padding:3px;border-radius:10px;background:rgba(7,9,12,.5)}
+.seg button{height:32px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:#A3AFBA;font:inherit;font-size:13px;cursor:pointer}
+.seg button[aria-selected=true],.seg button[aria-pressed=true]{background:rgba(255,255,255,.14);color:#F2F5F7;font-weight:600}
 .card{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#1A1F27;outline:none;transition:transform .2s ease,box-shadow .2s ease}
-.card-img{width:100%;height:100%;object-fit:cover;transition:filter .2s ease,transform .3s ease}
+.card-img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
 .card .dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:4px;box-shadow:0 0 0 2px rgba(7,9,12,.6)}
 .card-name{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(180deg,rgba(7,9,12,0),rgba(7,9,12,.9));font-size:13px;color:#F2F5F7;line-height:1.25;transition:opacity .2s}
-.card-more{position:absolute;left:0;right:0;bottom:0;padding:12px;display:flex;flex-direction:column;gap:10px;background:rgba(14,18,24,.94);transform:translateY(100%);transition:transform .22s ease}
-.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 1px #2E5A78}
+.card-more{position:absolute;inset:auto 0 0 0;padding:12px;display:flex;flex-direction:column;gap:9px;background:rgba(12,16,22,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateY(100%);transition:transform .22s ease}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 1px rgba(102,192,244,.5)}
 .card:hover .card-more,.card:focus-within .card-more{transform:none}
 .card:hover .card-name,.card:focus-within .card-name{opacity:0}
 .card:hover .card-img,.card:focus-within .card-img{transform:scale(1.04)}
-.ico{width:34px;height:34px;flex:none;border:0;border-radius:10px;background:#1F2630;color:#C9D3DB;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.ico:hover{background:#2A3440;color:#F2F5F7}
+.ico{flex:1;height:32px;border:0;border-radius:9px;background:rgba(255,255,255,.08);color:#C9D3DB;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.ico:hover{background:rgba(255,255,255,.16);color:#F2F5F7}
 .ico[aria-pressed=true]{color:#FFC82C}
-.trow{border-top:1px solid #1F2630;transition:background .15s}.trow:hover{background:#1A1F27}
+.lrow{display:grid;grid-template-columns:minmax(220px,2.2fr) 1fr 1.2fr 1fr .8fr 150px;align-items:center}.lrow>*{padding:8px 12px}
+.trow{border-top:1px solid rgba(255,255,255,.07);transition:background .15s}.trow:hover{background:rgba(255,255,255,.05)}
+.mini{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:14px;background:rgba(255,255,255,.04)}
+.mini-l{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#A3AFBA}
+.pre .ga{width:0!important}.pre .gr{transform:scaleY(0)}.pre .gd{stroke-dasharray:0 100}.pre .gh{opacity:0}
+.go .ga{animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+.go .gr{transform-origin:bottom;animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+.go .gd{animation:dash 1.4s cubic-bezier(.2,.7,.2,1) both}
+.go .gh{animation:pop .35s ease both;animation-delay:var(--d)}
+.gr{transform-origin:bottom}
+@keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}@keyframes dash{from{stroke-dasharray:0 100}}@keyframes pop{from{opacity:0;transform:scale(.4)}}
 </style>
 </head>
 <body>
+<div id="amb" aria-hidden="true"><img id="ambImg" alt="" src="art/6c4694250d9d3dd7b31edea7e4cab36f.jpg"></div>
 <header class="top">
 <span class="logo"><svg role="img" aria-label="Steam" width="24" height="24" viewBox="0 0 24 24" fill="#F2F5F7"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"></path></svg></span>
 <nav aria-label="Main" class="tabs"><a href="#store" data-tab="store">Store</a><a href="#library" data-tab="library">Library</a><a href="#community" data-tab="community">Community</a></nav>
@@ -87,137 +104,164 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 </div>
 </header>
 <div id="app"></div>
-<template id="t-library"><div style="min-height: 1700px; background: #07090C; color: #C9D3DB; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 0 12px 24px; box-sizing: border-box">
-<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px">
+<template id="t-library"><div style="position: relative; color: #C9D3DB; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 4px 20px 28px; box-sizing: border-box">
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px">
 
-<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 16px 4px 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #66C0F4">01</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Ready to play</h2><p style="margin: 0; font-size: 13px; color: #8B98A5">Pick up where you left off. Every button shows if the game is ready.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR EVERYONE</span></div>
+<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 20px 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #66C0F4">01</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Ready to play</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">Pick up where you left off. Every button shows if the game is ready.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR EVERYONE</span></div>
 
-<section aria-labelledby="cont" style="grid-column: span 8; position: relative; border-radius: 20px; overflow: hidden; min-height: 360px; background: #12161C">
-<img src="art/6c4694250d9d3dd7b31edea7e4cab36f.jpg" alt="The Witcher 3: Wild Hunt key art" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,9,12,.92) 0%, rgba(7,9,12,.6) 40%, rgba(7,9,12,0) 70%)"></div>
-<div style="position: absolute; inset: 0; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; max-width: 460px">
-<h2 id="cont" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5">Resume</h2>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 300; color: #F2F5F7">The Witcher 3</p>
-<p style="margin: 0; color: #C9D3DB">You stopped in Novigrad, on “A Matter of Life and Death”. Main story 62% done.</p>
-<span aria-hidden="true" style="display: block; height: 3px; border-radius: 2px; background: rgba(242,245,247,.18); max-width: 320px"><span style="display: block; width: 62%; height: 3px; border-radius: 2px; background: #66C0F4"></span></span>
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" class="pb pb-xl {{ hero.b.cls }}" onClick="{{ hero.b.go }}" aria-label="{{ hero.b.aria }}" style="{{ hero.b.bg }}"><span class="pb-l">{{ hero.b.label }}</span><span class="pb-s">{{ hero.b.sub }}</span></button><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB">{{ hero.note }}</span></div>
-</div>
+<section aria-labelledby="cont" style="grid-column: span 8; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0; flex-direction: row; gap: 28px; padding: 24px">
+<img src="{{ hero.img }}" alt="{{ hero.name }} cover" class="hero-cover">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 id="cont" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Resume</h2>
+<p class="hero-title" style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 300; color: #F2F5F7">{{ hero.name }}</p>
+<p style="margin: 0; color: #DCE3E9; max-width: 460px">{{ hero.where }}</p>
+<div style="max-width: 380px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB"><span>{{ hero.plab }}</span><span>{{ hero.prog }}</span></div><span style="display: block; height: 4px; border-radius: 2px; background: rgba(242,245,247,.16)"><span class="hero-bar" style="display: block; height: 4px; border-radius: 2px; background: #66C0F4; width: {{ hero.prog }}"></span></span></div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="button" class="pb pb-xl {{ hero.b.cls }}" onClick="{{ hero.b.go }}" aria-label="{{ hero.b.aria }}" style="{{ hero.b.bg }}"><span class="pb-l">{{ hero.b.label }}</span><span class="pb-s">{{ hero.b.sub }}</span></button><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB">{{ hero.note }}</span></div>
 </div>
 </section>
 
-<section aria-labelledby="jump" style="grid-column: span 4; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0; gap: 4px">
-<h2 id="jump" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5; margin-bottom: 8px">Jump back in</h2>
+<section aria-labelledby="jump" style="grid-column: span 4; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0; gap: 6px">
+<h2 id="jump" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA; margin-bottom: 6px">Jump back in</h2>
 <sc-for list="{{ quick }}" as="q">
-<div class="row" style="display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-radius: 12px">
+<div class="row" style="display: flex; align-items: center; gap: 8px; border-radius: 14px">
+<button type="button" class="swap" onClick="{{ q.swap }}" aria-label="Show {{ q.name }} in Resume">
 <img src="{{ q.img }}" alt="" style="width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex: none">
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="color: #F2F5F7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ q.name }}</span><span style="font-size: 13px; color: #8B98A5">{{ q.meta }}</span></div>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; text-align: left"><span style="color: #F2F5F7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ q.name }}</span><span style="font-size: 13px; color: #A3AFBA">{{ q.meta }}</span></span>
+</button>
 <button type="button" class="pb pb-sm {{ q.b.cls }}" onClick="{{ q.b.go }}" aria-label="{{ q.b.aria }}" style="{{ q.b.bg }}"><span class="pb-l">{{ q.b.label }}</span><span class="pb-s">{{ q.b.sub }}</span></button>
 </div>
 </sc-for>
-<p style="margin: 8px 8px 0; font-size: 13px; color: #8B98A5">Updates are flagged here before you press Play, not after.</p>
+<p style="margin: 6px 8px 0; font-size: 13px; color: #A3AFBA">Click a game to see it in Resume. Updates show here before you press Play.</p>
 </section>
 
-<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 16px 4px 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #66C0F4">02</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Up next</h2><p style="margin: 0; font-size: 13px; color: #8B98A5">When you are not sure what to play.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR EVERYONE</span></div>
+<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 20px 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #66C0F4">02</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Up next</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">When you are not sure what to play.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR EVERYONE</span></div>
 
-<section aria-labelledby="bk" style="grid-column: span 6; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0; flex-direction: row; align-items: stretch; gap: 20px">
-<img src="art/56a07b1bd0a0af49da4c2c1a15e8df1e.jpg" alt="Red Dead Redemption 2 cover" style="width: 150px; border-radius: 14px; object-fit: cover; flex: none">
+<section aria-labelledby="bk" style="grid-column: span 6; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0; flex-direction: row; align-items: stretch; gap: 20px">
+<img src="{{ pick.img }}" alt="{{ pick.name }} cover" style="width: 150px; border-radius: 14px; object-fit: cover; flex: none">
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<h2 id="bk" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5">From your backlog</h2>
-<p style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 300; color: #F2F5F7">Red Dead Redemption 2</p>
-<ul style="margin: 0; padding: 0 0 0 16px; font-size: 14px; color: #C9D3DB; display: flex; flex-direction: column; gap: 2px">
-<li>Open world and story-led, like The Witcher 3</li><li>You own it and played 4 hours in 2023</li><li>mira.k finished it last month</li></ul>
-<div style="margin-top: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><button type="button" class="pb {{ pick.b.cls }}" onClick="{{ pick.b.go }}" aria-label="{{ pick.b.aria }}" style="{{ pick.b.bg }}"><span class="pb-l">{{ pick.b.label }}</span><span class="pb-s">{{ pick.b.sub }}</span></button><button type="button" class="ghost" onClick="{{ pick.skip }}">Show another</button></div>
+<h2 id="bk" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">From your backlog</h2>
+<p style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 300; color: #F2F5F7">{{ pick.name }}</p>
+<ul style="margin: 0; padding: 0 0 0 16px; font-size: 14px; color: #DCE3E9; display: flex; flex-direction: column; gap: 2px"><sc-for list="{{ pick.why }}" as="w"><li>{{ w }}</li></sc-for></ul>
+<div style="margin-top: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><button type="button" class="pb  {{ pick.b.cls }}" onClick="{{ pick.b.go }}" aria-label="{{ pick.b.aria }}" style="{{ pick.b.bg }}"><span class="pb-l">{{ pick.b.label }}</span><span class="pb-s">{{ pick.b.sub }}</span></button><button type="button" class="ghost" onClick="{{ pick.skip }}">Show another</button></div>
 </div>
 </section>
 
-<section aria-labelledby="fr" style="grid-column: span 6; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="fr" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5">Friends playing now</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #59BF40">3 ONLINE</span></div>
+<section aria-labelledby="fr" style="grid-column: span 6; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="fr" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Friends playing now</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #59BF40">3 ONLINE</span></div>
 <sc-for list="{{ friends }}" as="f">
 <div class="row" style="display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 12px">
-<span aria-hidden="true" style="position: relative; width: 40px; height: 40px; flex: none"><img src="{{ f.img }}" alt="" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover"><span style="position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 5px; background: #59BF40; box-shadow: 0 0 0 2px #12161C"></span></span>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="color: #F2F5F7">{{ f.n }}</span><span style="font-size: 13px; color: #8B98A5">{{ f.s }}</span></div>
-<button type="button" class="ghost" onClick="{{ f.go }}" aria-label="{{ f.act }} {{ f.n }}">{{ f.act }}</button>
+<span aria-hidden="true" style="position: relative; width: 40px; height: 40px; flex: none"><img src="{{ f.img }}" alt="" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover"><span style="position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 5px; background: #59BF40; box-shadow: 0 0 0 2px #10151C"></span></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="color: #F2F5F7">{{ f.n }}</span><span style="font-size: 13px; color: #A3AFBA">{{ f.s }}</span></div>
+<button type="button" class="ghost" aria-label="{{ f.act }} {{ f.n }}">{{ f.act }}</button>
 </div>
 </sc-for>
 </section>
 
-<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 16px 4px 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #66C0F4">03</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Your library</h2><p style="margin: 0; font-size: 13px; color: #8B98A5">Sort, filter and manage every game you own.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR THE HEAVY GAMER</span></div>
+<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 20px 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #66C0F4">03</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Your library</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">Sort, filter and manage every game you own.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR THE HEAVY GAMER</span></div>
 
-<section aria-labelledby="lib" style="grid-column: 1 / -1; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<section aria-labelledby="lib" style="grid-column: 1 / -1; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
-<h2 id="lib" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Your library</h2>
-<div role="tablist" aria-label="Collection" class="seg">
-<sc-for list="{{ tabs }}" as="t"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
-</div>
-<div role="group" aria-label="Sort by" class="seg">
-<sc-for list="{{ sorts }}" as="s"><button type="button" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.label }}</button></sc-for>
-</div>
-<div role="group" aria-label="View as" class="seg" style="margin-left: auto">
-<button type="button" aria-pressed="{{ isGrid }}" onClick="{{ setGrid }}">Grid</button><button type="button" aria-pressed="{{ isList }}" onClick="{{ setList }}">List</button>
-</div>
+<h2 id="lib" class="sr">Your library</h2>
+<div role="tablist" aria-label="Collection" class="seg"><sc-for list="{{ tabs }}" as="t"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+<div role="group" aria-label="Sort by" class="seg"><sc-for list="{{ sorts }}" as="s"><button type="button" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{ s.label }}</button></sc-for></div>
+<div role="group" aria-label="View as" class="seg" style="margin-left: auto"><button type="button" aria-pressed="{{ isGrid }}" onClick="{{ setGrid }}">Grid</button><button type="button" aria-pressed="{{ isList }}" onClick="{{ setList }}">List</button></div>
 </div>
 <sc-if value="{{ isGrid }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px">
 <sc-for list="{{ games }}" as="g">
 <article class="card" tabindex="0" aria-label="{{ g.name }}, {{ g.state }}">
-<img src="{{ g.img }}" alt="" class="card-img">
-<span class="dot" style="background: {{ g.dot }}"></span>
+<img src="{{ g.img }}" alt="" class="card-img"><span class="dot" style="background: {{ g.dot }}"></span>
 <div class="card-name">{{ g.name }}</div>
 <div class="card-more">
 <div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB"><span>{{ g.hours }}</span><span>{{ g.last }}</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px; color: #C9D3DB"><span>Achievements</span><span>{{ g.ach }}</span></div><span style="display: block; height: 3px; border-radius: 2px; background: #2A3440"><span style="display: block; height: 3px; border-radius: 2px; background: #66C0F4; width: {{ g.achw }}"></span></span></div>
-<div style="display: flex; gap: 6px"><button type="button" class="pb pb-sm pb-fill {{ g.b.cls }}" onClick="{{ g.b.go }}" aria-label="{{ g.b.aria }}" style="{{ g.b.bg }}"><span class="pb-l">{{ g.b.label }}</span><span class="pb-s">{{ g.b.sub }}</span></button><button type="button" class="ico" aria-label="{{ g.favLabel }}" aria-pressed="{{ g.fav }}" onClick="{{ g.toggleFav }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{ g.favFill }}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg></button><button type="button" class="ico" aria-label="Properties for {{ g.name }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></button></div>
+<button type="button" class="pb pb-sm pb-wide {{ g.b.cls }}" onClick="{{ g.b.go }}" aria-label="{{ g.b.aria }}" style="{{ g.b.bg }}"><span class="pb-l">{{ g.b.label }}</span><span class="pb-s">{{ g.b.sub }}</span></button>
+<div style="display: flex; gap: 6px"><button type="button" class="ico" aria-label="{{ g.favLabel }}" aria-pressed="{{ g.fav }}" onClick="{{ g.toggleFav }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{ g.favFill }}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg></button><button type="button" class="ico" aria-label="Show {{ g.name }} in Resume" onClick="{{ g.swap }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button><button type="button" class="ico" aria-label="Properties for {{ g.name }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></button></div>
 </div>
 </article>
 </sc-for>
 </div>
 </sc-if>
 <sc-if value="{{ isList }}">
-<div style="overflow-x: auto">
-<div role="table" aria-label="Your games" style="min-width: 760px; font-size: 14px">
-<div role="row" style="display: grid; grid-template-columns: minmax(220px, 2.2fr) 1fr 1.2fr 1fr 0.8fr 150px; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span role="columnheader" style="padding: 10px 12px">NAME</span><span role="columnheader" style="padding: 10px 12px">PLAY TIME</span><span role="columnheader" style="padding: 10px 12px">LAST PLAYED</span><span role="columnheader" style="padding: 10px 12px">ACHIEVEMENTS</span><span role="columnheader" style="padding: 10px 12px">SIZE</span><span role="columnheader" style="padding: 10px 12px; text-align: right">STATUS</span></div>
-<sc-for list="{{ games }}" as="g">
-<div role="row" class="trow" style="display: grid; grid-template-columns: minmax(220px, 2.2fr) 1fr 1.2fr 1fr 0.8fr 150px; align-items: center"><span role="cell" style="padding: 8px 12px; display: flex; align-items: center; gap: 12px; color: #F2F5F7"><img src="{{ g.img }}" alt="" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover">{{ g.name }}</span><span role="cell" style="padding: 8px 12px; font-variant-numeric: tabular-nums">{{ g.hours }}</span><span role="cell" style="padding: 8px 12px">{{ g.last }}</span><span role="cell" style="padding: 8px 12px; font-variant-numeric: tabular-nums">{{ g.ach }}</span><span role="cell" style="padding: 8px 12px; font-variant-numeric: tabular-nums">{{ g.size }}</span><span role="cell" style="padding: 8px 12px; text-align: right"><button type="button" class="pb pb-sm {{ g.b.cls }}" onClick="{{ g.b.go }}" aria-label="{{ g.b.aria }}" style="{{ g.b.bg }}"><span class="pb-l">{{ g.b.label }}</span><span class="pb-s">{{ g.b.sub }}</span></button></span></div>
-</sc-for>
-</div>
-</div>
+<div style="overflow-x: auto"><div role="table" aria-label="Your games" style="min-width: 760px; font-size: 14px">
+<div role="row" class="lrow" style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span role="columnheader">NAME</span><span role="columnheader">PLAY TIME</span><span role="columnheader">LAST PLAYED</span><span role="columnheader">ACHIEVEMENTS</span><span role="columnheader">SIZE</span><span role="columnheader" style="text-align: right">STATUS</span></div>
+<sc-for list="{{ games }}" as="g"><div role="row" class="lrow trow"><span role="cell" style="display: flex; align-items: center; gap: 12px; color: #F2F5F7"><img src="{{ g.img }}" alt="" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover">{{ g.name }}</span><span role="cell">{{ g.hours }}</span><span role="cell">{{ g.last }}</span><span role="cell">{{ g.ach }}</span><span role="cell">{{ g.size }}</span><span role="cell" style="text-align: right"><button type="button" class="pb pb-sm {{ g.b.cls }}" onClick="{{ g.b.go }}" aria-label="{{ g.b.aria }}" style="{{ g.b.bg }}"><span class="pb-l">{{ g.b.label }}</span><span class="pb-s">{{ g.b.sub }}</span></button></span></div></sc-for>
+</div></div>
 </sc-if>
 </section>
 
-<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 16px 4px 0">
-<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #66C0F4">04</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Your stats</h2><p style="margin: 0; font-size: 13px; color: #8B98A5">How, what and when you play.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR THE HEAVY GAMER</span></div>
+<div style="grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; padding: 20px 0 0">
+<span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #66C0F4">04</span><h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; color: #F2F5F7">Your stats</h2><p style="margin: 0; font-size: 13px; color: #A3AFBA">How, what and when you play.</p><span style="margin-left: auto; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">FOR THE HEAVY GAMER</span></div>
 
-<section aria-labelledby="time" style="grid-column: span 3; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<h2 id="time" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5">Time played</h2>
-<p style="margin: 0; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; font-size: 64px; margin-top: 8px">2,184</p>
-<p style="margin: 0; font-size: 13px; color: #8B98A5; margin-top: -8px">hours since 2016</p>
-<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{ genres }}" as="g"><div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 88px">{{ g.n }}</span><span style="flex: 1; height: 4px; border-radius: 2px; background: #1F2630"><span style="display: block; height: 4px; border-radius: 2px; background: {{ g.c }}; width: {{ g.w }}"></span></span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; width: 32px; text-align: right">{{ g.p }}</span></div></sc-for>
+<div id="stats" class="{{ phase }}" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px">
+
+<section aria-labelledby="wk" style="grid-column: span 6; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="wk" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">This week</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">NOV 28 – DEC 4</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div class="mini"><span class="mini-l">Most played</span><div style="display: flex; align-items: center; gap: 10px"><img src="art/6c65697aa16ffadb18ce84863ad82f69.jpg" alt="" style="width: 40px; height: 40px; border-radius: 9px; object-fit: cover"><span style="display: flex; flex-direction: column; line-height: 1.25"><span style="color: #F2F5F7">Baldur's Gate 3</span><span style="font-size: 13px; color: #A3AFBA"><span data-count="7.5" data-dec="1">7.5</span> hours</span></span></div></div>
+<div class="mini"><span class="mini-l">Time played</span><p style="margin: 0; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; font-size: 40px"><span data-count="12.4" data-dec="1">12.4</span><span style="font-size: 16px; color: #A3AFBA"> h</span></p><span style="font-size: 13px; color: #59BF40">▲ 18% on last week</span></div>
+<div class="mini"><span class="mini-l">Achievements earned</span><p style="margin: 0; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; font-size: 40px" data-count="9">9</p><span style="font-size: 13px; color: #A3AFBA">across 3 games</span></div>
+<div class="mini"><span class="mini-l">Rarest unlock</span><span style="color: #F2F5F7">Foehammer</span><span style="font-size: 13px; color: #A3AFBA">Baldur's Gate 3 · <span style="color: #FFC82C">4.1% of players</span></span></div>
 </div>
 </section>
 
-<section aria-labelledby="near" style="grid-column: span 4; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<h2 id="near" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5">Closest to 100%</h2>
-<sc-for list="{{ near }}" as="n">
-<div style="display: flex; align-items: center; gap: 12px"><img src="{{ n.img }}" alt="" style="width: 40px; height: 40px; border-radius: 9px; object-fit: cover"><div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between"><span style="color: #F2F5F7">{{ n.name }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB">{{ n.p }}</span></div><span style="height: 4px; border-radius: 2px; background: #1F2630"><span style="display: block; height: 4px; border-radius: 2px; background: #FFC82C; width: {{ n.p }}"></span></span><span style="font-size: 12px; color: #8B98A5">{{ n.left }}</span></div></div>
-</sc-for>
+<section aria-labelledby="lvl" style="grid-column: span 3; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0; align-items: center; text-align: center">
+<h2 id="lvl" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA; align-self: flex-start">Steam level</h2>
+<div style="position: relative; width: 132px; height: 132px">
+<svg viewBox="0 0 120 120" width="132" height="132" aria-hidden="true" style="transform: rotate(-90deg)"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"></circle><circle class="gd" cx="60" cy="60" r="52" fill="none" stroke="#66C0F4" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="83 100"></circle></svg>
+<span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="margin: 0; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; font-size: 44px" data-count="42">42</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">LEVEL</span></span>
+</div>
+<p style="margin: 0; font-size: 13px; color: #DCE3E9"><span data-count="1240">1,240</span> / 1,500 XP to level 43</p>
+<p style="margin: -10px 0 0; font-size: 13px; color: #A3AFBA">+120 XP this week · 18 badges</p>
 </section>
 
-<section aria-labelledby="act" style="grid-column: span 5; background: #12161C; border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="act" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #8B98A5">Last 20 weeks</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">MOST ACTIVE: SATURDAYS</span></div>
-<div role="img" aria-label="Daily play heatmap for the last 20 weeks, busiest on weekends" style="display: grid; grid-template-rows: repeat(7, 13px); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px">
-<sc-for list="{{ heat }}" as="h"><span style="display: block; border-radius: 3px; background: {{ h }}"></span></sc-for>
+<section aria-labelledby="cmp" style="grid-column: span 3; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<h2 id="cmp" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Completion</h2>
+<div style="display: flex; align-items: center; gap: 16px">
+<div style="position: relative; width: 104px; height: 104px; flex: none">
+<svg viewBox="0 0 120 120" width="104" height="104" role="img" aria-label="146 games: 61 in progress, 23 finished, 7 at 100 percent, 55 never launched" style="transform: rotate(-90deg)">
+<circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="14"></circle>
+<sc-for list="{{ donut }}" as="d"><circle class="gd" cx="60" cy="60" r="48" fill="none" stroke="{{ d.c }}" stroke-width="14" pathLength="100" stroke-dasharray="{{ d.dash }}" stroke-dashoffset="{{ d.off }}"></circle></sc-for>
+</svg>
+<span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="margin: 0; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; font-size: 28px" data-count="146">146</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">GAMES</span></span>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; flex: 1">
+<sc-for list="{{ donut }}" as="d"><li style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{ d.c }}"></span><span style="flex: 1">{{ d.n }}</span><span style="color: #F2F5F7; font-variant-numeric: tabular-nums">{{ d.v }}</span></li></sc-for>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="time" style="grid-column: span 4; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="time" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Time played</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">SINCE 2016</span></div>
+<p style="margin: 0; font-weight: 300; color: #F2F5F7; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; font-size: 56px"><span data-count="2184">2,184</span><span style="font-size: 18px; color: #A3AFBA"> h</span></p>
+<div role="img" aria-label="Hours per year from 2016 to 2026, peaking at 290 in 2020" style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; align-items: end; height: 86px">
+<sc-for list="{{ years }}" as="y"><span class="gr" style="display: block; border-radius: 4px 4px 1px 1px; background: {{ y.c }}; height: {{ y.h }}; --d: {{ y.d }}"></span></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span>2016</span><span>2020</span><span>2026</span></div>
+</section>
+
+<section aria-labelledby="gen" style="grid-column: span 4; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<h2 id="gen" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Play time by genre</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ genres }}" as="g"><div style="display: flex; flex-direction: column; gap: 5px"><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #F2F5F7">{{ g.n }}</span><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97; color: #C9D3DB">{{ g.h }} H · {{ g.p }}</span></div><span style="display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.07)"><span class="ga" style="display: block; height: 6px; border-radius: 3px; background: {{ g.c }}; width: {{ g.w }}; --d: {{ g.d }}"></span></span></div></sc-for>
+</div>
+</section>
+
+<section aria-labelledby="act" style="grid-column: span 4; background: rgba(16,21,28,.52); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 id="act" style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: JetBrains Mono, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #A3AFBA">Last 20 weeks</h2><span style="font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97">BUSIEST: SATURDAY</span></div>
+<div role="img" aria-label="Daily play heatmap for the last 20 weeks, busiest on weekends" style="display: grid; grid-template-rows: repeat(7, 12px); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px">
+<sc-for list="{{ heat }}" as="h"><span class="gh" style="display: block; border-radius: 3px; background: {{ h.c }}; --d: {{ h.d }}"></span></sc-for>
 </div>
 <div style="display: flex; justify-content: space-between; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span></div>
 </section>
+</div>
 
 </div>
 </div></template>
-<template id="t-store"><div style="min-height: 1200px; background: #07090C; color: #C9D3DB; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 0 12px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<template id="t-store"><div style="min-height: 1200px; background: #07090C; color: #C9D3DB; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 4px 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 
 <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px">
 
@@ -314,7 +358,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.card:focus-visible{out
 </div>
 <footer style="display: flex; justify-content: space-between; padding: 0 8px; font-family: JetBrains Mono, monospace; font-size: 11px; color: #7E8B97"><span>STORE · PRICES IN USD</span><span>NEXT SALE IN 9 DAYS</span></footer>
 </div></template>
-<template id="t-community"><div style="min-height: 1120px; background: #07090C; color: #C9D3DB; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 0 12px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<template id="t-community"><div style="min-height: 1120px; background: #07090C; color: #C9D3DB; font-family: Figtree, system-ui, sans-serif; font-size: 15px; line-height: 1.45; padding: 4px 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 
 <div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px">
 
@@ -407,19 +451,19 @@ S.library = class extends DCLogic {
   constructor(p) {
     super(p);
     const b = (id) => 'art/' + id + '.jpg';
-    const g = (name, id, st, hours, last, ach, size, tags, extra) => Object.assign({ name, img: b(id), st, pct: 0, hours, last, ach, size, tags, fav: tags.includes('fav') }, extra || {});
-    this.state = { tab: 0, sort: 0, view: 'grid', pick: 0, games: [
-      g('The Witcher 3', '6c4694250d9d3dd7b31edea7e4cab36f', 'play', 112, 1, [41, 78], 50, ['inst', 'fav']),
-      g('Counter-Strike 2', '6118efe777ec394f5a539e2a9b5a391c', 'update', 310, 2, [96, 167], 33, ['inst', 'fav'], { upd: '1.2 GB' }),
-      g("Baldur's Gate 3", '6c65697aa16ffadb18ce84863ad82f69', 'play', 64, 3, [31, 54], 122, ['inst', 'fav']),
-      g('Dota 2', 'd131c340cd8d0e4a0d6df5bb380163dc', 'play', 880, 5, [0, 0], 60, ['inst']),
-      g('Call of Duty: AW', '029a8f1db3d8f554a77522519962ff7d', 'downloading', 9, 30, [12, 50], 55, ['inst'], { pct: 62 }),
-      g('Black Myth: Wukong', 'e2d69246947402bfefed0fafc2acb79b', 'play', 22, 6, [18, 81], 130, ['inst']),
-      g('Kingdom Come II', 'ffe68c3909ab0fd22cafe1b2040d2e19', 'play', 31, 14, [22, 60], 100, ['inst', 'back']),
-      g('F1 25', 'c46593b12a5dc73667e83396998dede9', 'play', 12, 33, [9, 49], 80, ['inst']),
-      g('Marvel Rivals', '04526882d7c7e3079f776efc3d299450', 'play', 41, 9, [27, 40], 70, ['inst', 'fav']),
-      g('Red Dead Redemption 2', '56a07b1bd0a0af49da4c2c1a15e8df1e', 'install', 4, 700, [6, 52], 119, ['back']),
-      g('Space Marine 2', '32c5e599e7a69a2b14b1d15f26131431', 'install', 18, 60, [20, 45], 75, ['back'])
+    const g = (name, id, st, hours, last, ach, size, tags, where, prog, plab, sess, extra) => Object.assign({ name, img: b(id), st, pct: 0, hours, last, ach, size, tags, fav: tags.includes('fav'), where, prog, plab, sess }, extra || {});
+    this.state = { resume: 'The Witcher 3', tab: 0, sort: 0, view: 'grid', pick: 0, phase: 'pre', games: [
+      g('The Witcher 3', '6c4694250d9d3dd7b31edea7e4cab36f', 'play', 112, 1, [41, 78], 50, ['inst', 'fav'], 'You stopped in Novigrad, on the quest “A Matter of Life and Death”.', 62, 'Main story', '2H 14M'),
+      g('Counter-Strike 2', '6118efe777ec394f5a539e2a9b5a391c', 'update', 310, 2, [96, 167], 33, ['inst', 'fav'], 'Premier rating 14,210. You won your last match 13–9 on Ancient.', 40, 'Season progress', '48M', { upd: '1.2 GB' }),
+      g("Baldur's Gate 3", '6c65697aa16ffadb18ce84863ad82f69', 'play', 64, 3, [31, 54], 122, ['inst', 'fav'], 'Act 2, Moonrise Towers. Your party: Shadowheart, Karlach and Gale.', 57, 'Main story', '3H 02M'),
+      g('Dota 2', 'd131c340cd8d0e4a0d6df5bb380163dc', 'play', 880, 5, [0, 0], 60, ['inst'], 'Ranked, Ancient II. You are on a three-game win streak.', 70, 'To Ancient III', '1H 10M'),
+      g('Call of Duty: AW', '029a8f1db3d8f554a77522519962ff7d', 'downloading', 9, 30, [12, 50], 55, ['inst'], 'Campaign mission 9 of 15, “Bio Lab”.', 60, 'Campaign', '55M', { pct: 62 }),
+      g('Black Myth: Wukong', 'e2d69246947402bfefed0fafc2acb79b', 'play', 22, 6, [18, 81], 130, ['inst'], 'Chapter 3, “White Snow, Cold Spring”.', 45, 'Main story', '1H 40M'),
+      g('Kingdom Come II', 'ffe68c3909ab0fd22cafe1b2040d2e19', 'play', 31, 14, [22, 60], 100, ['inst', 'back'], 'Kuttenberg, main quest “The Hunt”.', 38, 'Main story', '2H 05M'),
+      g('F1 25', 'c46593b12a5dc73667e83396998dede9', 'play', 12, 33, [9, 49], 80, ['inst'], 'Career mode, season 2, round 7 of 24.', 29, 'Season', '35M'),
+      g('Marvel Rivals', '04526882d7c7e3079f776efc3d299450', 'play', 41, 9, [27, 40], 70, ['inst', 'fav'], 'Competitive, Gold I. Two wins to promotion.', 80, 'To Platinum', '1H 22M'),
+      g('Red Dead Redemption 2', '56a07b1bd0a0af49da4c2c1a15e8df1e', 'install', 4, 700, [6, 52], 119, ['back'], 'Chapter 1, Colter. You played 4 hours in 2023.', 6, 'Main story', '—'),
+      g('Space Marine 2', '32c5e599e7a69a2b14b1d15f26131431', 'install', 18, 60, [20, 45], 75, ['back'], 'Campaign operation 2 of 6.', 30, 'Campaign', '—')
     ] };
   }
   componentDidMount() { this.timer = setInterval(() => this.tick(), 400); }
@@ -431,6 +475,21 @@ S.library = class extends DCLogic {
     });
     if (ch) this.setState({ games });
   }
+  afterRender(root) {
+    const st = root.querySelector('#stats');
+    if (!st) return;
+    if (this.state.phase === 'pre') {
+      root.querySelectorAll('#stats [data-count]').forEach(e => { e.textContent = '0'; });
+      if (!this.io) { this.io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) { this.io.disconnect(); this.setState({ phase: 'go' }); setTimeout(() => this.setState({ phase: 'done' }), 2200); } }, { threshold: 0.25 }); }
+      this.io.disconnect(); this.io.observe(st);
+    } else if (this.state.phase === 'go' && !this.counted) {
+      this.counted = true;
+      const els = [...root.querySelectorAll('#stats [data-count]')], t0 = performance.now(), D = 1400;
+      const fmt = (v, dec) => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+      const step = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); els.forEach(el => { if (el.isConnected) el.textContent = fmt(+el.dataset.count * e, +(el.dataset.dec || 0)); }); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+  }
   set(name, patch) { this.setState({ games: this.state.games.map(x => x.name === name ? Object.assign({}, x, patch) : x) }); }
   btn(x) {
     const go = (patch, after) => () => { this.set(x.name, patch); if (after) setTimeout(after, 1600); };
@@ -438,45 +497,53 @@ S.library = class extends DCLogic {
     const fill = (c1, c2) => 'background: linear-gradient(90deg, ' + c1 + ' ' + pct + '%, ' + c2 + ' ' + pct + '%)';
     switch (x.st) {
       case 'install': return { cls: 'pb-blue', label: 'Install', sub: x.size + ' GB', aria: 'Install ' + x.name, go: go({ st: 'downloading', pct: 0 }), bg: '' };
-      case 'downloading': return { cls: 'pb-prog', label: 'Downloading', sub: pct + '%', aria: 'Pause download of ' + x.name, go: go({ st: 'paused' }), bg: fill('#2E5A78', '#1A2633') };
-      case 'paused': return { cls: 'pb-prog', label: 'Paused', sub: pct + '%', aria: 'Resume download of ' + x.name, go: go({ st: 'downloading' }), bg: fill('#3A4654', '#1A2633') };
+      case 'downloading': return { cls: 'pb-prog', label: 'Downloading', sub: pct + '%', aria: 'Pause download of ' + x.name, go: go({ st: 'paused' }), bg: fill('#2E5A78', 'rgba(26,38,51,.8)') };
+      case 'paused': return { cls: 'pb-prog', label: 'Paused', sub: pct + '%', aria: 'Resume download of ' + x.name, go: go({ st: 'downloading' }), bg: fill('#3A4654', 'rgba(26,38,51,.8)') };
       case 'update': return { cls: 'pb-blue', label: 'Update', sub: x.upd || '', aria: 'Update ' + x.name + ' before playing', go: go({ st: 'updating', pct: 0 }), bg: '' };
-      case 'updating': return { cls: 'pb-prog', label: 'Updating', sub: pct + '%', aria: 'Updating ' + x.name, go: () => {}, bg: fill('#2E5A78', '#1A2633') };
+      case 'updating': return { cls: 'pb-prog', label: 'Updating', sub: pct + '%', aria: 'Updating ' + x.name, go: () => {}, bg: fill('#2E5A78', 'rgba(26,38,51,.8)') };
       case 'launching': return { cls: 'pb-green pb-wait', label: 'Launching', sub: '', aria: x.name + ' is launching', go: () => {}, bg: '' };
       case 'running': return { cls: 'pb-run', label: 'Running', sub: 'Stop', aria: 'Stop ' + x.name, go: go({ st: 'play' }), bg: '' };
       default: return { cls: 'pb-green', label: 'Play', sub: '', aria: 'Play ' + x.name, go: go({ st: 'launching' }, () => this.set(x.name, { st: 'running' })), bg: '' };
     }
   }
+  swap(name) { this.setState({ resume: name }); const t = document.getElementById('cont'); if (t) t.closest('section').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   renderVals() {
     const S = this.state, G = S.games, by = (n) => G.find(x => x.name === n);
-    window.SH = window.SH || {}; window.SH.dl = G.filter(x => ['downloading', 'updating', 'paused'].includes(x.st)).map(x => ({ name: x.name, pct: Math.round(x.pct), st: x.st }));
-    if (window.updHdr) setTimeout(window.updHdr, 0);
+    window.SH = window.SH || {};
+    window.SH.dl = G.filter(x => ['downloading', 'updating', 'paused'].includes(x.st)).map(x => ({ name: x.name, pct: Math.round(x.pct), st: x.st }));
+    const R = by(S.resume); window.SH.amb = R.img;
     const ago = (d) => d <= 1 ? 'Yesterday' : d < 7 ? d + ' days ago' : d < 14 ? 'Last week' : d < 45 ? Math.round(d / 7) + ' weeks ago' : d < 400 ? Math.round(d / 30) + ' months ago' : 'In 2023';
     const dot = (x) => ({ play: '#59BF40', running: '#59BF40', launching: '#59BF40', update: '#66C0F4', updating: '#66C0F4', downloading: '#66C0F4', paused: '#8B98A5', install: '#4A5563' })[x.st];
     const state = (x) => ({ play: 'ready to play', running: 'running', launching: 'launching', update: 'update needed', updating: 'updating', downloading: 'downloading', paused: 'download paused', install: 'not installed' })[x.st];
     const tabDefs = [['All', () => true], ['Installed', x => x.tags.includes('inst')], ['Favorites', x => x.fav], ['Backlog', x => x.tags.includes('back')]];
     const sortDefs = [['Recent', (a, c) => a.last - c.last], ['Name', (a, c) => a.name.localeCompare(c.name)], ['Play time', (a, c) => c.hours - a.hours]];
     const list = G.filter(tabDefs[S.tab][1]).slice().sort(sortDefs[S.sort][1]);
-    const w3 = by('The Witcher 3');
-    const picks = ['Red Dead Redemption 2', 'Space Marine 2'];
-    const pk = by(picks[S.pick % picks.length]);
+    const recent = G.filter(x => x.tags.includes('inst') && x.name !== S.resume).slice().sort((a, c) => a.last - c.last).slice(0, 3);
+    const picks = [['Red Dead Redemption 2', ['Open world and story-led, like The Witcher 3', 'You own it and played 4 hours in 2023', 'mira.k finished it last month']], ['Space Marine 2', ['Co-op campaign, three players', 'theo_r and jun own it', 'About 9 hours to finish']]];
+    const [pn, why] = picks[S.pick % picks.length], pk = by(pn);
+    const years = [60, 110, 150, 180, 290, 250, 210, 230, 280, 230, 194];
+    let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; const sh = ['rgba(255,255,255,.06)', '#23455E', '#2E5A78', '#4A8DB8', '#66C0F4'];
+    const donutRaw = [['In progress', 61, '#66C0F4'], ['Finished', 23, '#59BF40'], ['100% complete', 7, '#FFC82C'], ['Never launched', 55, '#3A4654']];
+    let acc = 0; const donut = donutRaw.map(([n, v, c]) => { const p = v / 146 * 100, o = { n, v, c, dash: (p - 1.2).toFixed(2) + ' 100', off: (-acc).toFixed(2) }; acc += p; return o; });
     return {
-      hero: { b: this.btn(w3), note: w3.st === 'running' ? 'SESSION 0:00:12' : 'CLOUD SAVE SYNCED · 2H 14M LAST SESSION' },
-      quick: ['Counter-Strike 2', "Baldur's Gate 3", 'Dota 2'].map(n => { const x = by(n); return { name: n, img: x.img, meta: x.st === 'update' ? 'Update needed before you play' : ago(x.last) + ', ' + x.hours + ' h', b: this.btn(x) }; }),
-      pick: { b: this.btn(pk), skip: () => this.setState({ pick: S.pick + 1 }) },
+      phase: S.phase,
+      hero: { name: R.name, img: R.img, where: R.where, prog: R.prog + '%', plab: R.plab.toUpperCase(), b: this.btn(R), note: R.st === 'running' ? 'IN GAME NOW' : 'CLOUD SAVE SYNCED · LAST SESSION ' + R.sess },
+      quick: recent.map(x => ({ name: x.name, img: x.img, meta: x.st === 'update' ? 'Update needed before you play' : x.st === 'downloading' ? 'Downloading, ' + Math.round(x.pct) + '%' : ago(x.last) + ' · ' + x.hours + ' h', b: this.btn(x), swap: () => this.swap(x.name) })),
+      pick: { name: pk.name, img: pk.img, why, b: this.btn(pk), skip: () => this.setState({ pick: S.pick + 1 }) },
       friends: [
-        { n: 'mira.k', s: "Baldur's Gate 3 · co-op lobby, 1 slot open", act: 'Join', img: by("Baldur's Gate 3").img, go: () => {} },
-        { n: 'theo_r', s: 'Counter-Strike 2 · Premier match', act: 'Spectate', img: by('Counter-Strike 2').img, go: () => {} },
-        { n: 'jun', s: 'Dota 2 · in queue', act: 'Invite', img: by('Dota 2').img, go: () => {} }
+        { n: 'mira.k', s: "Baldur's Gate 3 · co-op lobby, 1 slot open", act: 'Join', img: by("Baldur's Gate 3").img },
+        { n: 'theo_r', s: 'Counter-Strike 2 · Premier match', act: 'Spectate', img: by('Counter-Strike 2').img },
+        { n: 'jun', s: 'Dota 2 · in queue', act: 'Invite', img: by('Dota 2').img }
       ],
       tabs: tabDefs.map(([label], i) => ({ label: label + ' ' + G.filter(tabDefs[i][1]).length, on: i === S.tab, pick: () => this.setState({ tab: i }) })),
       sorts: sortDefs.map(([label], i) => ({ label, on: i === S.sort, pick: () => this.setState({ sort: i }) })),
       isGrid: S.view === 'grid', isList: S.view === 'list',
       setGrid: () => this.setState({ view: 'grid' }), setList: () => this.setState({ view: 'list' }),
-      games: list.map(x => ({ name: x.name, img: x.img, dot: dot(x), state: state(x), hours: x.hours + ' H', last: ago(x.last).toUpperCase(), ach: x.ach[1] ? x.ach[0] + ' / ' + x.ach[1] : 'None', achw: x.ach[1] ? Math.round(x.ach[0] / x.ach[1] * 100) + '%' : '0%', size: x.size + ' GB', b: this.btn(x), fav: x.fav, favFill: x.fav ? 'currentColor' : 'none', favLabel: x.fav ? 'Remove ' + x.name + ' from favorites' : 'Add ' + x.name + ' to favorites', toggleFav: () => this.set(x.name, { fav: !x.fav }) })),
-      genres: [['Role-playing', 33, '#66C0F4'], ['Shooter', 21, '#E35E1C'], ['Strategy', 15, '#FFC82C'], ['Simulation', 13, '#59BF40']].map(([n, p, c]) => ({ n, p: p + '%', c, w: (p * 3) + '%' })),
-      near: [["Baldur's Gate 3", 57, '23 left · next: Card Shark'], ['The Witcher 3', 53, '37 left · next: Gwent Master'], ['Counter-Strike 2', 58, '71 left']].map(([n, p, left]) => ({ name: n, img: by(n).img, p: p + '%', left })),
-      heat: this.heat || (this.heat = (() => { let s = 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; const sh = ['#1A2029', '#2A3440', '#2E5A78', '#4A8DB8', '#66C0F4']; return Array.from({ length: 140 }, (_, i) => sh[Math.min(4, Math.floor(r() * 3 * (i % 7 >= 5 ? 1.6 : 0.8)))]); })())
+      games: list.map(x => ({ name: x.name, img: x.img, dot: dot(x), state: state(x), hours: x.hours + ' H', last: ago(x.last).toUpperCase(), ach: x.ach[1] ? x.ach[0] + ' / ' + x.ach[1] : 'None', achw: x.ach[1] ? Math.round(x.ach[0] / x.ach[1] * 100) + '%' : '0%', size: x.size + ' GB', b: this.btn(x), fav: x.fav, favFill: x.fav ? 'currentColor' : 'none', favLabel: x.fav ? 'Remove ' + x.name + ' from favorites' : 'Add ' + x.name + ' to favorites', toggleFav: () => this.set(x.name, { fav: !x.fav }), swap: () => this.swap(x.name) })),
+      years: years.map((h, i) => ({ h: Math.round(h / 290 * 86) + 'px', c: i === 10 ? '#66C0F4' : 'rgba(102,192,244,.35)', d: (i * 60) + 'ms' })),
+      genres: [['Role-playing', 721, 33, '#66C0F4'], ['Shooter', 459, 21, '#E35E1C'], ['Strategy', 328, 15, '#FFC82C'], ['Simulation', 284, 13, '#59BF40'], ['Other', 392, 18, '#8B98A5']].map(([n, h, p, c], i) => ({ n, h, p: p + '%', c, w: Math.round(p / 33 * 100) + '%', d: (i * 90) + 'ms' })),
+      donut,
+      heat: this.heat || (this.heat = Array.from({ length: 140 }, (_, i) => ({ c: sh[Math.min(4, Math.floor(r() * 3 * (i % 7 >= 5 ? 1.6 : 0.8)))], d: (Math.floor(i / 7) * 35) + 'ms' })))
     };
   }
 }
@@ -587,11 +654,13 @@ function draw(screenChange) {
     if (cur && cur !== k) { app.classList.remove('in-r', 'in-l'); void app.offsetWidth; app.classList.add(ORDER.indexOf(k) > ORDER.indexOf(cur) ? 'in-r' : 'in-l'); }
     cur = k;
   }
+  if (inst[k].afterRender) inst[k].afterRender(app);
   window.updHdr();
 }
 // downloads indicator: only visible while something downloads or updates
 const dlBtn = document.getElementById('dlBtn'), dlPop = document.getElementById('dlPop');
 window.updHdr = () => {
+  const amb = document.getElementById('ambImg'); if (window.SH && window.SH.amb) { const u = window.SH.amb.replace('/_blob/', 'art/').replace(/([0-9a-f]{32})$/, '$1.jpg'); if (!amb.src.endsWith(u)) amb.src = u; }
   const d = (window.SH && window.SH.dl) || [];
   dlBtn.hidden = d.length === 0; if (!d.length) { dlPop.hidden = true; return; }
   const p = d[0].pct;
