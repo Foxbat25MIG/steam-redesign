@@ -11,8 +11,10 @@
   --fs-display:40px; --fs-title:20px; --fs-body:15px; --fs-small:13px; --fs-label:11px;
   /* space: 4 8 12 16 24 32 48 */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
-  /* radius */
-  --r-sm:8px; --r-md:10px; --r-lg:14px; --r-xl:20px;
+  /* radius: concentric. Inner radius = outer radius minus the gap between them.
+     Tiles 20; anything inset 6 px in a tile gets 14; inset 10 gets 10. Standalone media uses
+     a fixed step by size: thumbs (up to 56 px) 10, covers 14, full-bleed media takes the tile's 20. */
+  --r-sm:8px; --r-md:10px; --r-lg:14px; --r-xl:20px; --r-thumb:10px; --r-cover:14px;
   /* control heights */
   --h-sm:30px; --h-md:36px; --h-lg:44px;
   /* motion */
@@ -68,6 +70,12 @@
 .ico:hover{background:var(--fill-2);color:var(--text)}
 .ico[aria-pressed=true]{color:var(--gold)}
 .ico-row{display:flex;gap:var(--s2)}
+/* one height per row: a secondary button takes the size of the primary next to it */
+.ghost.md{height:var(--h-md);padding:0 var(--s4);font-size:14px;border-radius:var(--r-md)}
+.ghost.lg{height:var(--h-lg);padding:0 var(--s5);font-size:15px;border-radius:var(--r-lg)}
+.ico.sm{width:var(--h-sm);height:var(--h-sm);border-radius:var(--r-sm)}
+.ico.lg{width:var(--h-lg);height:var(--h-lg);border-radius:var(--r-lg)}
+.act{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
 .seg{display:inline-flex;align-self:flex-start;gap:var(--s1);padding:3px;border-radius:var(--r-md);background:var(--well)}
 .seg button{height:var(--h-sm);padding:0 var(--s3);border:0;border-radius:7px;background:transparent;color:var(--text-3);font:500 13px/1 var(--font);cursor:pointer;transition:background var(--t-med) var(--ease-soft),color var(--t-med)}
 .seg button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--fill-2);color:var(--text);font-weight:600}
@@ -97,16 +105,27 @@
 
 /* ---------- store and community ---------- */
 .row{transition:background var(--t-med) var(--ease-soft);border-radius:var(--r-lg)}.row:hover{background:rgba(255,255,255,.06)}
-.cover{border-radius:var(--r-lg);object-fit:cover;flex:none;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cover{border-radius:var(--r-cover);object-fit:cover;flex:none;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .chips{display:flex;gap:var(--s2);flex-wrap:wrap}
 .chip{position:relative;height:var(--h-sm);padding:0 var(--s3);border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--text-2);font:500 13px var(--font);cursor:pointer;transition:background var(--t-med) var(--ease-soft),color var(--t-med),border-color var(--t-med)}
 .chip[aria-pressed=true]{background:var(--fill-2);border-color:transparent;color:var(--text);font-weight:600}
 .scard{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
-.scard img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-lg);transition:transform var(--t-med) var(--ease-out),box-shadow var(--t-med) var(--ease-out)}
+.scard img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:var(--r-cover);transition:transform var(--t-med) var(--ease-out),box-shadow var(--t-med) var(--ease-out)}
 .scard:hover img{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 1px rgba(102,192,244,.5)}
 .shot{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform var(--t-slow) var(--ease-out)}.shot:hover img{transform:scale(1.04)}
 .cap{position:absolute;left:var(--s2);right:var(--s2);bottom:var(--s2);display:flex;justify-content:space-between;font:400 var(--fs-label) var(--mono);color:var(--text);text-shadow:0 1px 4px rgba(0,0,0,.8)}
+
+/* images: every image is rounded, by size */
+.thumb{border-radius:var(--r-thumb);object-fit:cover;flex:none}
+
+/* tooltip: any element with data-tip shows it on hover or keyboard focus */
+.tip{position:fixed;z-index:50;pointer-events:none;padding:var(--s2) var(--s3);border-radius:var(--r-md);background:rgba(18,22,28,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1);color:var(--text);font:500 13px/1.35 var(--font);white-space:pre;opacity:0;transform:translate(-50%,calc(-100% - 6px)) scale(.96);transition:opacity var(--t-fast),transform var(--t-fast) var(--ease-out)}
+.tip.on{opacity:1;transform:translate(-50%,calc(-100% - 10px))}
+.tip b{font-weight:600}.tip i{font-style:normal;color:var(--text-3)}
+[data-tip]{cursor:default}[data-tip]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hl{transition:opacity var(--t-med) var(--ease-soft),filter var(--t-med)}
+.hlg:hover .hl:not(:hover),.hlg:focus-within .hl:not(:focus){opacity:.35}
 
 /* ---------- stats ---------- */
 .bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.07)}.bar>span{display:block;height:100%;border-radius:inherit}
