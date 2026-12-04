@@ -2,4 +2,4 @@
 
 Test build of the Steam dashboard redesign before it replaces the Steam page on designbyashish.com.
 
-Open `index.html`, or the GitHub Pages link once Pages is on. Screens: `#library`, `#store`, `#community`.
+`index.html` is the project page in the designbyashish.com layout; `prototype.html` is the interactive dashboard (`#library`, `#store`, `#community`).
