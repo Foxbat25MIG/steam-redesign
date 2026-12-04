@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steam button effects: spotlight</title>
+<title>Steam button effects: edge lighting</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{--out:cubic-bezier(.16,1,.3,1);--soft:cubic-bezier(.22,1,.36,1)}
+:root{--out:cubic-bezier(.16,1,.3,1);--soft:cubic-bezier(.22,1,.36,1);--steam:#66C0F4,#59BF40,#D8FFC8,#66C0F4}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 body{margin:0;min-height:100vh;background:#07090C;color:#C9D3DB;font:15px/1.5 Figtree,system-ui,sans-serif;position:relative;overflow-x:hidden}
 .amb{position:fixed;inset:-120px;background:url(art/6c65697aa16ffadb18ce84863ad82f69.jpg) center/cover;filter:blur(90px) saturate(170%);opacity:.55;z-index:0}
 .amb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,12,.2),rgba(7,9,12,.75))}
@@ -16,118 +17,104 @@ main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:48px 24p
 h1{margin:0 0 6px;font-size:34px;font-weight:300;color:#F2F5F7}
 .lede{margin:0 0 32px;color:#A3AFBA;max-width:720px}
 .mono{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#A3AFBA}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:960px){.cols{grid-template-columns:1fr}}
-.col{padding:24px;border-radius:20px;background:rgba(16,21,28,.52);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:22px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.col{padding:28px;border-radius:20px;background:rgba(16,21,28,.52);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border:1px solid rgba(255,255,255,.09);display:flex;flex-direction:column;gap:24px}
 .col h2{margin:0;font-size:20px;font-weight:600;color:#F2F5F7}
-.col p{margin:-14px 0 0;font-size:13px;color:#A3AFBA}
+.col p{margin:-16px 0 0;font-size:13px;color:#A3AFBA;max-width:460px}
 .row{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;color:#F2F5F7;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);transition:background-color .3s var(--soft),box-shadow .4s var(--soft),transform .5s var(--out);--r:10px;--c:242,245,247;--mx:50%;--my:50%;isolation:isolate}
-.b>*{position:relative;z-index:1}
-.b.xl{height:56px;padding:0 40px;font-size:18px;border-radius:14px;--r:14px}
-.b.play{background:#59BF40;color:#07090C;--c:143,224,122}
+.b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;color:#F2F5F7;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);transition:background-color .3s var(--soft),box-shadow .4s var(--soft),transform .5s var(--out);--r:10px;--c:242,245,247;--mx:50%;--my:50%;--k:1}
+.b.xl{height:56px;padding:0 44px;font-size:18px;border-radius:14px;--r:14px}
+.b.play{background:#59BF40;color:#07090C;--c:170,235,150}
 .b.inst{background:rgba(26,38,51,.8);color:#9FD6F8;--c:102,192,244}
 .b.prog{background:linear-gradient(90deg,#2E5A78 48%,rgba(26,38,51,.8) 48%);--c:102,192,244}
 .b small{font-weight:500;opacity:.75}
 .b.ico{width:40px;padding:0}
+.b.minor{--k:.6}
 .seg{display:inline-flex;align-self:flex-start;padding:3px;border-radius:10px;background:rgba(7,9,12,.5);gap:6px}
 .seg .b{height:32px;padding:0 12px;font-size:13px;font-weight:500;background:transparent;color:#A3AFBA;border-radius:7px;--r:7px;box-shadow:none}
 .seg .b.on{background:rgba(255,255,255,.14);color:#F2F5F7;font-weight:600}
 .b:focus-visible{outline:2px solid #66C0F4;outline-offset:3px}
-/* minor buttons get a dimmer light than major ones */
-.b{--k:1}.b.minor{--k:.55}
+.b:active{transform:scale(.97);transition-duration:.12s}
 
-/* click ripples: major = C3 double ring, minor = one small ring */
-.rp{position:absolute;inset:0;border-radius:inherit;border:1.5px solid rgba(var(--c),.85);pointer-events:none;z-index:2}
-.rp.big{animation:pingBig .9s var(--out) forwards}
-.rp.small{border-width:1px;animation:pingSmall .55s var(--out) forwards}
-@keyframes pingBig{to{inset:-16px;border-color:rgba(var(--c),0);border-radius:calc(var(--r) + 16px)}}
-@keyframes pingSmall{to{inset:-7px;border-color:rgba(var(--c),0);border-radius:calc(var(--r) + 7px)}}
-.b:active{transform:scale(.97)}
-
-/* S1 soft light */
-.s1::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120px circle at var(--mx) var(--my),rgba(255,255,255,calc(.38 * var(--k))),transparent 60%);opacity:0;transition:opacity .4s var(--soft);pointer-events:none;mix-blend-mode:soft-light}
-.s1:hover::before{opacity:1}
-
-/* S2 colour light */
-.s2::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(110px circle at var(--mx) var(--my),rgba(var(--c),calc(.55 * var(--k))),transparent 65%);opacity:0;transition:opacity .4s var(--soft);pointer-events:none;mix-blend-mode:screen}
-.s2.play::before{background:radial-gradient(110px circle at var(--mx) var(--my),rgba(200,255,180,.55),transparent 65%);mix-blend-mode:soft-light}
-.s2:hover::before{opacity:1}
-
-/* S3 edge glint: the 1px outline is lit by a radial light at the cursor */
-.s3::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(90px circle at var(--mx) var(--my),rgba(var(--c),calc(1 * var(--k))),rgba(var(--c),0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s var(--soft);pointer-events:none}
+/* S3 edge glint for every other button */
+.s3::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(90px circle at var(--mx) var(--my),rgba(var(--c),var(--k)),rgba(var(--c),0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .5s var(--soft);pointer-events:none}
 .s3:hover::after{opacity:1}
 
-/* S4 light + edge */
-.s4::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120px circle at var(--mx) var(--my),rgba(255,255,255,calc(.32 * var(--k))),transparent 60%);opacity:0;transition:opacity .4s var(--soft);pointer-events:none;mix-blend-mode:soft-light}
-.s4::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(90px circle at var(--mx) var(--my),rgba(var(--c),calc(.95 * var(--k))),rgba(var(--c),0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s var(--soft);pointer-events:none}
-.s4:hover::before,.s4:hover::after{opacity:1}
+/* Play wrapper: the glow sits behind the button, the crisp edge sits on it */
+.pw{position:relative;display:inline-flex;border-radius:14px;--mx:50%;--my:50%}
+.pw .glow{position:absolute;inset:-3px;border-radius:17px;pointer-events:none;filter:blur(14px);opacity:0;transition:opacity .6s var(--soft)}
+.pw .b::after{content:'';position:absolute;inset:-2px;border-radius:16px;padding:2px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;opacity:0;transition:opacity .6s var(--soft)}
+.pw .b{position:relative;z-index:1}
 
-/* S5 tilt and shine */
-.s5{transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--out),box-shadow .4s var(--soft)}
-.s5:hover{transition:transform .15s linear,box-shadow .4s var(--soft)}
-.s5::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(var(--ang,90deg),rgba(255,255,255,calc(.35 * var(--k))),transparent 55%);opacity:0;transition:opacity .4s var(--soft);pointer-events:none;mix-blend-mode:soft-light}
-.s5:hover::before{opacity:1}
-.s5:active{transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.97)}
+/* G1 Gemini glow: slow turning gradient, faint at rest, bright on hover */
+.g1 .glow,.g1 .b::after,.g4 .glow,.g4 .b::after{background:conic-gradient(from var(--a),var(--steam));animation:turn 6s linear infinite}
+.g1 .glow{opacity:.35}.g1 .b::after{opacity:.55}
+.g1:hover .glow{opacity:.9}.g1:hover .b::after{opacity:1}
 
-/* S6 halo: light spills outside the button */
-.s6::before{content:'';position:absolute;inset:-18px;border-radius:calc(var(--r) + 18px);background:radial-gradient(90px circle at calc(var(--mx) + 18px) calc(var(--my) + 18px),rgba(var(--c),calc(.35 * var(--k))),transparent 70%);opacity:0;transition:opacity .5s var(--soft);pointer-events:none;z-index:-1;filter:blur(6px)}
-.s6:hover::before{opacity:1}
-.s6:hover{box-shadow:inset 0 0 0 1px rgba(var(--c),calc(.5 * var(--k)))}
+/* G2 following light: gradient only near the cursor */
+.g2 .glow{inset:-14px;border-radius:28px;filter:blur(10px);background:radial-gradient(70px circle at calc(var(--mx) + 14px) calc(var(--my) + 14px),#D8FFC8,#66C0F4 45%,transparent 75%)}
+.g2 .b::after{background:radial-gradient(110px circle at calc(var(--mx) + 2px) calc(var(--my) + 2px),#FFFFFF,#66C0F4 35%,#59BF40 60%,transparent 80%)}
+.g2:hover .glow{opacity:.75}.g2:hover .b::after{opacity:1}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.s5{transform:none!important}}
+/* G3 comet: a short streak chases around the edge on hover */
+.g3 .glow,.g3 .b::after{background:conic-gradient(from var(--a),transparent 0 62%,#66C0F4 80%,#D8FFC8 94%,#FFFFFF 98%,transparent 100%);animation:turn 1.8s linear infinite;animation-play-state:paused}
+.g3:hover .glow,.g3:hover .b::after{animation-play-state:running}
+.g3:hover .glow{opacity:.9}.g3:hover .b::after{opacity:1}
+
+/* G4 glow + follow */
+.g4 .glow{opacity:.35}.g4 .b::after{opacity:.5}
+.g4 .b::before{content:'';position:absolute;inset:-2px;border-radius:16px;padding:2px;background:radial-gradient(70px circle at calc(var(--mx) + 2px) calc(var(--my) + 2px),#FFFFFF,rgba(255,255,255,0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .5s var(--soft);pointer-events:none;z-index:2}
+.g4:hover .glow{opacity:.85}.g4:hover .b::after{opacity:1}.g4:hover .b::before{opacity:1}
+
+@keyframes turn{to{--a:360deg}}
+
+/* smoother ripples: an outline drifts outward and fades, so the shape stays true to the rounded corners */
+.rp{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;outline:1.5px solid rgba(var(--c),.85);outline-offset:0;will-change:outline-offset,outline-color}
+.rp.big{animation:rBig 1.15s var(--out) forwards}
+.rp.small{outline-width:1px;animation:rSmall .7s var(--out) forwards}
+@keyframes rBig{0%{outline-offset:0;outline-color:rgba(var(--c),.85)}60%{outline-color:rgba(var(--c),.3)}100%{outline-offset:18px;outline-color:rgba(var(--c),0)}}
+@keyframes rSmall{0%{outline-offset:0;outline-color:rgba(var(--c),.7)}100%{outline-offset:8px;outline-color:rgba(var(--c),0)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .note{margin-top:28px;font-size:13px;color:#A3AFBA}
 </style>
 </head>
 <body>
 <div class="amb" aria-hidden="true"></div>
 <main>
-<span class="mono">Button study · spotlight</span>
-<h1>Spotlight, six ways</h1>
-<p class="lede">Hover only lights the button; nothing ripples until you click. Major buttons (Play, Install, Downloading) answer a click with the C3 double ripple straight away. Small and stacked buttons (Join, the star, Installed, Favorites, Backlog) get one small, quick ring and a dimmer light, so Play always stays the loudest.</p>
+<span class="mono">Button study · edge lighting</span>
+<h1>Edge light that works on Play</h1>
+<p class="lede">Play is green, so a green edge glint disappears into it. These four give Play a Gemini-style gradient edge and glow in Steam's blue, green and white instead. Every other button keeps S3 edge glint. Clicks now ripple smoothly: Play and Install send two rings, small buttons send one.</p>
 <div class="cols">
-<section class="col" aria-labelledby="s1">
-<h2 id="s1">S1 · Soft light</h2>
-<p>D4 as you saw it: a soft white light follows the cursor across the surface.</p>
-<div class="row"><button class="b xl play major s1">Play</button></div>
-<div class="row"><button class="b inst major s1">Install <small>119 GB</small></button><button class="b prog major s1">Downloading <small>48%</small></button></div>
-<div class="row"><button class="b minor s1">Join</button><button class="b ico minor s1" aria-label="Favorite">★</button></div>
-<div class="seg"><button class="b on minor s1">Installed</button><button class="b minor s1">Favorites</button><button class="b minor s1">Backlog</button></div>
-</section><section class="col" aria-labelledby="s2">
-<h2 id="s2">S2 · Colour light</h2>
-<p>The light takes the button's own colour, so Play glows green and Install glows blue.</p>
-<div class="row"><button class="b xl play major s2">Play</button></div>
-<div class="row"><button class="b inst major s2">Install <small>119 GB</small></button><button class="b prog major s2">Downloading <small>48%</small></button></div>
-<div class="row"><button class="b minor s2">Join</button><button class="b ico minor s2" aria-label="Favorite">★</button></div>
-<div class="seg"><button class="b on minor s2">Installed</button><button class="b minor s2">Favorites</button><button class="b minor s2">Backlog</button></div>
-</section><section class="col" aria-labelledby="s3">
-<h2 id="s3">S3 · Edge glint</h2>
-<p>Only the outline lights up, brightest where the cursor is, like light catching a glass edge.</p>
-<div class="row"><button class="b xl play major s3">Play</button></div>
+<section class="col" aria-labelledby="g1">
+<h2 id="g1">G1 · Gemini glow</h2>
+<p>A Steam blue, green and white gradient turns slowly around Play, with a soft blurred glow behind it. It is faint at rest and brightens on hover.</p>
+<div class="row"><span class="pw g1"><span class="glow" aria-hidden="true"></span><button class="b xl play major">Play</button></span></div>
 <div class="row"><button class="b inst major s3">Install <small>119 GB</small></button><button class="b prog major s3">Downloading <small>48%</small></button></div>
 <div class="row"><button class="b minor s3">Join</button><button class="b ico minor s3" aria-label="Favorite">★</button></div>
 <div class="seg"><button class="b on minor s3">Installed</button><button class="b minor s3">Favorites</button><button class="b minor s3">Backlog</button></div>
-</section><section class="col" aria-labelledby="s4">
-<h2 id="s4">S4 · Light + edge</h2>
-<p>S1 and S3 together: the surface and the edge both catch the light.</p>
-<div class="row"><button class="b xl play major s4">Play</button></div>
-<div class="row"><button class="b inst major s4">Install <small>119 GB</small></button><button class="b prog major s4">Downloading <small>48%</small></button></div>
-<div class="row"><button class="b minor s4">Join</button><button class="b ico minor s4" aria-label="Favorite">★</button></div>
-<div class="seg"><button class="b on minor s4">Installed</button><button class="b minor s4">Favorites</button><button class="b minor s4">Backlog</button></div>
-</section><section class="col" aria-labelledby="s5">
-<h2 id="s5">S5 · Tilt and shine</h2>
-<p>The button tilts slightly toward the cursor in 3D, with a shine on the side facing you.</p>
-<div class="row"><button class="b xl play major s5">Play</button></div>
-<div class="row"><button class="b inst major s5">Install <small>119 GB</small></button><button class="b prog major s5">Downloading <small>48%</small></button></div>
-<div class="row"><button class="b minor s5">Join</button><button class="b ico minor s5" aria-label="Favorite">★</button></div>
-<div class="seg"><button class="b on minor s5">Installed</button><button class="b minor s5">Favorites</button><button class="b minor s5">Backlog</button></div>
-</section><section class="col" aria-labelledby="s6">
-<h2 id="s6">S6 · Halo</h2>
-<p>The light spills past the button's edge into the glass around it, like a lamp behind it.</p>
-<div class="row"><button class="b xl play major s6">Play</button></div>
-<div class="row"><button class="b inst major s6">Install <small>119 GB</small></button><button class="b prog major s6">Downloading <small>48%</small></button></div>
-<div class="row"><button class="b minor s6">Join</button><button class="b ico minor s6" aria-label="Favorite">★</button></div>
-<div class="seg"><button class="b on minor s6">Installed</button><button class="b minor s6">Favorites</button><button class="b minor s6">Backlog</button></div>
+</section><section class="col" aria-labelledby="g2">
+<h2 id="g2">G2 · Following light</h2>
+<p>The gradient edge and glow only appear where your cursor is, like S3 but in colour, with the glow spilling outside.</p>
+<div class="row"><span class="pw g2"><span class="glow" aria-hidden="true"></span><button class="b xl play major">Play</button></span></div>
+<div class="row"><button class="b inst major s3">Install <small>119 GB</small></button><button class="b prog major s3">Downloading <small>48%</small></button></div>
+<div class="row"><button class="b minor s3">Join</button><button class="b ico minor s3" aria-label="Favorite">★</button></div>
+<div class="seg"><button class="b on minor s3">Installed</button><button class="b minor s3">Favorites</button><button class="b minor s3">Backlog</button></div>
+</section><section class="col" aria-labelledby="g3">
+<h2 id="g3">G3 · Comet</h2>
+<p>On hover, a short streak of light chases around the edge of Play, with a soft halo trailing it.</p>
+<div class="row"><span class="pw g3"><span class="glow" aria-hidden="true"></span><button class="b xl play major">Play</button></span></div>
+<div class="row"><button class="b inst major s3">Install <small>119 GB</small></button><button class="b prog major s3">Downloading <small>48%</small></button></div>
+<div class="row"><button class="b minor s3">Join</button><button class="b ico minor s3" aria-label="Favorite">★</button></div>
+<div class="seg"><button class="b on minor s3">Installed</button><button class="b minor s3">Favorites</button><button class="b minor s3">Backlog</button></div>
+</section><section class="col" aria-labelledby="g4">
+<h2 id="g4">G4 · Glow + follow</h2>
+<p>G1 at rest, and the part of the edge nearest your cursor burns brighter.</p>
+<div class="row"><span class="pw g4"><span class="glow" aria-hidden="true"></span><button class="b xl play major">Play</button></span></div>
+<div class="row"><button class="b inst major s3">Install <small>119 GB</small></button><button class="b prog major s3">Downloading <small>48%</small></button></div>
+<div class="row"><button class="b minor s3">Join</button><button class="b ico minor s3" aria-label="Favorite">★</button></div>
+<div class="seg"><button class="b on minor s3">Installed</button><button class="b minor s3">Favorites</button><button class="b minor s3">Backlog</button></div>
 </section>
 </div>
 <p class="note">Motion switches off when the system's reduce-motion setting is on.</p>
@@ -135,19 +122,14 @@ h1{margin:0 0 6px;font-size:34px;font-weight:300;color:#F2F5F7}
 <script>
 {
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.b').forEach(b => {
-  b.addEventListener('pointermove', e => {
-    const r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    b.style.setProperty('--mx', x + 'px'); b.style.setProperty('--my', y + 'px');
-    if (b.classList.contains('s5') && !calm) { const nx = x / r.width - .5, ny = y / r.height - .5; b.style.setProperty('--ry', (nx * 14).toFixed(1) + 'deg'); b.style.setProperty('--rx', (-ny * 18).toFixed(1) + 'deg'); b.style.setProperty('--ang', (Math.atan2(ny, nx) * 180 / Math.PI + 90).toFixed(0) + 'deg'); }
-  });
-  b.addEventListener('pointerleave', () => { b.style.setProperty('--rx', '0deg'); b.style.setProperty('--ry', '0deg'); });
-  b.addEventListener('pointerdown', () => {
-    if (calm) return;
-    const add = (cls, d) => setTimeout(() => { const s = document.createElement('span'); s.className = 'rp ' + cls; b.appendChild(s); s.addEventListener('animationend', () => s.remove()); }, d);
-    if (b.classList.contains('major')) { add('big', 0); add('big', 160); } else add('small', 0);
-  });
-});
+const track = (el, target) => el.addEventListener('pointermove', e => { const r = target.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+document.querySelectorAll('.b').forEach(b => track(b, b));
+document.querySelectorAll('.pw').forEach(w => track(w, w.querySelector('.b')));
+document.querySelectorAll('.b').forEach(b => b.addEventListener('pointerdown', () => {
+  if (calm) return;
+  const add = (cls, d) => setTimeout(() => { const s = document.createElement('span'); s.className = 'rp ' + cls; b.appendChild(s); s.addEventListener('animationend', () => s.remove()); }, d);
+  if (b.classList.contains('major')) { add('big', 0); add('big', 140); } else add('small', 0);
+}));
 }
 </script>
 </body>
