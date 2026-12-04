@@ -55,12 +55,14 @@
       if (it.group) { var g = document.createElement('div'); g.className = 'mlbl'; g.textContent = it.label; m.appendChild(g); return; }
       var b = document.createElement('button'); b.type = 'button'; b.className = 'mi' + (it.warn ? ' warn' : '');
       b.setAttribute('role', it.checked != null ? 'menuitemradio' : 'menuitem'); if (it.checked != null) b.setAttribute('aria-checked', String(!!it.checked));
+      if (it.icon && window.PX) { var ic = document.createElement('span'); ic.style.cssText = 'display:flex;color:var(--text-3)'; ic.innerHTML = PX(it.icon, 16); b.appendChild(ic); }
       if (it.dot) { var d = document.createElement('span'); d.className = 'dot'; d.style.background = it.dot; b.appendChild(d); }
       var t = document.createElement('span'); t.textContent = it.label; b.appendChild(t);
       if (it.k) { var k = document.createElement('span'); k.className = 'k'; k.textContent = it.k; b.appendChild(k); }
       b.addEventListener('click', function () { close(true); if (it.act) it.act(); });
       m.appendChild(b);
     });
+    [].forEach.call(m.children, function (c, i) { c.style.setProperty('--n', i); });
     return m;
   };
   var toastEl = null, toastT = 0;
@@ -73,7 +75,30 @@
   };
   UI.panel = function (anchor, el, align) {
     var again = open && open.anchor === anchor; closeAll(); if (again) return;
-    el.hidden = false; place(el, anchor, align); open = { el: el, anchor: anchor, prebuilt: true }; anchor.setAttribute('aria-expanded', 'true');
+    el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; [].forEach.call(el.children, function (c, i) { c.style.setProperty('--n', Math.min(i, 12)); }); place(el, anchor, align); open = { el: el, anchor: anchor, prebuilt: true }; anchor.setAttribute('aria-expanded', 'true');
+  };
+  // Dialog: UI.modal({ title, html, actions: [{ label, primary, act }] }) returns { close, set }
+  UI.modal = function (o) {
+    closeAll();
+    var back = document.activeElement, s = document.createElement('div'); s.className = 'scrim';
+    var d = document.createElement('div'); d.className = 'modal'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    s.appendChild(d); document.body.appendChild(s);
+    var ctl = {
+      close: function () { s.classList.add('out'); setTimeout(function () { s.remove(); }, 200); document.removeEventListener('keydown', esc, true); if (back && back.focus) back.focus({ preventScroll: true }); },
+      set: function (p) {
+        d.style.animation = 'none'; void d.offsetWidth; d.style.animation = '';
+        d.setAttribute('aria-label', p.title || '');
+        d.innerHTML = '<div class="modal-b">' + (p.title ? '<h2>' + p.title + '</h2>' : '') + (p.html || '') + (p.actions ? '<div class="act" style="justify-content:flex-end;margin-top:var(--s2)"></div>' : '') + '</div>';
+        var row = d.querySelector('.act');
+        (p.actions || []).forEach(function (a) { var b = document.createElement('button'); b.type = 'button'; b.className = a.primary ? 'pb pb-blue' : 'ghost md'; b.innerHTML = a.primary ? '<span class="pb-l">' + a.label + '</span>' : a.label; if (a.primary && a.id) b.id = a.id; b.addEventListener('click', function () { a.act ? a.act(ctl, b) : ctl.close(); }); row.appendChild(b); });
+        [].forEach.call(d.firstChild.children, function (c, i) { c.style.setProperty('--n', i); });
+        var f = d.querySelector('.pb, button, input'); if (f) f.focus({ preventScroll: true });
+      }
+    };
+    var esc = function (e) { if (e.key === 'Escape') { e.stopPropagation(); ctl.close(); } };
+    document.addEventListener('keydown', esc, true);
+    s.addEventListener('pointerdown', function (e) { if (e.target === s) ctl.close(); });
+    ctl.set(o); return ctl;
   };
   UI.close = function (refocus) { closeAll(); };
   UI.toast = function (msg) {

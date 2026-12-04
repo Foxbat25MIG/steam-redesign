@@ -22,7 +22,8 @@
   --h-sm:30px; --h-md:36px; --h-lg:44px;
   /* motion */
   --ease-out:cubic-bezier(.16,1,.3,1); --ease-soft:cubic-bezier(.22,1,.36,1); --ease-press:cubic-bezier(.3,.7,.4,1);
-  --t-fast:.16s; --t-med:.3s; --t-slow:.5s;
+  /* motion, after the Porsche Design System scale: duration grows with distance. sm .25 hover and popovers, md .4 slides, lg .6 panels, xl 1.2 data. fast .16 is for key presses only. */
+  --t-fast:.16s; --t-med:.25s; --t-slow:.4s; --t-lg:.6s; --t-xl:1.2s;
 }
 
 /* labels */
@@ -156,9 +157,25 @@
 .foot .fv>span{font:400 var(--fs-label) var(--mono);color:var(--text-3);text-transform:uppercase;letter-spacing:.04em}
 
 /* dropdown menu and panels: one open at a time, Esc or a click outside closes. Concentric: 14 outside, 6 padding, 8 on items. */
-.menu,.panel{position:fixed;z-index:60;padding:6px;border-radius:var(--r-lg);background:rgba(18,22,28,.95);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:0 24px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1);animation:menuIn .18s var(--ease-out)}
+.menu,.panel{position:fixed;z-index:60;padding:6px;border-radius:var(--r-lg);background:rgba(18,22,28,.95);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:0 24px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1);animation:codOpen .34s cubic-bezier(.2,.9,.25,1) both,codEdge .7s ease-out both}
 .menu{min-width:232px;display:flex;flex-direction:column;gap:2px}
-@keyframes menuIn{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+/* opening, after Call of Duty menus: a thin line draws across, the box opens from it, the edge flashes, items tick in one by one */
+@keyframes codOpen{0%{clip-path:inset(calc(50% - 1px) 50% calc(50% - 1px) 50%)}38%{clip-path:inset(calc(50% - 1px) 0 calc(50% - 1px) 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes codEdge{0%,30%{box-shadow:0 0 0 1px rgba(102,192,244,.9),0 0 24px rgba(102,192,244,.35)}100%{box-shadow:0 24px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1)}}
+@keyframes codItem{0%{opacity:0;transform:translateX(-6px)}55%{opacity:.5}70%{opacity:.25}100%{opacity:1;transform:none}}
+.menu>*,.panel>*,.modal-b>*{animation:codItem .3s ease-out both;animation-delay:calc(.14s + var(--n,0) * 22ms)}
+/* corner brackets on dialogs */
+.modal{position:relative;width:min(480px,92vw);padding:var(--s6);border-radius:var(--r-lg);background:rgba(16,20,26,.96);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);animation:codOpen .4s cubic-bezier(.2,.9,.25,1) both,codEdge .8s ease-out both;
+  background-image:linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue));
+  background-repeat:no-repeat;background-size:14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px;background-position:8px 8px,8px 8px,calc(100% - 8px) 8px,calc(100% - 8px) 8px,8px calc(100% - 8px),8px calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) calc(100% - 8px)}
+.modal-b{display:flex;flex-direction:column;gap:var(--s4)}
+.modal h2{margin:0;font-size:24px;font-weight:300;color:var(--text)}
+.scrim{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(5,7,10,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:scrimIn .25s ease-out both}
+@keyframes scrimIn{from{opacity:0}}
+.scrim.out{animation:scrimIn .2s ease-in reverse both}
+.chk{display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s3);border-radius:var(--r-md);background:var(--fill);cursor:pointer}
+.chk input{margin-top:3px;accent-color:var(--blue);width:16px;height:16px}
+.toast{animation:none}.toast.on{animation:codOpen .3s cubic-bezier(.2,.9,.25,1) both}
 .mi{display:flex;align-items:center;gap:var(--s3);height:34px;padding:0 var(--s3);border:0;border-radius:var(--r-sm);background:transparent;color:var(--text-2);font:400 14px var(--font);text-align:left;cursor:pointer;white-space:nowrap}
 .mi:hover,.mi:focus-visible{background:var(--fill-2);color:var(--text);outline:none}
 .mi .k{margin-left:auto;font:400 var(--fs-label) var(--mono);color:var(--text-3)}
@@ -174,6 +191,15 @@
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast::before{content:'';width:8px;height:8px;border-radius:4px;background:var(--blue);flex:none}
 
+/* audience: every band says who it is for. The Everyone view collapses heavy-gamer bands to their header. */
+.who{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;font:500 var(--fs-label) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-2);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.who.heavy{color:#9FD6F8;background:rgba(102,192,244,.1);box-shadow:inset 0 0 0 1px rgba(102,192,244,.35)}
+.band-more{display:none}
+html.casual [data-who=heavy]:not(.band){display:none!important}
+html.casual .band[data-who=heavy]{opacity:.75}html.casual .band-more{display:inline-flex}
+.vseg button{display:inline-flex;align-items:center;gap:6px}
+.vseg button[aria-checked=true]{background:var(--fill-2);color:var(--text)}
+
 /* ---------- stats ---------- */
 .bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.07)}.bar>span{display:block;height:100%;border-radius:inherit}
 .pre .ga{width:0!important}.pre .gr{transform:scaleY(0)}.pre .gd{stroke-dasharray:0 100}.pre .gh{opacity:0}
@@ -185,4 +211,5 @@
 @keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}@keyframes dash{from{stroke-dasharray:0 100}}@keyframes pop{from{opacity:0;transform:scale(.4)}}
 
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.menu,.panel,.modal,.toast.on,.scrim,.menu>*,.panel>*,.modal-b>*{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -6,7 +6,7 @@
 <title>Steam redesign UI toolkit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ui.css?v=0d14cf02">
+<link rel="stylesheet" href="ui.css?v=eeb1bf94">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text-2);font:var(--fs-body)/1.5 var(--font);position:relative;overflow-x:hidden}
@@ -103,7 +103,7 @@ ul.rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:var(-
 <div class="tile"><span class="lbl">Segmented control</span><div class="seg" role="tablist" aria-label="Collection" id="segDemo"><button role="tab" aria-selected="true">Installed</button><button role="tab" aria-selected="false">Favorites</button><button role="tab" aria-selected="false">Backlog</button></div><p class="note">For views of the same content. 30 high, 4 px between options.</p></div>
 <div class="tile"><span class="lbl">Icon buttons</span><div class="ico-row"><button class="ico" aria-label="Add to favorites" aria-pressed="false" id="favDemo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg></button><button class="ico" aria-label="Properties"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"></path></svg></button></div><p class="note">Square, 36 × 36, always 8 px apart. Favorite turns gold when on.</p></div>
 <div class="tile"><span class="lbl">Filter chips</span><div class="chips" role="group" aria-label="Filters" id="chipDemo"><button class="chip" aria-pressed="true">Hide owned</button><button class="chip" aria-pressed="false">On sale</button><button class="chip" aria-pressed="false">Deck verified</button><button class="chip" aria-pressed="false">Free</button></div><p class="note">For filters that can be on together. 30 high, 8 px apart, filled when on.</p></div>
-<div class="tile"><span class="lbl">Dropdown menu</span><div class="row"><button class="ghost md" id="menuDemo" aria-haspopup="menu" aria-expanded="false">adi_plays ▾</button></div><p class="note">The same menu everywhere: account, friend player cards, status, manage game. 14 px corners, 6 px padding, 8 px items, so the corners are concentric. Arrow keys move, Esc or a click outside closes. A menu can open inside a panel without closing it.</p></div>
+<div class="tile"><span class="lbl">Dropdown menu</span><div class="row"><button class="ghost md" id="menuDemo" aria-haspopup="menu" aria-expanded="false">Foxbat25 ▾</button></div><p class="note">The same menu everywhere: account, friend player cards, status, manage game. 14 px corners, 6 px padding, 8 px items, so the corners are concentric. Arrow keys move, Esc or a click outside closes. A menu can open inside a panel without closing it.</p></div>
 <div class="tile"><span class="lbl">Toast</span><div class="row"><button class="ghost md" id="toastDemo">Add to wishlist</button></div><p class="note">A short confirmation at the bottom of the screen for 2.6 s. Used when an action happens out of view, or when a feature only exists in the full Steam app.</p></div>
 <div class="tile"><span class="lbl">Ghost toggle</span><div class="row"><button class="ghost" aria-pressed="false" id="subDemo">Subscribe</button></div><p class="note">A ghost button whose label changes with its state: Subscribe, Subscribed.</p></div>
 </div></section>
@@ -114,8 +114,8 @@ ul.rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:var(-
 <div class="tile"><span class="lbl">Glass tile</span><p>Every block of content sits on one of these: 52% navy glass, 26 px blur, 24 px padding, 20 px corners. The colour behind comes from the game's art.</p></div>
 <div class="tile"><span class="lbl">Card</span><p>Game cards lift on hover and slide up a glass panel with play time, last played and one quick Play. Clicking the card opens the game's page. The dot shows readiness: green ready, blue updating, grey not installed.</p></div>
 </div><div class="grid g3" style="margin-top:var(--s4)">
-<article class="scard"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1430190/library_600x900_2x.jpg" alt="Killing Floor 3 cover"><span style="color:var(--text)">Killing Floor 3</span><span class="use">Co-op shooter. theo_r has 30 hours.</span><span style="display:flex;gap:var(--s2);align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 6px;border-radius:5px;background:#2F4A1A;color:#BEEE11;font:500 12px var(--mono)">−20%</span><span class="mono" style="color:var(--text)">$39.99</span></span><button class="pb pb-sm pb-green"><span class="pb-l">Add to cart</span></button></article>
-<a href="#content" class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_hero.jpg" alt="Screenshot"><span class="cap"><span>JUN</span><span>♥ 40</span></span></a>
+<article class="scard"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1430190/library_600x900_2x.jpg" alt="Killing Floor 3 cover"><span style="color:var(--text)">Killing Floor 3</span><span class="use">Co-op shooter. Dust2_Rush has 30 hours.</span><span style="display:flex;gap:var(--s2);align-items:center"><span style="display:inline-flex;align-items:center;height:22px;padding:0 6px;border-radius:5px;background:#2F4A1A;color:#BEEE11;font:500 12px var(--mono)">−20%</span><span class="mono" style="color:var(--text)">$39.99</span></span><button class="pb pb-sm pb-green"><span class="pb-l">Add to cart</span></button></article>
+<a href="#content" class="shot"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_hero.jpg" alt="Screenshot"><span class="cap"><span>TYPHOON_SSN</span><span>♥ 40</span></span></a>
 <div class="tile"><span class="lbl">Store card and screenshot</span><p>Store cards always say why a game was picked, then show discount and price in mono, then one buy action. Screenshots are 4:3 with the author and likes on the image.</p></div>
 </div></section>
 
@@ -150,7 +150,8 @@ ul.rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:var(-
 <li>With reduce transparency on, glass becomes solid navy.</li>
 </ul></div></section>
 </div>
-<script src="ui.js?v=0d14cf02"></script>
+<script src="icons.js?v=eeb1bf94"></script>
+<script src="ui.js?v=eeb1bf94"></script>
 <script>
 {
 // Play lifecycle demo, using the same morph as the dashboard
@@ -183,7 +184,7 @@ seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!
 const fav = document.getElementById('favDemo');
 fav.addEventListener('click', () => { const on = fav.getAttribute('aria-pressed') !== 'true'; fav.setAttribute('aria-pressed', String(on)); fav.querySelector('svg').setAttribute('fill', on ? 'currentColor' : 'none'); fav.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites'); });
 document.getElementById('rangeDemo').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...e.currentTarget.children].forEach(x => x.setAttribute('aria-selected', String(x === b))); });
-document.getElementById('menuDemo').addEventListener('click', e => UI.menu(e.currentTarget, [{ head: '<span style="display:flex;flex-direction:column;line-height:1.3"><span style="color:var(--text);font-weight:600">adi_plays</span><span style="font-size:12px;color:var(--text-3)">Level 42 · Online</span></span>' }, { label: 'View my profile', act: () => UI.toast('Opens your profile page') }, { label: 'Online', dot: '#59BF40', checked: true }, { label: 'Away', dot: '#FFC82C', checked: false }, { sep: true }, { label: 'View my wallet', k: '$12.40' }, { label: 'Sign out of account…', warn: true }], 'left'));
+document.getElementById('menuDemo').addEventListener('click', e => UI.menu(e.currentTarget, [{ head: '<span style="display:flex;flex-direction:column;line-height:1.3"><span style="color:var(--text);font-weight:600">Foxbat25</span><span style="font-size:12px;color:var(--text-3)">Level 42 · Online</span></span>' }, { label: 'View my profile', act: () => UI.toast('Opens your profile page') }, { label: 'Online', dot: '#59BF40', checked: true }, { label: 'Away', dot: '#FFC82C', checked: false }, { sep: true }, { label: 'View my wallet', k: '$12.40' }, { label: 'Sign out of account…', warn: true }], 'left'));
 document.getElementById('toastDemo').addEventListener('click', () => UI.toast('Blood and Wine added to your wishlist'));
 document.getElementById('chipDemo').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); });
 const sub = document.getElementById('subDemo'); sub.addEventListener('click', () => { const on = sub.getAttribute('aria-pressed') !== 'true'; sub.setAttribute('aria-pressed', String(on)); sub.textContent = on ? 'Subscribed' : 'Subscribe'; });
