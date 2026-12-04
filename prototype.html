@@ -1319,7 +1319,7 @@ function draw(screenChange) {
   const k0 = keyOf(), L = inst.library, d = L && L.state.detail;
   if (!screenChange && k0 === 'library' && L && d !== lastDetail && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const name = d || lastDetail, mark = () => { const el = [...app.querySelectorAll('[data-vt]')].find(e => e.dataset.vt === name && e.offsetParent); if (el) el.style.viewTransitionName = 'gcover'; };
-    mark(); lastDetail = d; document.startViewTransition(() => { drawNow(screenChange); mark(); }); return;
+    mark(); lastDetail = d; const vt = document.startViewTransition(() => { drawNow(screenChange); mark(); }); vt.ready.catch(() => {}); vt.finished.catch(() => {}); return;
   }
   if (k0 === 'library' && L) lastDetail = d;
   drawNow(screenChange);
